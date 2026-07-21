@@ -77,10 +77,11 @@ DATABASES = {
     ),
 }
 
-# DRF — session auth is enough for the browsable API + admin during the first
-# slice; JWT (SimpleJWT) joins when the Next.js client wires up login.
+# DRF — JWT is the client contract (web/desktop/mobile all use it);
+# session auth stays for the browsable API + admin convenience in dev.
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework_simplejwt.authentication.JWTAuthentication",
         "rest_framework.authentication.SessionAuthentication",
     ],
     "DEFAULT_PERMISSION_CLASSES": [
@@ -88,6 +89,15 @@ REST_FRAMEWORK = {
     ],
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 50,
+}
+
+# SimpleJWT — generous access lifetime for a personal app in dev; tighten
+# (plus proper refresh rotation) before anything is internet-facing.
+from datetime import timedelta  # noqa: E402
+
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(hours=12),
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=30),
 }
 
 # CORS — the Next.js dev server runs on another port and calls this API.
