@@ -168,8 +168,13 @@ class Command(BaseCommand):
         if existing:
             if opts["keep_existing"]:
                 raise CommandError("journey already exists (--keep-existing set); aborting")
-            existing.delete()  # tombstone (children stay linked to the ghost, recoverable)
-            self.stdout.write(f"tombstoned existing journey #{existing.id}")
+            # soft-delete doesn't cascade (unlike hard delete) — tombstone the
+            # children explicitly or they linger as live rows on a ghost parent
+            existing.milestones.all().delete()
+            existing.metrics.all().delete()
+            existing.notes.all().delete()
+            existing.delete()
+            self.stdout.write(f"tombstoned existing journey #{existing.id} + children")
 
         interests = []
         for name, (color, items) in INTERESTS.items():
