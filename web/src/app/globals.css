@@ -92,6 +92,42 @@ body::before {
   .text-faint { color: var(--faint); }
 }
 
+/* organic background layer (components/organics.tsx) */
+.organics {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.o-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(46px);
+}
+.o-stone {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.5;
+  background: radial-gradient(circle at 38% 34%, #fff, #d0d5c3);
+  box-shadow: 0 26px 44px -20px rgba(23, 73, 47, 0.3);
+  animation: o-float 20s ease-in-out infinite alternate;
+}
+.o-leafwrap {
+  position: absolute;
+  animation: o-float 18s ease-in-out infinite alternate;
+}
+.o-leaf {
+  display: block;
+  border-radius: 0 62% 0 62%;
+  filter: blur(0.4px);
+}
+@keyframes o-float {
+  to {
+    transform: translateY(-16px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation: none !important;

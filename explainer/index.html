@@ -72,7 +72,7 @@
 <div class="wrap">
   <div class="jump glass">
     <a href="#what">What it is</a><a href="#loop">The loop</a><a href="#who">Who it's for</a>
-    <a href="#architecture">System map</a><a href="#roadmap">The route</a><a href="#glossary">Glossary</a><a href="#future">Explorations</a>
+    <a href="#architecture">System map</a><a href="#roadmap">The route</a><a href="#glossary">Glossary</a><a href="#future">Explorations</a><a href="#running">Run it</a>
   </div>
 </div>
 
@@ -239,6 +239,26 @@
       <div class="card"><h4>Frontend → Svelte</h4><p class="kicker" style="margin:6px 0 0">Re-implement the web UI in SvelteKit against the unchanged API.</p></div>
       <div class="card"><h4>Desktop &amp; mobile → Kotlin Multiplatform</h4><p class="kicker" style="margin:6px 0 0">A genuinely native client sharing logic across desktop and mobile.</p></div>
     </div>
+  </section>
+
+  <section id="running">
+    <div class="eyebrow">08 — Run it</div>
+    <h2>Everyday commands &amp; recovery</h2>
+    <p class="kicker">Three processes make local dev: Docker services, the Django API, the web app. Fuller troubleshooting table lives in the repo <code>README.md</code>.</p>
+    <div class="grid c3">
+      <div class="card"><h4>1 · Services</h4>
+        <pre style="margin:10px 0 6px">docker compose up -d</pre>
+        <p class="kicker" style="margin:0">Postgres + pgvector (host <b>5434</b>) and Redis (6379). Check: <code>docker compose ps</code> — db should say <em>healthy</em>.</p></div>
+      <div class="card"><h4>2 · API — :8000</h4>
+        <pre style="margin:10px 0 6px">cd backend
+.venv/bin/python manage.py runserver</pre>
+        <p class="kicker" style="margin:0">Admin at <code>/admin/</code>, browsable API at <code>/api/</code>.</p></div>
+      <div class="card"><h4>3 · Web — :3000</h4>
+        <pre style="margin:10px 0 6px">cd web
+pnpm dev</pre>
+        <p class="kicker" style="margin:0">The app. ⌘K jumps to capture.</p></div>
+    </div>
+    <div class="callout" style="margin-top:14px"><b>If the API can't reach the database</b> ("connection failed" / "role twobrain does not exist"): the containers are down — <code>docker compose up -d</code> brings them back; data survives in the <code>pgdata</code> volume. Nuclear option (loses local data): <code>docker compose down -v &amp;&amp; docker compose up -d</code>, then re-run <code>migrate</code> and <code>createsuperuser</code>. Remember: our Postgres is on <b>5434</b> because brew PGs squat 5432 and 5433 on this machine.</div>
   </section>
 </main>
 
