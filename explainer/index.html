@@ -301,11 +301,12 @@ const TERMS=[
  ['g-embed','Embeddings','ai','Vectors encoding meaning, so similar notes sit near each other — powers semantic search.','2','https://docs.anthropic.com/en/docs/build-with-claude/embeddings'],
  ['g-whisper','Whisper (STT)','ai','Speech-to-text for voice capture and, later, spoken coaching.','3','https://platform.openai.com/docs/guides/speech-to-text'],
  ['g-tts','ElevenLabs / TTS','ai','Text-to-speech so the coach and personas can talk back.','5','https://elevenlabs.io/docs'],
- ['g-journey','Journey','concept','A goal spanning multiple interests (M2M), with re-baseline-able milestones, a metric scoreboard, and reviews captured as ordinary notes. Park/close-out without shame.','0','https://en.wikipedia.org/wiki/Goal_setting'],
+ ['g-journey','Journey','concept','A goal spanning multiple interests (many-to-many), with re-baseline-able milestones, a metric scoreboard, and reviews captured as ordinary notes. Park/close-out without shame.','0','https://en.wikipedia.org/wiki/Goal_setting'],
+ ['g-m2m','M2M (many-to-many)','concept','A relationship where each side links to many of the other: one Journey spans many Interests, and one Interest can serve many Journeys. In Django: ManyToManyField (a hidden join table of id pairs).','0','https://docs.djangoproject.com/en/stable/topics/db/examples/many_to_many/'],
  ['g-sr','Spaced repetition','concept','Reviewing at widening intervals, timed to just before you’d forget.','2','https://en.wikipedia.org/wiki/Spaced_repetition'],
  ['g-fsrs','FSRS','concept','Modern spaced-repetition scheduler (successor to SM-2) predicting recall probability.','2','https://github.com/open-spaced-repetition/fsrs4anki'],
  ['g-recall','Active recall','concept','Learning by retrieving from memory rather than re-reading — the basis of the quiz-me loop.','0','https://en.wikipedia.org/wiki/Active_recall'],
- ['g-adr','Decision log (ADR)','concept','A record of each architectural decision, rationale, and rejected alternatives. Lives in system-design.','0','https://adr.github.io/'],
+ ['g-adr','ADR / DR (decision record)','concept','ADR = Architecture Decision Record — a short write-up of one decision: what, why, rejected alternatives. Ours are numbered DR-1, DR-2… (Decision Record) in the system-design decision log.','0','https://adr.github.io/'],
  ['g-sse','SSE vs WebSockets','concept','Two ways to stream server→client — SSE (one-way) for tokens, WebSockets (two-way) for a live feed.','3','https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events'],
  ['g-small','Small worlds','concept','A model small enough to hold entirely in your head — building deliberately so I stay oriented.','0','https://en.wikipedia.org/wiki/Mental_model']
 ];

@@ -181,9 +181,9 @@ User        (django.contrib.auth.User)
 Interest    top-level thing I care about (hobby, learning track, curiosity)
 Item        concrete thing inside an Interest (a project, book, resource, subtopic)
 Note        freeform text, attached to an Item OR standalone
-Tag         M2M folksonomy on Notes/Items
+Tag         many-to-many folksonomy on Notes/Items
 Attachment  file/image on a Note (local FS first; R2 later)
-Journey     a goal spanning one or more Interests (M2M) — narrative (md),
+Journey     a goal spanning one or more Interests (many-to-many) — narrative (md),
             status: active / parked / done / closed-out
 Milestone   ordered step in a Journey; optional target date; re-baseline-able
             (slipping = recorded re-plan, never red "overdue" shaming)
@@ -325,7 +325,7 @@ New section, per the reframe. As I execute I'll need working familiarity with:
 - [ ] Docker Compose: Django + Postgres+pgvector + Redis
 - [ ] Base settings with `django-environ`; wire `ruff` / `black` / `pytest` / `pre-commit`
 - [ ] DRF + JWT (SimpleJWT) auth; single seeded superuser (me)
-- [ ] Models: `Interest`, `Item`, `Note`, `Tag`, `Attachment`, `Journey` (M2M → Interests), `Milestone`, `Metric` — each with `user_id` FK, **plus `updated_at` + soft-delete tombstone on every model** (sync-ready per §4.4)
+- [ ] Models: `Interest`, `Item`, `Note`, `Tag`, `Attachment`, `Journey` (many-to-many → Interests), `Milestone`, `Metric` — each with `user_id` FK, **plus `updated_at` + soft-delete tombstone on every model** (sync-ready per §4.4)
 - [ ] Enable pgvector extension via migration (empty embedding column on `Note` now, populate in Phase 2)
 - [ ] DRF serializers + viewsets for all models (the shared client API)
 - [ ] Django admin registrations for everything

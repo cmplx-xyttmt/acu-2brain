@@ -61,9 +61,9 @@
   </section>
 
   <section id="decisions">
-    <div class="eyebrow">02 — Decision log (ADR-lite)</div>
+    <div class="eyebrow">02 — Decision log</div>
     <h2>What we chose, why, and what we rejected</h2>
-    <p class="kicker">Newest decisions can supersede older ones — superseded entries get marked, never deleted.</p>
+    <p class="kicker">Each entry is a <b>DR — a Decision Record</b>: what we chose, the rationale, and the alternatives we rejected. (The pattern is borrowed from <b>ADRs, Architecture Decision Records</b> — a lightweight convention for writing decisions down so future-you knows why.) Newest decisions can supersede older ones — superseded entries get marked, never deleted.</p>
 
     <div class="dr card"><div class="drh"><span class="drid">DR-1</span><h3>Backend: Django + DRF, API-first from Phase 0</h3><span class="pill c status-accepted">accepted · 2026-07</span></div>
       <p class="why">Batteries-included admin/auth/ORM/migrations; DRF gives one JSON contract for all three clients. Concurrency pushed to Celery/edge, so the web tier needn't be async.</p>
@@ -113,7 +113,7 @@
       <p class="why">Copy-into-repo components you own (no lock-in), accessible via Radix, themeable via Tailwind tokens; fits Next.js and a non-designer building solo. Design foundations live in <code>design-system.md</code>, grown not front-loaded.</p>
       <p class="rej"><b>Rejected:</b> hand-rolled Tailwind (slow, re-solve a11y); Mantine/Chakra (opinionated, harder bespoke identity).</p></div>
 
-    <div class="dr card"><div class="drh"><span class="drid">DR-13</span><h3>Journeys (goal-lite) in Phase 0: Journey M2M→Interests + Milestone + Metric</h3><span class="pill c status-accepted">accepted · 2026-07</span></div>
+    <div class="dr card"><div class="drh"><span class="drid">DR-13</span><h3>Journeys (goal-lite) in Phase 0: Journey many-to-many→Interests + Milestone + Metric</h3><span class="pill c status-accepted">accepted · 2026-07</span></div>
       <p class="why">A goal spans interests (interview-prep across DSA + system design + Go) so it can't <em>be</em> an Interest — it's an overlay that references, not a container. Rides the substrate: reviews/retros are templated Notes; notes link to milestones. Manual scoreboard v1 (derivation open — §6.8). Anti-shame mechanics first-class: park/close-out, re-baseline instead of "overdue". Ships in Phase 0 because it's pure CRUD and the live <code>dist-sys-interview-prep</code> plan is the dogfooding driver; review push-prompts → Phase 2, journey-aware coach → Phase 3.</p>
       <p class="rej"><b>Rejected:</b> a parallel tracker entity separate from notes (forks the substrate); deferring wholly to Phase 2 (loses the live use case); parking in ideas.md (under-serves a current need).</p></div>
 

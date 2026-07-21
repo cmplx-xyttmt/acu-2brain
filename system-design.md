@@ -22,7 +22,7 @@ The canonical component diagram lives in [`plan.md §4.9`](./plan.md). This docu
 
 ## 2. Decision log
 
-ADR-lite. Each decision: what we chose, why, what we rejected, and its status. Newest decisions can supersede older ones — mark the old entry `Superseded by DR-N` rather than editing history away.
+ADR-lite (ADR = Architecture Decision Record — a short write-up of one decision). Each entry is a **DR** (Decision Record): what we chose, why, what we rejected, and its status. Newest decisions can supersede older ones — mark the old entry `Superseded by DR-N` rather than editing history away.
 
 | ID | Decision | Rationale | Alternatives rejected | Status | Since |
 |---|---|---|---|---|---|
@@ -38,7 +38,7 @@ ADR-lite. Each decision: what we chose, why, what we rejected, and its status. N
 | **DR-10** | **Object storage: Cloudflare R2** | S3-compatible, no egress fees, pairs with Cloudflare front. Local FS in Phase 0. | AWS S3 (egress costs); MinIO self-host (ops). | Accepted | 2026-07 |
 | **DR-11** | **CLI: parked as a future footnote, not scheduled** | Near-free to add later for a dev; but adds no engagement-pillar value, so not a phase. | Building it early — deferred. | Parked | 2026-07 |
 | **DR-12** | **Frontend component substrate: shadcn/ui + Tailwind + Radix** | Copy-into-repo components you own (no lock-in), accessible via Radix, themeable via Tailwind tokens; fits Next.js and a non-designer building solo. Design foundations captured in `design-system.md`, grown, not front-loaded. | Hand-rolled Tailwind (slow, re-solve a11y); batteries-included libs (Mantine/Chakra — opinionated, harder bespoke identity). | Accepted | 2026-07 |
-| **DR-13** | **Journeys (goal-lite) in Phase 0: `Journey` M2M→Interests + `Milestone` + `Metric`** | A goal spans interests (e.g. interview-prep across DSA + system design + Go) so it can't *be* an Interest. Rides the substrate: reviews/retros are templated Notes; notes link to milestones. Manual scoreboard v1 (derivation = open §6.8). Anti-shame mechanics first-class: park/close-out, re-baseline instead of "overdue". Ships in Phase 0 because it's pure CRUD and the live `dist-sys-interview-prep` plan is the dogfooding driver; rich behaviors (review push-prompts → Phase 2, journey-aware coach → Phase 3). | A parallel tracker entity separate from notes (forks the substrate); deferring wholly to Phase 2 (loses the live use case); parking in ideas.md (under-serves a current need). | Accepted | 2026-07 |
+| **DR-13** | **Journeys (goal-lite) in Phase 0: `Journey` many-to-many→Interests + `Milestone` + `Metric`** | A goal spans interests (e.g. interview-prep across DSA + system design + Go) so it can't *be* an Interest. Rides the substrate: reviews/retros are templated Notes; notes link to milestones. Manual scoreboard v1 (derivation = open §6.8). Anti-shame mechanics first-class: park/close-out, re-baseline instead of "overdue". Ships in Phase 0 because it's pure CRUD and the live `dist-sys-interview-prep` plan is the dogfooding driver; rich behaviors (review push-prompts → Phase 2, journey-aware coach → Phase 3). | A parallel tracker entity separate from notes (forks the substrate); deferring wholly to Phase 2 (loses the live use case); parking in ideas.md (under-serves a current need). | Accepted | 2026-07 |
 
 **Open decisions** (tracked in [`plan.md §6`](./plan.md), summarized here so the log is complete): one-feed-vs-two (§6.1), SR granularity (§6.2), persona anti-slop (§6.3), privacy/private-notes (§6.4), voice timing (§6.5), AI budget → model choice (§6.6), calendar direction (§6.7), journey metric derivation (§6.8).
 
@@ -65,7 +65,7 @@ ADR-lite. Each decision: what we chose, why, what we rejected, and its status. N
 
 ### 4.1 Core model (Phase 0)
 
-`User · Interest · Item · Note · Tag · Attachment · Journey · Milestone · Metric` — see [`plan.md §5 Phase 0`](./plan.md) for definitions. `Journey` is M2M→`Interest` (a goal spans interests); `Milestone`/`Metric` hang off a Journey; reviews are ordinary Notes attached to it (DR-13). Every model carries, from day one:
+`User · Interest · Item · Note · Tag · Attachment · Journey · Milestone · Metric` — see [`plan.md §5 Phase 0`](./plan.md) for definitions. `Journey` is many-to-many→`Interest` (a goal spans several interests, and an interest can serve several goals); `Milestone`/`Metric` hang off a Journey; reviews are ordinary Notes attached to it (DR-13). Every model carries, from day one:
 - `user_id` FK (multi-tenant-ready even though single-user now)
 - `updated_at` (server + client clocks; server authoritative on tie)
 - `deleted_at` **soft-delete tombstone** (never hard-delete synced rows — a hard delete can't propagate)

@@ -9,11 +9,11 @@
 
   // --- large soft colour blobs: the "something behind the glass" ---
   var blobs = [
-    { c: 'rgba(154,200,90,.55)', x: '4%',  y: '12%', s: 34 },
-    { c: 'rgba(76,165,140,.50)', x: '68%', y: '48%', s: 40 },
-    { c: 'rgba(242,177,94,.45)', x: '18%', y: '70%', s: 30 },
-    { c: 'rgba(46,134,89,.40)',  x: '82%', y: '4%',  s: 26 },
-    { c: 'rgba(217,110,67,.28)', x: '45%', y: '30%', s: 24 }
+    { c: 'rgba(154,200,90,.30)', x: '4%',  y: '12%', s: 34 },
+    { c: 'rgba(76,165,140,.26)', x: '68%', y: '48%', s: 40 },
+    { c: 'rgba(242,177,94,.22)', x: '18%', y: '70%', s: 30 },
+    { c: 'rgba(46,134,89,.20)',  x: '82%', y: '4%',  s: 26 },
+    { c: 'rgba(217,110,67,.14)', x: '45%', y: '30%', s: 24 }
   ];
   blobs.forEach(function (b, i) {
     var d = document.createElement('div');
@@ -25,7 +25,7 @@
   });
 
   // --- stones ---
-  [{ x: '6%', y: '82%', s: 84 }, { x: '90%', y: '64%', s: 56 }].forEach(function (s, i) {
+  [{ x: '90%', y: '68%', s: 60 }].forEach(function (s, i) {
     var d = document.createElement('div');
     d.className = 'o-stone';
     d.style.cssText = 'left:' + s.x + ';top:' + s.y + ';width:' + s.s + 'px;height:' + s.s + 'px;' +
@@ -35,7 +35,7 @@
 
   // --- random leaves (the design-directions-3 shape) ---
   var greens = ['#2E8659', '#5B9E5A', '#9AC85A', '#4CA58C', '#20603E'];
-  var COUNT = 12;
+  var COUNT = 6;
   for (var i = 0; i < COUNT; i++) {
     var wrap = document.createElement('div');      // wrapper floats vertically…
     wrap.className = 'o-leafwrap';
@@ -46,7 +46,7 @@
     wrap.style.cssText = 'left:' + (Math.random() * 96) + '%;top:' + (Math.random() * 92) + '%;' +
       (reduced ? '' : 'animation:o-float ' + (14 + Math.random() * 14) + 's ease-in-out ' + (-Math.random() * 12) + 's infinite alternate;');
     leaf.style.cssText = 'width:' + size + 'px;height:' + size + 'px;' +
-      'background:' + greens[i % greens.length] + ';opacity:' + (0.18 + Math.random() * 0.3).toFixed(2) + ';' +
+      'background:' + greens[i % greens.length] + ';opacity:' + (0.10 + Math.random() * 0.18).toFixed(2) + ';' +
       'transform:rotate(' + rot + 'deg);';
     wrap.appendChild(leaf);
     host.appendChild(wrap);
