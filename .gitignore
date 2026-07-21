@@ -1,0 +1,18 @@
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Python (Phase 0 scaffolding onwards)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+
+# Node (Phase 0 scaffolding onwards)
+node_modules/
+.next/
+dist/
+*.tsbuildinfo
