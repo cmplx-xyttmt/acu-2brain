@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2brain-cc — the small-world map</title>
+<link rel="stylesheet" href="assets/verdant.css">
+<style>
+  /* page-specific */
+  .hero{padding:46px 0 26px}
+  .hero h1{font-size:clamp(2.2rem,6vw,3.6rem)}
+  .hero .lede{font-size:clamp(1.08rem,2.3vw,1.35rem);color:var(--ink);max-width:38ch}
+  .hero .lede b{color:var(--emerald)}
+  .hero .sub{color:var(--muted);max-width:62ch;margin:16px 0 0}
+
+  .loop{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 8px}
+  .loop button{font:inherit;text-align:left;cursor:pointer;background:rgba(255,255,255,.52);
+    border:1px solid rgba(255,255,255,.78);border-top:3px solid var(--sc);border-radius:14px;
+    padding:14px;color:var(--ink);box-shadow:var(--shadow);transition:transform .15s}
+  .loop button:hover{transform:translateY(-3px)}
+  .loop button[aria-pressed=true]{box-shadow:0 0 0 1.5px var(--sc),var(--shadow)}
+  .loop .n{font-family:var(--mono);font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--sc)}
+  .loop .t{font-family:var(--serif);font-size:1.18rem;margin:5px 0 2px;color:var(--forest)}
+  .loop .p{font-family:var(--mono);font-size:.68rem;color:var(--faint)}
+  .loop-detail{border-left:3px solid var(--sc);padding:16px 19px;margin-top:6px}
+  .loop-detail h3{font-size:1.12rem;color:var(--sc)}
+  .loop-detail p{margin:.45em 0 0;color:var(--muted)}
+
+  .phases{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+  .phase{display:grid;grid-template-columns:56px 1fr;gap:14px;padding:14px 16px}
+  .phase .num{font-family:var(--serif);font-size:1.8rem;color:var(--moss);line-height:1}
+  .phase.here{box-shadow:0 0 0 1.5px var(--amber),var(--shadow)}
+  .phase .ptitle{font-family:var(--serif);font-size:1.12rem;color:var(--forest);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .phase p{margin:.4em 0 0;color:var(--muted);font-size:.92rem;max-width:none}
+
+  .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 16px}
+  .fbtn{font-family:var(--mono);font-size:.74rem;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);
+    color:var(--muted);border-radius:999px;padding:7px 13px;cursor:pointer}
+  .fbtn:hover{color:var(--forest)}
+  .fbtn[aria-pressed=true]{background:var(--gel-green);color:#fff;border-color:transparent}
+  .search{flex:1;min-width:160px;font-family:var(--mono);font-size:.8rem;background:rgba(255,255,255,.65);
+    border:1px solid rgba(255,255,255,.85);color:var(--ink);border-radius:999px;padding:8px 15px}
+  .search::placeholder{color:var(--faint)}
+  .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:12px}
+  .term{padding:14px 15px;display:flex;flex-direction:column;gap:8px;scroll-margin-top:80px;transition:box-shadow .3s}
+  .term.flash{box-shadow:0 0 0 2.5px var(--amber),var(--shadow)}
+  .term .tname{font-family:var(--mono);font-size:.92rem;font-weight:600;color:var(--forest)}
+  .term .def{font-size:.88rem;color:var(--muted);margin:0}
+  .term .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px;align-items:center}
+  .term a.doc{font-family:var(--mono);font-size:.72rem}
+  .empty{color:var(--faint);font-family:var(--mono);font-size:.84rem;padding:16px 2px;display:none}
+  @media (max-width:820px){.loop{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<nav class="site glass" aria-label="Explainer pages">
+  <span class="brand">2brain-cc</span>
+  <a class="tab on" href="index.html">Map</a>
+  <a class="tab" href="plan.html">Plan</a>
+  <a class="tab" href="system-design.html">System design</a>
+  <a class="tab" href="quiz.html">Quiz</a>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">the small-world map · living doc</div>
+  <h1>A second brain that trains the first one.</h1>
+  <p class="lede">Capture what you learn, <b>resurface</b> it on time, <b>train</b> your thinking on it, and stay <b>engaged</b> enough to come back.</p>
+  <p class="sub">The map I keep in my head while building — what the app is, why it's shaped this way, how the pieces fit. This page is the summary; <a href="plan.html">Plan</a> and <a href="system-design.html">System design</a> carry the full detail, and the <a href="quiz.html">Quiz</a> checks I still understand it. Styled in <b>Verdant Glass</b> — the app's own design language.</p>
+</header>
+
+<div class="wrap">
+  <div class="jump glass">
+    <a href="#what">What it is</a><a href="#loop">The loop</a><a href="#who">Who it's for</a>
+    <a href="#architecture">System map</a><a href="#roadmap">The route</a><a href="#glossary">Glossary</a><a href="#future">Explorations</a>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="what">
+    <div class="eyebrow">01 — What it is</div>
+    <h2>One product, not three</h2>
+    <p class="kicker">2brain-cc is a personal super-charger and self-improver. Not a passive note vault, not "just a coach," not "just a feed" — one loop where capture, resurface, train, and engage feed each other.</p>
+    <div class="callout"><b>The wager.</b> Learning sticks when it's timely, social, and a little bit fun. So the same notes that go in come back as review cards, as writing prompts a coach critiques, and as posts a cast of AI personas argue over — all grounded in <em>my</em> material, never generic filler.</div>
+    <p>Everything reads from and writes back to one sacred substrate: the notes. Features sit on top of that substrate; the substrate never bends to serve a feature. <b>Journeys</b> — goals spanning several interests, with milestones and a scoreboard — ride that same substrate.</p>
+  </section>
+
+  <section id="loop">
+    <div class="eyebrow">02 — The core loop</div>
+    <h2>Four surfaces, one circuit</h2>
+    <p class="kicker">Each surface has its own colour — the same meaning-coding the app itself uses (emerald · teal · amber · clay). Click a stage.</p>
+    <div class="loop" id="loop">
+      <button data-loop="capture" style="--sc:var(--s-capture)" aria-pressed="true">
+        <div class="n">Capture</div><div class="t">Store</div><div class="p">Phase 0–1</div></button>
+      <button data-loop="resurface" style="--sc:var(--s-resurface)" aria-pressed="false">
+        <div class="n">Resurface</div><div class="t">Surface</div><div class="p">Phase 2</div></button>
+      <button data-loop="train" style="--sc:var(--s-train)" aria-pressed="false">
+        <div class="n">Train</div><div class="t">Sharpen</div><div class="p">Phase 3 · 5</div></button>
+      <button data-loop="engage" style="--sc:var(--s-engage)" aria-pressed="false">
+        <div class="n">Engage</div><div class="t">Return</div><div class="p">Phase 4 · 6+</div></button>
+    </div>
+    <div class="loop-detail card" id="loopDetail" style="--sc:var(--s-capture)"></div>
+  </section>
+
+  <section id="who">
+    <div class="eyebrow">03 — Who it's for</div>
+    <h2>Designed for a mind that moves fast</h2>
+    <p class="kicker">Many interests at once, jumps between them, leaves things half-finished, loses interest in dry tools. The design meets that mind instead of shaming it.</p>
+    <div class="grid c3">
+      <div class="card"><h4>Don't punish drift</h4><p class="kicker" style="margin:6px 0 0">No streaks to break. Progress is non-linear; momentum decays gently rather than resetting. Journey milestones <em>re-baseline</em> — never a red "overdue".</p></div>
+      <div class="card"><h4>Capture in under 2s</h4><p class="kicker" style="margin:6px 0 0">A thought I can't catch instantly is lost — global hotkey, share-sheet, offline capture everywhere.</p></div>
+      <div class="card"><h4>Be entertaining</h4><p class="kicker" style="margin:6px 0 0">Engagement is a requirement. If it's boring I won't come back, and nothing else matters.</p></div>
+      <div class="card"><h4>Rescue, don't nag</h4><p class="kicker" style="margin:6px 0 0">Half-finished things surface gently with three honest options: park, close out, or resume small.</p></div>
+      <div class="card"><h4>AI collaborates</h4><p class="kicker" style="margin:6px 0 0">The AI prompts, critiques, quizzes — the thinking stays mine.</p></div>
+      <div class="card"><h4>My data is walkable</h4><p class="kicker" style="margin:6px 0 0">Full export from day one. Years of thinking live here; I must be able to leave with it.</p></div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <div class="eyebrow">04 — System map</div>
+    <h2>How the pieces fit</h2>
+    <p class="kicker">One backend is the source of truth; three clients share one TypeScript contract; the desktop app works offline. <b>Click any chip</b> to jump to its glossary definition. Full detail: <a href="system-design.html">System design</a>.</p>
+    <div class="arch" id="arch">
+      <div class="layer"><div class="lname">Clients — one type contract, three surfaces</div>
+        <div class="chips">
+          <span class="chip" data-term="g-nextjs">Next.js PWA <small>· web</small></span>
+          <span class="chip" data-term="g-react">React</span>
+          <span class="chip" data-term="g-ts">TypeScript</span>
+          <span class="chip" data-term="g-tailwind">Tailwind</span>
+          <span class="chip" data-term="g-shadcn">shadcn/ui</span>
+          <span class="chip" data-term="g-tauri">Tauri <small>· desktop</small></span>
+          <span class="chip" data-term="g-expo">Expo / RN <small>· mobile</small></span>
+          <span class="chip" data-term="g-sqlite">SQLite</span>
+          <span class="chip" data-term="g-idb">IndexedDB</span>
+          <span class="chip" data-term="g-pwa">PWA / service worker</span>
+        </div></div>
+      <div class="layer"><div class="lname">Sync — REST + /sync delta · last-write-wins</div>
+        <div class="chips">
+          <span class="chip" data-term="g-offline">Offline-first</span>
+          <span class="chip" data-term="g-lww">Last-write-wins</span>
+          <span class="chip" data-term="g-tombstone">Tombstones</span>
+          <span class="chip" data-term="g-jwt">JWT auth</span>
+        </div></div>
+      <div class="layer"><div class="lname">Edge — in front of the origin</div>
+        <div class="chips">
+          <span class="chip" data-term="g-cloudflare">Cloudflare CDN/WAF</span>
+          <span class="chip" data-term="g-workers">Workers / Queues <small>· later</small></span>
+          <span class="chip" data-term="g-r2">R2 storage</span>
+        </div></div>
+      <div class="layer"><div class="lname">Backend — source of truth, on Fly.io</div>
+        <div class="chips">
+          <span class="chip" data-term="g-django">Django</span>
+          <span class="chip" data-term="g-drf">DRF</span>
+          <span class="chip" data-term="g-flyio">Fly.io</span>
+          <span class="chip" data-noterm>Auth · Notes · Journeys · /sync · Feed · Coach · Export</span>
+        </div></div>
+      <div class="layer"><div class="lname">Data &amp; jobs</div>
+        <div class="chips">
+          <span class="chip" data-term="g-postgres">PostgreSQL</span>
+          <span class="chip" data-term="g-pgvector">pgvector</span>
+          <span class="chip" data-term="g-redis">Redis</span>
+          <span class="chip" data-term="g-celery">Celery + Beat</span>
+        </div></div>
+      <div class="layer"><div class="lname">AI services — behind a swappable abstraction</div>
+        <div class="chips">
+          <span class="chip" data-term="g-claude">Claude (Anthropic SDK)</span>
+          <span class="chip" data-term="g-cache">Prompt caching</span>
+          <span class="chip" data-term="g-agent">Claude Agent SDK</span>
+          <span class="chip" data-term="g-embed">Embeddings</span>
+          <span class="chip" data-term="g-whisper">Whisper STT</span>
+          <span class="chip" data-term="g-tts">ElevenLabs / TTS</span>
+        </div></div>
+    </div>
+    <div class="callout green"><b>Why this shape?</b> Three clients + an offline desktop app force two things: the backend is <em>API-first from day one</em>, and the UI is <em>one shared TS codebase</em> — which is exactly why server-rendered templates (HTMX) aren't in the stack. An offline app can't wrap a server that isn't there.</div>
+    <p class="eyebrow" style="margin-top:18px">A note's shape carries its own sync metadata</p>
+    <pre><span class="c">// every synced record, from Phase 0</span>
+{
+  "id": <span class="s">"note_7f3a…"</span>,
+  "user_id": <span class="s">"me"</span>,
+  "body": <span class="s">"pgvector does ANN search inside Postgres"</span>,
+  "updated_at": <span class="s">"2026-07-21T09:12:33Z"</span>,   <span class="c">// clock for last-write-wins</span>
+  "deleted_at": <span class="k">null</span>                        <span class="c">// tombstone, never a hard delete</span>
+}</pre>
+  </section>
+
+  <section id="roadmap">
+    <div class="eyebrow">05 — The route</div>
+    <h2>Ship each phase as if it were the last</h2>
+    <p class="kicker">Interface investment is front-loaded: phases 0–1 make capture work everywhere and offline; every feature phase shifts one step later. Full phase detail + TODOs: <a href="plan.html">Plan</a>.</p>
+    <div class="phases">
+      <div class="phase card here" >
+        <div class="num">0</div>
+        <div><div class="ptitle">Note substrate — API-first web PWA <span class="pill solid">you are here · planning</span></div>
+        <p>Interests, items, notes, tags — plus <b>Journeys</b> (goals spanning interests, milestones + manual scoreboard). DRF + JWT, pgvector extension on, full-text search, full export. Sync-ready schema from the first migration.</p></div>
+      </div>
+      <div class="phase card"><div class="num">1</div>
+        <div><div class="ptitle">Ubiquitous capture — Desktop + Mobile <span class="pill c" style="--pc:var(--s-capture)">capture</span></div>
+        <p>Tauri desktop (global-hotkey bar, offline SQLite); Expo mobile (share-sheet, voice capture, push). The <code>/sync</code> layer lands here (last-write-wins).</p></div></div>
+      <div class="phase card"><div class="num">2</div>
+        <div><div class="ptitle">Resurface <span class="pill c" style="--pc:var(--s-resurface)">resurface</span></div>
+        <p>Spaced repetition, reminders + morning briefing via Phase-1 push, journey review prompts (the Sunday review), calendar sync, semantic search live.</p></div></div>
+      <div class="phase card"><div class="num">3</div>
+        <div><div class="ptitle">Train — coach v1 <span class="pill c" style="--pc:var(--s-train)">train</span></div>
+        <p>Writing prompts, streaming critique, quiz-from-material, journey-aware coaching, Whisper dictation. First real Claude usage + prompt caching.</p></div></div>
+      <div class="phase card"><div class="num">4</div>
+        <div><div class="ptitle">Engage — persona feed <span class="pill c" style="--pc:var(--s-engage)">engage</span></div>
+        <p>Workers turn notes into a living feed; 2–3 personas with distinct views comment and disagree.</p></div></div>
+      <div class="phase card"><div class="num">5</div>
+        <div><div class="ptitle">Voice conversations <span class="pill c" style="--pc:var(--s-train)">train</span></div>
+        <p>Realtime spoken coaching — latency budget, interruption handling, optional persona voices.</p></div></div>
+      <div class="phase card"><div class="num">6+</div>
+        <div><div class="ptitle">Games &amp; new mechanisms <span class="pill c" style="--pc:var(--s-engage)">engage</span></div>
+        <p>Interactive educational games and whatever real usage proves worth building. Dessert, not the main course.</p></div></div>
+    </div>
+  </section>
+
+  <section id="glossary">
+    <div class="eyebrow">06 — Tech &amp; concepts</div>
+    <h2>Everything I'll pick up on the way</h2>
+    <p class="kicker">Filter by layer or search; each card links to real docs.</p>
+    <div class="filters" id="filters">
+      <button class="fbtn" data-f="all" aria-pressed="true">All</button>
+      <button class="fbtn" data-f="client">Clients &amp; Sync</button>
+      <button class="fbtn" data-f="backend">Backend &amp; Data</button>
+      <button class="fbtn" data-f="ai">AI</button>
+      <button class="fbtn" data-f="concept">Concepts</button>
+      <input class="search" id="gsearch" type="search" placeholder="search terms…" aria-label="Search terms">
+    </div>
+    <div class="gloss" id="gloss"></div>
+    <div class="empty" id="empty">No terms match that.</div>
+  </section>
+
+  <section id="future">
+    <div class="eyebrow">07 — Explorations</div>
+    <h2>The learning project, later</h2>
+    <p class="kicker">Once a surface is stable and well-tested, it's fair game to re-build in another language — for the education. Parked, deliberately off the roadmap.</p>
+    <div class="grid c3">
+      <div class="card"><h4>Backend → Rust / Go / Kotlin</h4><p class="kicker" style="margin:6px 0 0">Whole backend, or peel one hot service (the <code>/sync</code> reconciler) behind the same REST contract.</p></div>
+      <div class="card"><h4>Frontend → Svelte</h4><p class="kicker" style="margin:6px 0 0">Re-implement the web UI in SvelteKit against the unchanged API.</p></div>
+      <div class="card"><h4>Desktop &amp; mobile → Kotlin Multiplatform</h4><p class="kicker" style="margin:6px 0 0">A genuinely native client sharing logic across desktop and mobile.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>Readable rendering of <b>plan.md</b> · <b>system-design.md</b> · <b>ideas.md</b> — the markdown stays canonical; this site is the tour. Living doc: it changes as the build does.</div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--s-capture)"></i>Capture</span>
+      <span><i class="dot" style="background:var(--s-resurface)"></i>Resurface</span>
+      <span><i class="dot" style="background:var(--s-train)"></i>Train</span>
+      <span><i class="dot" style="background:var(--s-engage)"></i>Engage</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const LOOP={
+ capture:{c:'--s-capture',t:'Capture — the sacred substrate',d:'Notes, interests, items, tags — and Journeys riding on top. Reachable from web, desktop, and mobile, online or off: a global hotkey on desktop, share-sheet and voice on mobile. Everything else reads from and writes back to this.'},
+ resurface:{c:'--s-resurface',t:'Resurface — brain-cache prefetch',d:'Spaced repetition brings old notes back at the right moment; reminders, the morning briefing, and journey review prompts arrive by push; semantic search (pgvector) lets meaning find things again.'},
+ train:{c:'--s-train',t:'Train — deliberate practice',d:'An AI coach turns my material into writing prompts, critiques my responses, quizzes me — aware of my active Journey — and later holds real spoken conversations.'},
+ engage:{c:'--s-engage',t:'Engage — the reason I come back',d:'AI personas with distinct personalities comment on and argue over my notes; interactive games let me explore material by playing with it. Dopamine-tuned, so the loop actually closes.'}
+};
+const detail=document.getElementById('loopDetail');
+function showLoop(k){const o=LOOP[k];detail.style.setProperty('--sc','var('+o.c+')');
+ detail.innerHTML='<h3>'+o.t+'</h3><p>'+o.d+'</p>';
+ document.querySelectorAll('#loop button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.loop===k));}
+document.querySelectorAll('#loop button').forEach(b=>b.addEventListener('click',()=>showLoop(b.dataset.loop)));
+showLoop('capture');
+
+const LC={client:'--s-capture',backend:'--s-resurface',ai:'--s-train',concept:'--s-engage'};
+const TERMS=[
+ ['g-nextjs','Next.js','client','React framework (App Router, SSR/RSC) — the web UI and source of shared components.','2','https://nextjs.org/docs'],
+ ['g-react','React','client','Component UI library underneath both the web app and React Native.','2','https://react.dev/'],
+ ['g-ts','TypeScript','client','Typed JavaScript — the one contract shared across web, desktop, and mobile.','2','https://www.typescriptlang.org/docs/'],
+ ['g-tailwind','Tailwind CSS','client','Utility-class CSS framework — the styling layer, where the Verdant Glass tokens live.','0','https://tailwindcss.com/docs'],
+ ['g-shadcn','shadcn/ui','client','Copy-into-your-repo React components on Radix + Tailwind — you own the code. The Phase 0 substrate.','0','https://ui.shadcn.com/'],
+ ['g-radix','Radix UI','client','Unstyled, accessible React primitives underneath shadcn/ui.','0','https://www.radix-ui.com/'],
+ ['g-pwa','PWA / Service Worker','client','A web app that installs and works offline via a background worker + manifest.','0','https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps'],
+ ['g-tauri','Tauri','client','Wraps the web app into a tiny native desktop binary (Rust core) with global-shortcut + tray APIs.','1','https://tauri.app/'],
+ ['g-expo','Expo / React Native','client','Native iOS/Android from React — push, share-sheet, audio. Shares TS types with web.','1','https://docs.expo.dev/'],
+ ['g-idb','IndexedDB','client','The browser’s local database — the web PWA’s offline cache.','1','https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API'],
+ ['g-sqlite','SQLite','client','Embedded file database — the local cache inside desktop and mobile clients.','1','https://www.sqlite.org/docs.html'],
+ ['g-offline','Offline-first','client','The client works offline and treats the network as an enhancement, not a requirement.','1','https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Offline_Service_workers'],
+ ['g-lww','Last-write-wins','concept','Conflict rule: the change with the newer timestamp wins. Simple, fine for a single user; the loser is kept as a revision.','1','https://en.wikipedia.org/wiki/Eventual_consistency'],
+ ['g-tombstone','Tombstone','concept','A soft-delete marker (deleted_at) instead of removing the row — so the deletion itself can sync.','1','https://en.wikipedia.org/wiki/Tombstone_(data_store)'],
+ ['g-jwt','JWT auth','concept','Signed token proving who you are on every request — one login contract for all three clients.','0','https://jwt.io/introduction'],
+ ['g-django','Django','backend','Batteries-included Python web framework — admin, ORM, migrations, auth. The backbone.','0','https://docs.djangoproject.com/'],
+ ['g-drf','Django REST Framework','backend','Builds the JSON API on Django — serializers, viewsets, auth. In from Phase 0.','0','https://www.django-rest-framework.org/'],
+ ['g-postgres','PostgreSQL','backend','The relational database and single source of truth.','0','https://www.postgresql.org/docs/'],
+ ['g-pgvector','pgvector','backend','Postgres extension storing embeddings and doing nearest-neighbour (semantic) search in the same DB.','2','https://github.com/pgvector/pgvector'],
+ ['g-redis','Redis','backend','In-memory store: Celery broker, cache, rate-limiter.','2','https://redis.io/docs/latest/'],
+ ['g-celery','Celery + Beat','backend','Background + scheduled jobs off the request path: SR, reminders, personas, embeddings.','2','https://docs.celeryq.dev/'],
+ ['g-flyio','Fly.io','backend','Hosts Django + Celery + managed Postgres together.','0','https://fly.io/docs/'],
+ ['g-cloudflare','Cloudflare','backend','DNS, CDN, WAF in front of the origin from launch.','0','https://developers.cloudflare.com/'],
+ ['g-workers','Cloudflare Workers / Queues','backend','Edge compute for AI streaming and persona queues, added later.','3','https://developers.cloudflare.com/workers/'],
+ ['g-r2','Cloudflare R2','backend','S3-compatible object storage (no egress fees) for files and audio.','0','https://developers.cloudflare.com/r2/'],
+ ['g-claude','Claude (Anthropic SDK)','ai','The reasoning engine behind coach, personas, synthesis.','3','https://docs.anthropic.com/'],
+ ['g-cache','Prompt caching','ai','Caches a stable prompt prefix so repeated calls are far cheaper — the key cost lever at feed scale.','3','https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching'],
+ ['g-agent','Claude Agent SDK','ai','Framework for multi-step tool use — lets the coach act, not just reply.','3','https://docs.claude.com/en/api/agent-sdk/overview'],
+ ['g-embed','Embeddings','ai','Vectors encoding meaning, so similar notes sit near each other — powers semantic search.','2','https://docs.anthropic.com/en/docs/build-with-claude/embeddings'],
+ ['g-whisper','Whisper (STT)','ai','Speech-to-text for voice capture and, later, spoken coaching.','3','https://platform.openai.com/docs/guides/speech-to-text'],
+ ['g-tts','ElevenLabs / TTS','ai','Text-to-speech so the coach and personas can talk back.','5','https://elevenlabs.io/docs'],
+ ['g-journey','Journey','concept','A goal spanning multiple interests (M2M), with re-baseline-able milestones, a metric scoreboard, and reviews captured as ordinary notes. Park/close-out without shame.','0','https://en.wikipedia.org/wiki/Goal_setting'],
+ ['g-sr','Spaced repetition','concept','Reviewing at widening intervals, timed to just before you’d forget.','2','https://en.wikipedia.org/wiki/Spaced_repetition'],
+ ['g-fsrs','FSRS','concept','Modern spaced-repetition scheduler (successor to SM-2) predicting recall probability.','2','https://github.com/open-spaced-repetition/fsrs4anki'],
+ ['g-recall','Active recall','concept','Learning by retrieving from memory rather than re-reading — the basis of the quiz-me loop.','0','https://en.wikipedia.org/wiki/Active_recall'],
+ ['g-adr','Decision log (ADR)','concept','A record of each architectural decision, rationale, and rejected alternatives. Lives in system-design.','0','https://adr.github.io/'],
+ ['g-sse','SSE vs WebSockets','concept','Two ways to stream server→client — SSE (one-way) for tokens, WebSockets (two-way) for a live feed.','3','https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events'],
+ ['g-small','Small worlds','concept','A model small enough to hold entirely in your head — building deliberately so I stay oriented.','0','https://en.wikipedia.org/wiki/Mental_model']
+];
+const gloss=document.getElementById('gloss'),empty=document.getElementById('empty');
+gloss.innerHTML=TERMS.map(function(r){
+ var id=r[0],name=r[1],cat=r[2],def=r[3],ph=r[4],url=r[5];
+ return '<div class="term card" id="'+id+'" data-cat="'+cat+'" data-txt="'+(name+' '+def).toLowerCase().replace(/"/g,'')+'">'
+  +'<span class="tname">'+name+'</span><p class="def">'+def+'</p>'
+  +'<div class="meta"><span class="pill c" style="--pc:var('+LC[cat]+')">'+cat+'</span>'
+  +'<span class="pill">Phase '+ph+'</span>'
+  +'<a class="doc" href="'+url+'" target="_blank" rel="noopener">docs ↗</a></div></div>';
+}).join('');
+var curF='all',curQ='';
+function applyFilter(){var shown=0;
+ document.querySelectorAll('.term[data-cat]').forEach(function(el){
+  var ok=(curF==='all'||el.dataset.cat===curF)&&(!curQ||el.dataset.txt.indexOf(curQ)>-1);
+  el.style.display=ok?'':'none';if(ok)shown++;});
+ empty.style.display=shown?'none':'block';}
+document.querySelectorAll('#filters .fbtn').forEach(function(b){b.addEventListener('click',function(){
+ curF=b.dataset.f;document.querySelectorAll('#filters .fbtn').forEach(function(x){x.setAttribute('aria-pressed',x===b);});applyFilter();});});
+document.getElementById('gsearch').addEventListener('input',function(e){curQ=e.target.value.trim().toLowerCase();applyFilter();});
+document.querySelectorAll('.chip[data-term]').forEach(function(ch){ch.addEventListener('click',function(){
+ var t=document.getElementById(ch.dataset.term);if(!t)return;
+ curF='all';curQ='';document.getElementById('gsearch').value='';
+ document.querySelectorAll('#filters .fbtn').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.f==='all');});
+ applyFilter();t.scrollIntoView({behavior:'smooth',block:'center'});
+ t.classList.add('flash');setTimeout(function(){t.classList.remove('flash');},1400);});});
+</script>
+</body>
+</html>

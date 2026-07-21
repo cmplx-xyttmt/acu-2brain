@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2brain-cc — System design (how &amp; why)</title>
+<link rel="stylesheet" href="assets/verdant.css">
+<style>
+  .dr{padding:15px 17px;margin-bottom:12px}
+  .dr .drh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+  .dr .drid{font-family:var(--mono);font-weight:700;font-size:.8rem;color:var(--emerald)}
+  .dr h3{font-size:1.06rem}
+  .dr .why{font-size:.92rem;color:var(--ink);margin:.2em 0 0}
+  .dr .rej{font-size:.86rem;color:var(--muted);margin:.5em 0 0}
+  .dr .rej b{color:var(--clay);font-weight:600}
+  .status-parked{--pc:var(--amber)} .status-accepted{--pc:var(--emerald)}
+  .comp td:first-child{font-weight:600;color:var(--forest);white-space:nowrap}
+  /* sync diagram */
+  .syncd{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin:16px 0}
+  .dev{padding:13px 15px}
+  .dev .dn{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .rec{font-family:var(--mono);font-size:.72rem;background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.85);
+    border-radius:9px;padding:7px 9px;margin-bottom:6px;line-height:1.5}
+  .rec b{color:var(--pine)} .rec .win{color:var(--emerald);font-weight:700} .rec .lose{color:var(--clay)}
+  .syncmid{display:flex;flex-direction:column;gap:8px;align-items:center;font-family:var(--mono);font-size:.68rem;color:var(--muted)}
+  .arrow{font-size:1.1rem;color:var(--moss)}
+  @media (max-width:720px){.syncd{grid-template-columns:1fr}.syncmid{flex-direction:row;justify-content:center}}
+</style>
+</head>
+<body>
+
+<nav class="site glass" aria-label="Explainer pages">
+  <span class="brand">2brain-cc</span>
+  <a class="tab" href="index.html">Map</a>
+  <a class="tab" href="plan.html">Plan</a>
+  <a class="tab on" href="system-design.html">System design</a>
+  <a class="tab" href="quiz.html">Quiz</a>
+</nav>
+
+<header class="page wrap">
+  <div class="eyebrow">how &amp; why · readable rendering of <code>system-design.md</code></div>
+  <h1>System design</h1>
+  <p class="lede">The architecture, every decision with its rationale and rejected alternatives, the sync protocol, and the future explorations. When a decision changes, the markdown changes first — then this page.</p>
+</header>
+
+<div class="wrap"><div class="jump glass">
+  <a href="#glance">At a glance</a><a href="#decisions">Decision log</a><a href="#components">Components</a>
+  <a href="#data">Data &amp; sync</a><a href="#crosscut">Cross-cutting</a><a href="#explorations">Explorations</a><a href="#changelog">Change log</a>
+</div></div>
+
+<main class="wrap">
+  <section id="glance">
+    <div class="eyebrow">01 — At a glance</div>
+    <h2>Single user, multi-client, offline-tolerant</h2>
+    <div class="grid c2" style="margin-top:14px">
+      <div class="card"><h4>One backend</h4><p class="kicker" style="margin:6px 0 0">Django + DRF, API-first from Phase 0. Postgres is the source of truth. Hosted on Fly.io, Cloudflare in front.</p></div>
+      <div class="card"><h4>Three clients, one contract</h4><p class="kicker" style="margin:6px 0 0">Next.js PWA (web) · Tauri (desktop, wraps the web app) · Expo/RN (native mobile). Two codebases sharing TypeScript types.</p></div>
+      <div class="card"><h4>Offline-tolerant</h4><p class="kicker" style="margin:6px 0 0">Each client keeps a local cache (SQLite / IndexedDB); a <code>/sync</code> delta endpoint reconciles with last-write-wins.</p></div>
+      <div class="card"><h4>Async off the request path</h4><p class="kicker" style="margin:6px 0 0">Celery + Redis run AI generation, spaced repetition, reminders; Cloudflare Workers join at the edge later.</p></div>
+    </div>
+  </section>
+
+  <section id="decisions">
+    <div class="eyebrow">02 — Decision log (ADR-lite)</div>
+    <h2>What we chose, why, and what we rejected</h2>
+    <p class="kicker">Newest decisions can supersede older ones — superseded entries get marked, never deleted.</p>
+
+    <div class="dr card"><div class="drh"><span class="drid">DR-1</span><h3>Backend: Django + DRF, API-first from Phase 0</h3><span class="pill c status-accepted">accepted · 2026-07</span></div>
+      <p class="why">Batteries-included admin/auth/ORM/migrations; DRF gives one JSON contract for all three clients. Concurrency pushed to Celery/edge, so the web tier needn't be async.</p>
+      <p class="rej"><b>Rejected:</b> FastAPI (async-first) — real, but Phase 0 is CRUD where Django's maturity + admin win; async need is satisfied by workers.</p></div>
+
+    <div class="dr card"><div class="drh"><span class="drid">DR-2</span><h3>Frontend: Next.js (React + TS) PWA</h3><span class="pill c status-accepted">accepted · supersedes HTMX plan</span></div>
+      <p class="why">Primary rich surface; installable/offline-capable; shared UI + types feed desktop and mobile.</p>
+      <p class="rej"><b>Rejected:</b> HTMX/Alpine — can't power an <em>offline</em> desktop app (server-rendered), and three clients would mean three divergent UIs.</p></div>
+
+    <div class="dr card"><div class="drh"><span class="drid">DR-3</span><h3>Desktop: Tauri wrapping the Next.js app</h3><span class="pill c status-accepted">accepted · 2026-07</span></div>
+      <p class="why">Reuses the web UI; tiny footprint; Rust core; first-class global-shortcut + tray APIs for instant capture; local SQLite for offline.</p>
+      <p class="rej"><b>Rejected:</b> Electron (heavier); a separate native desktop app (divergent UI, more work).</p></div>
+
+    <div class="dr card"><div class="drh"><span class="drid">DR-4</span><h3>Mobile: native Expo / React Native</h3><span class="pill c status-accepted">accepted · 2026-07</span></div>
+      <p class="why">Real push (morning briefing, reminders), share-sheet capture, voice capture, widgets — the ambient value iOS PWAs can't reliably deliver. Shares TS types with web.</p>
+      <p class="rej"><b>Rejected:</b> mobile PWA only (weak iOS push/background); Flutter (new language, no type sharing).</p></div>
+
+    <div class="dr card"><div class="drh"><span class="drid">DR-5</span><h3>Offline scope v1: capture + cached reads, last-write-wins</h3><span class="pill c status-accepted">accepted · 2026-07</span></div>
+      <p class="why">Real offline value (write anywhere, read recent) without a full CRDT sync engine. Pragmatic for a single user.</p>
+      <p class="rej"><b>Rejected:</b> full local-first/CRDT (heaviest build); capture-queue-only (can't read notes offline).</p></div>
+
+    <div class="dr card"><div class="drh"><span class="drid">DR-6</span><h3>Data: PostgreSQL + pgvector</h3><span class="pill c status-accepted">accepted · 2026-07</span></div>
+      <p class="why">One store for relational data <em>and</em> semantic search; pgvector avoids a separate vector DB.</p>
+      <p class="rej"><b>Rejected:</b> dedicated vector DB (Pinecone/Weaviate) — unnecessary at personal scale.</p></div>
+
+    <div class="dr card"><div class="drh"><span class="drid">DR-7</span><h3>Background jobs: Celery + Redis</h3><span class="pill c status-accepted">accepted · 2026-07</span></div>
+      <p class="why">Mature Python task queue + beat scheduler for SR, reminders, persona generation, embeddings.</p>
+      <p class="rej"><b>Rejected:</b> RQ/Dramatiq (lighter but fewer features); DB-backed queue (weaker).</p></div>
+
+    <div class="dr card"><div class="drh"><span class="drid">DR-8</span><h3>AI: Claude via Anthropic SDK · prompt caching · Agent SDK for tool use</h3><span class="pill c status-accepted">accepted · 2026-07</span></div>
+      <p class="why">Best-fit reasoning for coach/personas; prompt caching is the key cost lever at feed scale; Agent SDK for the multi-step coach.</p>
+      <p class="rej"><b>Rejected:</b> multi-vendor mix as primary — Claude stays primary; other vendors only for speech (Whisper/TTS).</p></div>
+
+    <div class="dr card"><div class="drh"><span class="drid">DR-9</span><h3>Hosting: Fly.io + Cloudflare in front</h3><span class="pill c status-accepted">accepted · 2026-07</span></div>
+      <p class="why">Runs Django + Celery + managed Postgres together with a good backups story; Cloudflare adds DNS/CDN/WAF/R2 and later edge Workers.</p>
+      <p class="rej"><b>Rejected:</b> Railway/Render (simpler, less control — kept as fallback); VPS (high ops); AWS/GCP (overkill).</p></div>
+
+    <div class="dr card"><div class="drh"><span class="drid">DR-10</span><h3>Object storage: Cloudflare R2</h3><span class="pill c status-accepted">accepted · 2026-07</span></div>
+      <p class="why">S3-compatible, no egress fees, pairs with the Cloudflare front. Local FS in Phase 0.</p>
+      <p class="rej"><b>Rejected:</b> AWS S3 (egress costs); MinIO self-host (ops).</p></div>
+
+    <div class="dr card"><div class="drh"><span class="drid">DR-11</span><h3>CLI: parked as a future footnote</h3><span class="pill c status-parked">parked · 2026-07</span></div>
+      <p class="why">Near-free to add later for a dev; but adds no engagement-pillar value, so not a phase.</p>
+      <p class="rej"><b>Rejected:</b> building it early — deferred.</p></div>
+
+    <div class="dr card"><div class="drh"><span class="drid">DR-12</span><h3>Component substrate: shadcn/ui + Tailwind + Radix</h3><span class="pill c status-accepted">accepted · 2026-07</span></div>
+      <p class="why">Copy-into-repo components you own (no lock-in), accessible via Radix, themeable via Tailwind tokens; fits Next.js and a non-designer building solo. Design foundations live in <code>design-system.md</code>, grown not front-loaded.</p>
+      <p class="rej"><b>Rejected:</b> hand-rolled Tailwind (slow, re-solve a11y); Mantine/Chakra (opinionated, harder bespoke identity).</p></div>
+
+    <div class="dr card"><div class="drh"><span class="drid">DR-13</span><h3>Journeys (goal-lite) in Phase 0: Journey M2M→Interests + Milestone + Metric</h3><span class="pill c status-accepted">accepted · 2026-07</span></div>
+      <p class="why">A goal spans interests (interview-prep across DSA + system design + Go) so it can't <em>be</em> an Interest — it's an overlay that references, not a container. Rides the substrate: reviews/retros are templated Notes; notes link to milestones. Manual scoreboard v1 (derivation open — §6.8). Anti-shame mechanics first-class: park/close-out, re-baseline instead of "overdue". Ships in Phase 0 because it's pure CRUD and the live <code>dist-sys-interview-prep</code> plan is the dogfooding driver; review push-prompts → Phase 2, journey-aware coach → Phase 3.</p>
+      <p class="rej"><b>Rejected:</b> a parallel tracker entity separate from notes (forks the substrate); deferring wholly to Phase 2 (loses the live use case); parking in ideas.md (under-serves a current need).</p></div>
+
+    <div class="callout"><b>Open decisions</b> (detail in <a href="plan.html#questions">Plan §6</a>): one-feed-vs-two · SR granularity · persona anti-slop · privacy/private-notes · voice timing · AI budget → model choice · calendar direction · journey metric derivation.</div>
+  </section>
+
+  <section id="components">
+    <div class="eyebrow">03 — Component responsibilities</div>
+    <h2>Who owns what</h2>
+    <div class="tablewrap"><table class="comp">
+      <tr><th>Component</th><th>Owns</th><th>Notes</th></tr>
+      <tr><td>Django + DRF backend</td><td>Auth (JWT), all domain models, <code>/sync</code>, search, export, AI-request orchestration, calendar sync. Source of truth.</td><td>Thin views; business logic in <b>service modules</b> so a future port has a clean seam.</td></tr>
+      <tr><td>Next.js PWA (web)</td><td>Primary UI; canonical component + TS-type source; installable/offline shell.</td><td>Desktop reuses this wholesale.</td></tr>
+      <tr><td>Tauri (desktop)</td><td>Wraps the web app; global-hotkey capture bar; local SQLite; offline read/write.</td><td>Rust glue only where web can't reach (OS hotkey, local DB).</td></tr>
+      <tr><td>Expo/RN (mobile)</td><td>Native capture, browse, share-sheet, voice, push. Shares TS types, not UI.</td><td>Second UI codebase — feature parity intentional, not automatic.</td></tr>
+      <tr><td>Local cache (per client)</td><td>Offline capture + cached reads; queues local changes for <code>/sync</code>.</td><td>SQLite (desktop/mobile), IndexedDB (web).</td></tr>
+      <tr><td>Celery + Redis</td><td>SR scheduling, reminders/digests, persona + card generation, embeddings, calendar sync.</td><td>Beat for periodic; Redis = broker + cache + rate-limit.</td></tr>
+      <tr><td>Cloudflare</td><td>DNS/CDN/WAF/R2 from launch; edge Workers/Queues for AI streaming later.</td><td>Not the app origin.</td></tr>
+      <tr><td>AI services</td><td>Claude (reasoning), embeddings, Whisper (STT), ElevenLabs/OpenAI (TTS).</td><td>Behind a backend abstraction so vendors can swap.</td></tr>
+    </table></div>
+    <div class="callout green"><b>Portability seam:</b> domain logic lives in backend service modules (not fat views/serializers) and the client↔server contract is a documented REST/JSON API. Both exist partly so the future-exploration ports (§6) can replace one side without rewriting the other.</div>
+  </section>
+
+  <section id="data">
+    <div class="eyebrow">04 — Data model &amp; sync protocol</div>
+    <h2>The substrate, and how it travels</h2>
+    <p class="kicker"><code>User · Interest · Item · Note · Tag · Attachment · Journey · Milestone · Metric</code>. Journey is M2M→Interest (a goal spans interests); Milestone/Metric hang off a Journey; reviews are ordinary Notes attached to it. Every model carries, from day one:</p>
+    <div class="grid c3">
+      <div class="card"><h4><code>user_id</code> FK</h4><p class="kicker" style="margin:6px 0 0">Multi-tenant-ready even though single-user now.</p></div>
+      <div class="card"><h4><code>updated_at</code></h4><p class="kicker" style="margin:6px 0 0">The clock for last-write-wins; server authoritative on tie.</p></div>
+      <div class="card"><h4><code>deleted_at</code> tombstone</h4><p class="kicker" style="margin:6px 0 0">Never hard-delete synced rows — a hard delete can't propagate.</p></div>
+    </div>
+
+    <h3 style="margin-top:26px">The sync protocol (Phase 1) — with real data</h3>
+    <div class="syncd">
+      <div class="dev card">
+        <div class="dn">Desktop (offline on a plane)</div>
+        <div class="rec">note_7f3a · <b>"LWW sync…"</b><br>updated_at <span class="win">14:32:10</span> ← edited here</div>
+        <div class="rec">note_9c1e · <b>"FSRS beats SM-2"</b><br>deleted_at <span class="lose">14:05:22</span> (tombstone)</div>
+      </div>
+      <div class="syncmid">
+        <span>PUSH changed rows →</span><span class="arrow">⇅</span><span>← PULL since cursor</span>
+      </div>
+      <div class="dev card">
+        <div class="dn">Server (source of truth)</div>
+        <div class="rec">note_7f3a · <b>"LWW sync…"</b><br>updated_at <span class="lose">14:18:47</span> ← older, <span class="win">loses</span>; kept as revision</div>
+        <div class="rec">note_9c1e · tombstone applied → propagates to mobile on its next pull</div>
+      </div>
+    </div>
+    <ul style="max-width:75ch">
+      <li><b>Pull:</b> <code>GET /sync?since=&lt;cursor&gt;</code> → all rows (incl. tombstones) changed since the cursor, plus a new cursor.</li>
+      <li><b>Push:</b> client sends locally-changed rows; server applies <b>last-write-wins by <code>updated_at</code></b>.</li>
+      <li><b>Conflict:</b> the winner is written; the loser is retained as a note revision — nothing silently lost. <em>(Revision/history table arrives in Phase 1 alongside sync.)</em></li>
+      <li><b>Attachments:</b> metadata syncs inline; blobs pull lazily from R2 on first access.</li>
+      <li><b>Scope reminder:</b> v1 is capture + cached reads (DR-5), not full local-first.</li>
+    </ul>
+  </section>
+
+  <section id="crosscut">
+    <div class="eyebrow">05 — Cross-cutting concerns</div>
+    <h2>The things every feature touches</h2>
+    <div class="grid c2">
+      <div class="card"><h4>Auth</h4><p class="kicker" style="margin:6px 0 0">JWT (DRF SimpleJWT) — one token contract for web/desktop/mobile. Refresh-token rotation before native clients ship (Phase 1).</p></div>
+      <div class="card"><h4>Privacy</h4><p class="kicker" style="margin:6px 0 0">Open question §6.4 — likely a per-note "private / skip-AI" flag excluding it from embeddings + persona/coach context. Decide before Phase 2 touches note content.</p></div>
+      <div class="card"><h4>Data sovereignty / export</h4><p class="kicker" style="margin:6px 0 0">Full JSON export from Phase 0 (principle #4). Must include tombstones + attachments manifest so it's a true backup.</p></div>
+      <div class="card"><h4>Observability</h4><p class="kicker" style="margin:6px 0 0">Structured logging + error tracking (Sentry) at first deploy; worker visibility (Flower) when Celery lands.</p></div>
+      <div class="card"><h4>Cost control</h4><p class="kicker" style="margin:6px 0 0">Prompt caching + model tiering (Haiku vs Sonnet, §6.6) + worker-frequency throttling keep AI spend ~$15–40/mo.</p></div>
+      <div class="card"><h4>Secrets / config</h4><p class="kicker" style="margin:6px 0 0"><code>django-environ</code>; secrets in Fly.io's store, never in the repo.</p></div>
+    </div>
+  </section>
+
+  <section id="explorations">
+    <div class="eyebrow">06 — Future explorations (learning-project directions)</div>
+    <h2>Re-build to learn, later</h2>
+    <p class="kicker">Once a surface is stable and well-tested it's fair game to re-implement in another language — for the education, not because the current choice is wrong. Explicitly off the delivery roadmap.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Area</th><th>Current</th><th>Exploration</th><th>What it teaches</th></tr>
+      <tr><td>Backend (whole)</td><td>Django + DRF</td><td><b>Rust</b> (Axum) · <b>Go</b> (chi/Fiber) · <b>Kotlin</b> (Ktor/Spring)</td><td>Static typing at the API layer, async models, performance.</td></tr>
+      <tr><td>Backend (one service)</td><td>Monolith services</td><td>Peel the <code>/sync</code> reconciler or embedding worker into Rust/Go behind the same REST contract</td><td>Service extraction, polyglot systems — lower risk than a rewrite.</td></tr>
+      <tr><td>Frontend</td><td>Next.js (React)</td><td><b>Svelte / SvelteKit</b> against the unchanged API</td><td>Compiler-based reactivity vs React.</td></tr>
+      <tr><td>Desktop</td><td>Tauri (wraps web)</td><td><b>Kotlin Multiplatform</b> (Compose)</td><td>A genuinely native desktop UI + shared logic.</td></tr>
+      <tr><td>Mobile</td><td>Expo / RN</td><td>KMP mobile (shared with desktop exploration)</td><td>One Kotlin codebase spanning desktop + mobile.</td></tr>
+    </table></div>
+    <div class="callout"><b>Guiding rule:</b> only start an exploration against a surface whose API contract is stable and whose behaviour is covered by tests — otherwise you're chasing a moving target.</div>
+  </section>
+
+  <section id="changelog">
+    <div class="eyebrow">07 — Change log</div>
+    <h2>How we got here</h2>
+    <ul style="max-width:78ch">
+      <li><b>2026-07-21</b> — DR-13: Journeys (goal-lite) in Phase 0; reviews as Notes; manual scoreboard (derivation → §6.8); anti-shame park/re-baseline. First Journey = <code>dist-sys-interview-prep</code>.</li>
+      <li><b>2026-07-21</b> — Design tokens locked (<b>Verdant Glass</b>: green-dominant, warm; hybrid light/nature treatment). This site adopted the theme.</li>
+      <li><b>2026-07-04</b> — DR-12 (shadcn/ui + Tailwind + Radix); <code>design-system.md</code> started (references-first).</li>
+      <li><b>2026-07-04</b> — Created: DR-1…11 seeded; sync protocol, components, cross-cutting, future explorations documented.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">Canonical source: <b>system-design.md</b> — this page is its readable rendering. Update the markdown first, then this page.</div></footer>
+</body>
+</html>

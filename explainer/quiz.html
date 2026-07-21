@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2brain-cc — Check yourself</title>
+<link rel="stylesheet" href="assets/verdant.css">
+<style>
+  .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 18px}
+  .fbtn{font-family:var(--mono);font-size:.74rem;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);
+    color:var(--muted);border-radius:999px;padding:7px 13px;cursor:pointer}
+  .fbtn[aria-pressed=true]{background:var(--gel-green);color:#fff;border-color:transparent}
+  .score{font-family:var(--mono);font-size:.76rem;color:var(--muted);margin-left:auto}
+  .score b{color:var(--pine)}
+  .quizlist{display:flex;flex-direction:column;gap:12px}
+  .qitem{padding:16px 18px}
+  .qcat{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--pine);
+    border:1px solid rgba(46,134,89,.35);border-radius:5px;padding:2px 7px;display:inline-block;margin-bottom:9px}
+  .qq{font-size:1rem;font-weight:600;color:var(--forest);margin:0 0 12px;max-width:72ch}
+  .qopts{display:flex;flex-direction:column;gap:7px}
+  .qopt{font:inherit;font-size:.9rem;text-align:left;cursor:pointer;background:rgba(255,255,255,.6);
+    border:1px solid rgba(255,255,255,.85);border-radius:10px;padding:10px 13px;color:var(--ink);
+    display:flex;gap:10px;align-items:flex-start;transition:.15s}
+  .qopt:hover:not([disabled]){border-color:var(--emerald)}
+  .qopt .mk{font-family:var(--mono);color:var(--faint);flex:none}
+  .qopt[disabled]{cursor:default}
+  .qopt.correct{border-color:var(--emerald);background:rgba(46,134,89,.14)}
+  .qopt.correct .mk{color:var(--emerald)}
+  .qopt.wrong{border-color:var(--clay);background:rgba(217,110,67,.12)}
+  .qopt.wrong .mk{color:var(--clay)}
+  .qfb{font-size:.87rem;color:var(--muted);margin:11px 0 0;padding:10px 13px;border-radius:10px;
+    background:rgba(255,255,255,.55);border-left:3px solid var(--hair);display:none}
+  .qfb.show{display:block}
+  .qfb.ok{border-left-color:var(--emerald)} .qfb.no{border-left-color:var(--clay)}
+</style>
+</head>
+<body>
+
+<nav class="site glass" aria-label="Explainer pages">
+  <span class="brand">2brain-cc</span>
+  <a class="tab" href="index.html">Map</a>
+  <a class="tab" href="plan.html">Plan</a>
+  <a class="tab" href="system-design.html">System design</a>
+  <a class="tab on" href="quiz.html">Quiz</a>
+</nav>
+
+<header class="page wrap">
+  <div class="eyebrow">active recall · the bank grows with every feature</div>
+  <h1>Do I actually get it?</h1>
+  <p class="lede">Answer before you're sure — getting one wrong and reading why is how it sticks. For the conversational version (you explain, Claude assesses), use <code>/quiz-me</code> in a session.</p>
+</header>
+
+<main class="wrap">
+  <div class="filters" id="qfilters">
+    <button class="fbtn" data-qf="all" aria-pressed="true">All</button>
+    <div class="score" id="score">0 answered</div>
+  </div>
+  <div class="quizlist" id="quizlist"></div>
+</main>
+
+<footer class="site"><div class="wrap">Maintained per CLAUDE.md: every new feature/decision adds 1–3 questions to the <code>QUIZ</code> array in this file.</div></footer>
+
+<script>
+// {cat, q, opts, correct, why} — new cat values auto-create a filter chip.
+const QUIZ=[
+ {cat:'General',q:"Why is 2brain-cc described as 'one product, not three'?",
+  opts:["Because capture, resurface, train and engage form one loop that feeds itself","Because it only ever shows a single screen","Because a monolith is cheaper to host","Because everything lives in one database table"],
+  correct:0,why:"The four surfaces aren't separate apps: a captured note becomes a review card, a coach prompt, and a feed post. One substrate, one loop."},
+ {cat:'General',q:"How is the app meant to treat a project you've left half-finished?",
+  opts:["Delete it after N days to cut clutter","Gently surface it and offer: park, close out, or resume with a tiny next step","Hide it until you finish something else","Block new projects until it's done"],
+  correct:1,why:"Explicit permission to abandon (or resume small) is the point — it's built for a mind that moves fast, not to shame it."},
+ {cat:'Architecture',q:"Why is the backend API-first from Phase 0 instead of adding the API later?",
+  opts:["Django won't run without DRF","REST is currently fashionable","Three clients — including an offline desktop app — all speak one shared JSON API","It makes the admin panel faster"],
+  correct:2,why:"Web, Tauri desktop and Expo mobile all consume the same DRF API, so there's no 'bolt the API on later' step."},
+ {cat:'Architecture',q:"Why did HTMX/Alpine get dropped from the stack?",
+  opts:["An offline desktop app can't wrap server-rendered pages, and three clients want one shared TS UI","HTMX is deprecated","It doesn't support Postgres","Tailwind requires React"],
+  correct:0,why:"Offline means there's no server to render against; and three divergent UIs is worse than one shared React/TS codebase."},
+ {cat:'Architecture',q:"What is Cloudflare's role relative to the Fly.io backend?",
+  opts:["It replaces Fly.io as the app origin","It's the primary database","It sits in front for DNS/CDN/WAF/R2 (and later edge Workers) — not the origin","It runs the Celery workers"],
+  correct:2,why:"Fly.io hosts the origin (Django + Celery + Postgres); Cloudflare fronts it and stores files/audio in R2."},
+ {cat:'Sync',q:"Two devices edit the same note offline, then both sync. Which change wins?",
+  opts:["The one with the newer updated_at timestamp (last-write-wins)","The server's copy, always","The longer note body","Whichever device synced first"],
+  correct:0,why:"v1 sync is last-write-wins by updated_at. The loser is kept as a revision so nothing is silently lost."},
+ {cat:'Sync',q:"Why store a deleted_at tombstone instead of actually deleting the row?",
+  opts:["To save disk space","So the deletion itself can propagate to other devices on next sync","For legal retention only","To make undo the default"],
+  correct:1,why:"A hard-deleted row has nothing left to propagate; a tombstone tells other clients 'this was deleted'."},
+ {cat:'Sync',q:"What is the chosen v1 offline scope?",
+  opts:["Everything fully offline with CRDT conflict resolution","Only queue new captures; no offline reading","Capture always + read recent/cached notes; full sync (LWW) on reconnect","No offline at all"],
+  correct:2,why:"Real offline value without a heavy sync engine. Full local-first is a later upgrade only if needed."},
+ {cat:'Roadmap',q:"Why build mobile early (Phase 1) rather than last?",
+  opts:["It's the easiest client to build","Ubiquitous/offline capture + push exist by Phase 2, so reminders and the morning briefing can use them","App-store review takes months","React Native only works early in a project"],
+  correct:1,why:"Front-loading clients makes capture everywhere from the start, and Phase-2 Resurface gets push for free."},
+ {cat:'Roadmap',q:"What ships in Phase 0?",
+  opts:["The persona feed","Realtime voice coaching","An API-first web PWA note substrate (incl. Journeys-lite) — no AI yet","The desktop app"],
+  correct:2,why:"Phase 0 is the substrate + clean API + sync-ready schema. AI, feed and voice all come later."},
+ {cat:'AI',q:"What is the biggest cost lever once the persona feed generates at scale?",
+  opts:["Prompt caching on the stable system-prompt prefix","Switching away from Claude","Writing fewer notes","Turning off Redis"],
+  correct:0,why:"Caching the stable prefix makes repeated persona/coach calls far cheaper; model tiering and worker frequency are the other levers."},
+ {cat:'AI',q:"What does pgvector add to Postgres?",
+  opts:["A background job queue","Storing embeddings and doing nearest-neighbour (semantic) search in the same DB","Automatic response caching","WebSocket support"],
+  correct:1,why:"It keeps vector search beside the relational data — no separate vector database at personal scale."},
+ {cat:'Design',q:"Why build Phase 0 UI on shadcn/ui rather than hand-rolling every component?",
+  opts:["You copy components into the repo and own them, get Radix accessibility for free, and theme via Tailwind tokens","It's the only component library that works with Next.js","It forbids custom styling so the app stays consistent","It removes the need for any design system"],
+  correct:0,why:"shadcn isn't a locked-in dependency — you own the code, it's accessible out of the box, so design energy goes into tokens and signature screens."},
+ {cat:'Design',q:"What is the 'hybrid treatment' in the Verdant Glass design system?",
+  opts:["Dark mode at night, light mode by day","Light frosted glass on working screens; green-tinted glass over nature imagery on ambient screens (home, empty, lock)","Glass on desktop, flat on mobile","Serif on web, sans on mobile"],
+  correct:1,why:"Working screens stay calm and high-contrast; ambient moments get the immersive nature treatment — legibility where you work, beauty where you land."},
+ {cat:'Journeys',q:"Why is a Journey M2M with Interests instead of just being a special kind of Interest?",
+  opts:["Because Django can't nest models three levels deep","Because a goal like interview-prep spans several interests (DSA, system design, Go, behavioral) at once — it references, it doesn't contain","To make the sync protocol simpler","So journeys can skip the user_id foreign key"],
+  correct:1,why:"A Journey is an overlay, not a container: notes keep living under their natural interests, and the Journey links across them."},
+ {cat:'Journeys',q:"A milestone's target date slips. What does 2brain do, by design?",
+  opts:["Shows it in red as OVERDUE until it's done","Silently deletes the date","Treats re-baselining as a first-class action — a recorded re-plan, not a failure display","Locks the journey until you catch up"],
+  correct:2,why:"Anti-shame is a core stance: roadmaps drift, and 'overdue' walls kill the tool for this user profile. Re-planning is normal and recorded."},
+ {cat:'Journeys',q:"How are a Journey's weekly reviews stored?",
+  opts:["In a dedicated Review table with its own schema","As templated ordinary Notes attached to the Journey — the substrate stays sacred","As rows in the Metric table","In a separate markdown file outside the app"],
+  correct:1,why:"Journeys ride the note substrate rather than forking it: reviews are Notes — searchable, syncable, visible to the future coach."},
+ {cat:'Journeys',q:"Why are Journey metrics updated manually in v1 instead of auto-derived?",
+  opts:["Django makes computed fields impossible","Auto-derivation needs tagging conventions that don't exist yet — a rule invented now would be silently wrong while looking authoritative","Manual entry is more engaging","Metrics change too rarely to automate"],
+  correct:1,why:"Don't automate a judgment before the data exists to automate it correctly. Once real tagging habits form, derivation becomes reliable (open question §6.8)."}
+];
+const LETTERS=['A','B','C','D','E'];
+const quizlist=document.getElementById('quizlist'),scoreEl=document.getElementById('score');
+let answered=0,correctCount=0;
+function updateScore(){scoreEl.innerHTML='<b>'+correctCount+'</b> / '+answered+' correct · '+QUIZ.length+' total';}
+QUIZ.forEach(function(item,qi){
+  const el=document.createElement('div');el.className='qitem card';el.dataset.cat=item.cat;
+  let html='<span class="qcat">'+item.cat+'</span><p class="qq">'+item.q+'</p><div class="qopts">';
+  item.opts.forEach(function(o,oi){html+='<button class="qopt" data-qi="'+qi+'" data-oi="'+oi+'"><span class="mk">'+LETTERS[oi]+'</span><span>'+o+'</span></button>';});
+  html+='</div><p class="qfb" id="fb-'+qi+'"></p>';
+  el.innerHTML=html;quizlist.appendChild(el);
+});
+quizlist.addEventListener('click',function(e){
+  const btn=e.target.closest('.qopt');if(!btn||btn.disabled)return;
+  const qi=+btn.dataset.qi,oi=+btn.dataset.oi,item=QUIZ[qi];
+  quizlist.querySelectorAll('.qopt[data-qi="'+qi+'"]').forEach(function(b){b.disabled=true;if(+b.dataset.oi===item.correct)b.classList.add('correct');});
+  const right=oi===item.correct;if(!right)btn.classList.add('wrong');
+  answered++;if(right)correctCount++;updateScore();
+  const fb=document.getElementById('fb-'+qi);
+  fb.className='qfb show '+(right?'ok':'no');
+  fb.innerHTML=(right?'&#10003; Right. ':'&#10007; Not quite. ')+item.why;
+});
+updateScore();
+const qf=document.getElementById('qfilters');
+const cats=[];QUIZ.forEach(function(i){if(cats.indexOf(i.cat)<0)cats.push(i.cat);});
+cats.forEach(function(c){const b=document.createElement('button');b.className='fbtn';b.dataset.qf=c;b.textContent=c;b.setAttribute('aria-pressed','false');qf.insertBefore(b,scoreEl);});
+qf.addEventListener('click',function(e){
+  const b=e.target.closest('.fbtn');if(!b)return;const f=b.dataset.qf;
+  qf.querySelectorAll('.fbtn').forEach(function(x){x.setAttribute('aria-pressed',x===b);});
+  quizlist.querySelectorAll('.qitem').forEach(function(el){el.style.display=(f==='all'||el.dataset.cat===f)?'':'none';});
+});
+</script>
+</body>
+</html>

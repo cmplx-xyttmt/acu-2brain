@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2brain-cc — Plan (what &amp; when)</title>
+<link rel="stylesheet" href="assets/verdant.css">
+<style>
+  .principles li{margin:7px 0}
+  .principles b{color:var(--forest)}
+  ol.principles{max-width:75ch;padding-left:22px}
+  .phase-block{margin-bottom:18px;padding:17px 19px}
+  .phase-block h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:1.2rem}
+  .phase-block .goal{color:var(--muted);font-size:.93rem;margin:.4em 0 .6em}
+  .phase-block ul{margin:.3em 0;padding-left:20px;font-size:.93rem}
+  .phase-block ul li{margin:4px 0}
+  .q{padding:14px 16px}
+  .q h4{font-size:1rem}
+  .q p,.q ul{font-size:.9rem;color:var(--muted);margin:.4em 0 0}
+  .q ul{padding-left:18px}
+  details{margin:8px 0}
+  details summary{cursor:pointer;font-family:var(--mono);font-size:.78rem;color:var(--pine)}
+  .learn li{margin:6px 0;font-size:.93rem}
+  ul.learn{max-width:78ch;padding-left:20px}
+</style>
+</head>
+<body>
+
+<nav class="site glass" aria-label="Explainer pages">
+  <span class="brand">2brain-cc</span>
+  <a class="tab" href="index.html">Map</a>
+  <a class="tab on" href="plan.html">Plan</a>
+  <a class="tab" href="system-design.html">System design</a>
+  <a class="tab" href="quiz.html">Quiz</a>
+</nav>
+
+<header class="page wrap">
+  <div class="eyebrow">what &amp; when · readable rendering of <code>plan.md</code></div>
+  <h1>The plan</h1>
+  <p class="lede"><b>Status: planning phase, no code yet.</b> Scope, roadmap, phases, TODOs, and the open questions. Speculative ideas live in <code>ideas.md</code>; the how-and-why lives in <a href="system-design.html">System design</a>.</p>
+</header>
+
+<div class="wrap"><div class="jump glass">
+  <a href="#vision">Vision</a><a href="#principles">Principles</a><a href="#surfaces">Surfaces</a><a href="#stack">Stack</a>
+  <a href="#roadmap">Roadmap</a><a href="#questions">Open questions</a><a href="#learn">Things to learn</a>
+</div></div>
+
+<main class="wrap">
+  <section id="vision">
+    <div class="eyebrow">01 — Vision</div>
+    <h2>A personal super-charger and self-improver</h2>
+    <p class="kicker" style="max-width:74ch">One integrated tool that captures what I'm learning, working on, and curious about — then actively trains my thinking, writing, and speaking around that material. Not a passive PKM, not just a coach, not just a feed: one product where <b>capture → resurface → train → engage</b> is a single loop.</p>
+  </section>
+
+  <section id="principles">
+    <div class="eyebrow">02 — Design principles</div>
+    <h2>Seven commitments</h2>
+    <ol class="principles">
+      <li><b>Designed for a curious, procrastinating, project-half-finishing mind.</b> Meet me where I am — don't shame me into linearity.</li>
+      <li><b>Engagement is a feature, not a distraction.</b> The feed, games, and mechanisms exist so I actually come back.</li>
+      <li><b>The note substrate is sacred.</b> Everything reads from and writes back to the same notes. Substrate first, features on top.</li>
+      <li><b>My data must be walkable.</b> Full export from day one — this will hold years of my thinking.</li>
+      <li><b>AI is a collaborator, not a replacement.</b> It prompts, critiques, quizzes — the thinking stays mine.</li>
+      <li><b>Ship each phase as if it were the last.</b> Every phase must be a useful product on its own.</li>
+      <li><b>Capture must be everywhere and instant.</b> Under two seconds, from any device, online or off — this is why desktop and mobile come early.</li>
+    </ol>
+  </section>
+
+  <section id="surfaces">
+    <div class="eyebrow">03 — Capabilities</div>
+    <h2>One product, four surfaces</h2>
+    <div class="tablewrap"><table>
+      <tr><th>Surface</th><th>What it does</th><th>Phase</th></tr>
+      <tr><td><b style="color:var(--s-capture)">CAPTURE &amp; ORGANIZE</b></td><td>Notes, interests, items, tags, journeys. The substrate — web, desktop, mobile, online or off.</td><td>0 (web) · 1 (desktop + mobile)</td></tr>
+      <tr><td><b style="color:var(--s-resurface)">RESURFACE</b></td><td>Spaced repetition, reminders, journey reviews, calendar. Brain-cache prefetch.</td><td>2</td></tr>
+      <tr><td><b style="color:var(--s-train)">TRAIN</b></td><td>AI coach: writing prompts, critique, quizzes, verbal conversations. Deliberate practice.</td><td>3, 5</td></tr>
+      <tr><td><b style="color:var(--s-engage)">ENGAGE</b></td><td>Persona feed, interactive games, mechanisms yet to be invented. Dopamine-tuned learning.</td><td>4, 6+</td></tr>
+    </table></div>
+  </section>
+
+  <section id="stack">
+    <div class="eyebrow">04 — Stack (settled)</div>
+    <h2>The layers</h2>
+    <p class="kicker">Decided, then refined when we chose to build all three clients early. Because three clients — including an <em>offline</em> desktop app — run against one backend, it's <b>API-first from Phase 0</b> with a <b>shared TS/React frontend</b> (no HTMX). Full rationale per layer: <a href="system-design.html#decisions">decision log</a>.</p>
+    <div class="grid c2">
+      <div class="card"><h4>Backend</h4><p class="kicker" style="margin:6px 0 0">Django + DRF (API-first, JWT via SimpleJWT), <code>psycopg</code> + pgvector, <code>django-environ</code>, ruff/black/pytest/pre-commit.</p></div>
+      <div class="card"><h4>Frontend &amp; desktop</h4><p class="kicker" style="margin:6px 0 0">Next.js (React + TS) as an installable PWA, themed <b>Verdant Glass</b> on shadcn/ui + Tailwind + Radix. Tauri wraps it for desktop (global hotkey + offline SQLite).</p></div>
+      <div class="card"><h4>Mobile</h4><p class="kicker" style="margin:6px 0 0">Native Expo/React Native sharing TS types — real push, share-sheet, voice capture, widgets.</p></div>
+      <div class="card"><h4>Sync &amp; offline</h4><p class="kicker" style="margin:6px 0 0">v1: capture always + cached reads offline; <code>/sync</code> delta endpoint, last-write-wins; SQLite/IndexedDB per client.</p></div>
+      <div class="card"><h4>Data &amp; jobs</h4><p class="kicker" style="margin:6px 0 0">Postgres + pgvector (source of truth) · Redis · Celery + Beat (SR, reminders, personas, embeddings, calendar).</p></div>
+      <div class="card"><h4>AI</h4><p class="kicker" style="margin:6px 0 0">Claude (Anthropic SDK) + prompt caching + Agent SDK · embeddings for pgvector · Whisper STT · ElevenLabs/OpenAI TTS. ~$15–40/mo personal.</p></div>
+      <div class="card"><h4>Hosting</h4><p class="kicker" style="margin:6px 0 0"><b>Fly.io</b> (Django + Celery + Postgres) with <b>Cloudflare</b> in front (DNS/CDN/WAF/R2; Workers later). Deploy at end of Phase 0.</p></div>
+      <div class="card"><h4>Speech (Phase 5)</h4><p class="kicker" style="margin:6px 0 0">Whisper STT + ElevenLabs/OpenAI TTS for realtime coaching; dictation may land in Phase 3.</p></div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="eyebrow">05 — Phase roadmap</div>
+    <h2>Front-loaded interfaces, then the loop</h2>
+    <p class="kicker">Phases 0–1 stand up web + desktop + mobile with the full capture loop; every feature phase shifts one step later. The trade is deliberate: a capture surface that's everywhere and offline beats shipping the coach a phase sooner. Mobile push exists by Phase 1, so Resurface (Phase 2) leans on it.</p>
+
+    <div class="phase-block card" style="box-shadow:0 0 0 1.5px var(--amber),var(--shadow)">
+      <h3>Phase 0 — Note substrate (API-first web PWA) <span class="pill solid">you are here</span></h3>
+      <p class="goal">A daily-usable capture-and-browse app for me alone, backed by the JSON API every later client reuses. No AI, no calendar, no reminders.</p>
+      <b style="font-size:.85rem;color:var(--pine)">Data model</b> — every model gets <code>user_id</code>, <code>updated_at</code>, and a soft-delete tombstone from day one:
+      <pre>User        (django.contrib.auth.User)
+Interest    top-level thing I care about
+Item        concrete thing inside an Interest (project, book, resource)
+Note        freeform text, attached to an Item OR standalone
+Tag         M2M folksonomy on Notes/Items
+Attachment  file/image on a Note (local FS first; R2 later)
+Journey     goal spanning Interests (M2M) — active/parked/done/closed-out
+Milestone   ordered step in a Journey; target date; re-baseline-able
+Metric      scoreboard row (name, target, current) — manual in v1</pre>
+      <details><summary>screens &amp; tasks (from plan.md §8)</summary>
+        <ul class="todo">
+          <li>Project scaffold + Docker Compose (Django + Postgres/pgvector + Redis)</li>
+          <li>DRF + JWT auth; seeded superuser</li>
+          <li>Models incl. Journey/Milestone/Metric — sync-ready (updated_at + tombstones)</li>
+          <li>pgvector extension via migration (embedding column empty until Phase 2)</li>
+          <li>DRF serializers + viewsets; Django admin for everything</li>
+          <li>Next.js (TS) + Tailwind scaffold; typed API client; PWA shell</li>
+          <li>Dashboard + global quick-capture (⌘K)</li>
+          <li>Interest list + detail · Item detail with note stream</li>
+          <li>Note editor (inline edit + markdown preview) · full-text search</li>
+          <li>Journey list + detail (milestones · manual scoreboard · linked notes · park/re-baseline)</li>
+          <li>(stretch) importer: seed first Journey from dist-sys-interview-prep</li>
+          <li>Full data export endpoint · one-command local up · deploy to Fly.io + Cloudflare at the end</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="phase-block card"><h3>Phase 1 — Ubiquitous capture <span class="pill c" style="--pc:var(--s-capture)">capture</span></h3>
+      <p class="goal">The capture loop is everywhere and works offline. Same API, same TS types, two new clients.</p>
+      <ul><li><b>Desktop (Tauri):</b> wraps the web app; global-hotkey capture bar; offline SQLite cache.</li>
+      <li><b>Mobile (Expo/RN):</b> capture, browse, share-sheet, voice capture, push groundwork.</li>
+      <li><b>Sync:</b> <code>/sync</code> delta endpoint + per-client cache; capture + cached reads offline, LWW on reconnect.</li></ul></div>
+
+    <div class="phase-block card"><h3>Phase 2 — Resurface <span class="pill c" style="--pc:var(--s-resurface)">resurface</span></h3>
+      <ul><li>Spaced repetition surfacing <em>(algorithm open — §6.2)</em></li>
+      <li>Reminders + morning briefing via Phase-1 push</li>
+      <li><b>Journey review prompts</b> — Sunday review as a resurface push; gentle re-baseline nudges</li>
+      <li>Google Calendar sync <em>(direction open — §6.7)</em> · semantic search live (pgvector + embeddings)</li></ul></div>
+
+    <div class="phase-block card"><h3>Phase 3 — Train (coach v1) <span class="pill c" style="--pc:var(--s-train)">train</span></h3>
+      <ul><li>Writing prompts on my interests + streaming critique · quiz-from-material</li>
+      <li><b>Journey-aware coaching</b> — reads the roadmap, quizzes per milestone, drafts reviews, proposes 2-minute re-entries</li>
+      <li>Whisper dictation (cheap voice win) · prompt caching</li></ul></div>
+
+    <div class="phase-block card"><h3>Phase 4 — Engage (persona feed) <span class="pill c" style="--pc:var(--s-engage)">engage</span></h3>
+      <ul><li>Workers generate feed cards from notes · 2–3 personas with distinct personalities</li>
+      <li>Comment threads (personas reply to each other and to me) · feed algorithm (relevance + recency + novelty)</li></ul></div>
+
+    <div class="phase-block card"><h3>Phase 5 — Voice conversations <span class="pill c" style="--pc:var(--s-train)">train</span></h3>
+      <ul><li>Realtime spoken coaching · latency budget, interruption handling · persona voices (optional)</li></ul></div>
+
+    <div class="phase-block card"><h3>Phase 6+ — Games &amp; other mechanisms <span class="pill c" style="--pc:var(--s-engage)">engage</span></h3>
+      <ul><li>Interactive educational games and the engagement backlog — see <code>ideas.md</code></li></ul>
+      <p class="goal" style="margin-top:8px"><b>CLI (future footnote):</b> a tiny <code>2b "thought"</code> capture command against the same API — parked, not scheduled.</p></div>
+  </section>
+
+  <section id="questions">
+    <div class="eyebrow">06 — Open questions</div>
+    <h2>Decided when they block something</h2>
+    <div class="callout green"><b>Resolved — interface &amp; offline:</b> web + desktop + mobile early; Next.js PWA + Tauri + native Expo/RN (two codebases, shared TS types); offline v1 = capture + cached reads with LWW. <b>Resolved — Journeys:</b> goal-lite in Phase 0 (DR-13).</div>
+    <div class="grid c2">
+      <div class="q card"><h4>6.1 One feed or two?</h4><p>SR feed (Phase 2) and persona feed (Phase 4) — one merged timeline with polymorphic cards, or two screens? If merged, a polymorphic <code>FeedItem</code> model from Phase 0. <em>Deferred to Phase 2 planning.</em></p></div>
+      <div class="q card"><h4>6.2 Spaced-repetition granularity</h4><ul><li>Passive resurfacing — cheap, no rating</li><li>FSRS/SM-2 on user-authored cards — powerful, demands effort</li><li>AI-generated cards from notes — best UX, needs Phase 3 AI</li></ul></div>
+      <div class="q card"><h4>6.3 Persona feed — avoiding AI slop</h4><ul><li>Retrieval-tuned personas (belief corpus)</li><li>Personas that disagree — tension, not praise</li><li>Grounding in real thinkers (legal grey zone)</li><li>User-editable vs curated library</li></ul></div>
+      <div class="q card"><h4>6.4 Privacy &amp; data sovereignty</h4><p>"Private" notes that skip AI processing? Full export is already committed (principle #4). Decide before Phase 2 embeddings.</p></div>
+      <div class="q card"><h4>6.5 Voice — when</h4><p>Phase 5 is realtime conversation; Whisper dictation is cheap and could ship in Phase 3. Do we?</p></div>
+      <div class="q card"><h4>6.6 AI cost budget</h4><p>Feed generation cost scales with activity. Monthly budget dictates Haiku vs Sonnet and worker frequency ($10? $50? $200?).</p></div>
+      <div class="q card"><h4>6.7 Calendar direction</h4><p>Read-only (context) · write-only (schedule reviews) · bidirectional (pull events in as items).</p></div>
+      <div class="q card"><h4>6.8 Journey metric derivation</h4><p>Metrics are manual in v1. When do they become derived (auto-count notes tagged <code>dsa</code> under a journey), and what conventions make that reliable? Decide after real tagging habits exist.</p></div>
+    </div>
+  </section>
+
+  <section id="learn">
+    <div class="eyebrow">07 — Things I need to learn</div>
+    <h2>The route runs through new ground</h2>
+    <ul class="learn">
+      <li><b>React + Next.js (App Router) + TypeScript</b> — before the Phase 0 build. Server vs client components, PWA setup, typed API client.</li>
+      <li><b>DRF API design</b> — serializers, viewsets, SimpleJWT: the contract all clients share.</li>
+      <li><b>Tauri</b> — wrapping the web app, global-shortcut/tray APIs, Rust glue for SQLite. Phase 1.</li>
+      <li><b>Expo / React Native</b> — push, share-sheet intents, audio capture. Phase 1.</li>
+      <li><b>Offline sync patterns</b> — local caches, delta endpoints, LWW, tombstones. Phase 1; the genuinely hard part.</li>
+      <li><b>Agent harnesses / agentic loops</b> — Claude Agent SDK. Phase 3+ (coach), Phase 4 (persona workers).</li>
+      <li><b>Prompt caching</b> — the big cost lever at persona-feed scale.</li>
+      <li><b>Embeddings + vector search</b> — pgvector queries, chunking, hybrid FTS+vector. Before Phase 2.</li>
+      <li><b>Celery Beat + Redis patterns</b> — periodic/delayed tasks, chords, rate-limiting.</li>
+      <li><b>Fly.io deployment</b> — machine sizing, secrets, backups, pipelines.</li>
+      <li><b>Cloudflare Workers for AI-edge</b> — Phase 3+, streaming + queues.</li>
+      <li><b>Realtime voice APIs</b> — Phase 5.</li>
+      <li><b>FSRS</b> — if we go beyond passive resurfacing.</li>
+      <li><b>Persona / character design in LLM prompting</b> — Phase 4 coherence across days.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">Canonical source: <b>plan.md</b> — this page is its readable rendering. Update the markdown first, then this page.</div></footer>
+</body>
+</html>
