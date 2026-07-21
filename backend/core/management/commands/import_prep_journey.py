@@ -25,8 +25,9 @@ FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "prep_plan.json"
 JOURNEY_TITLE = "Interview-ready by Jan 2027"
 NARRATIVE = (
     "Interview-ready for senior (L5/E5) backend roles at FAANG-tier and strong "
-    "non-FAANG companies. Minimum viable readiness ~Oct 6, 2026; full readiness "
-    "~Jan 6, 2027; applications start ~Sept 2026. Source: dist-sys-interview-prep/ROADMAP.md."
+    "non-FAANG companies. Plan shifted +4 weeks from the original: Month 1 starts "
+    "Aug 3, 2026; minimum viable readiness ~Nov 1, 2026; full readiness ~Jan 31, "
+    "2027; applications start ~Oct 2026. Source: dist-sys-interview-prep/ROADMAP.md."
 )
 
 # track → (color, items[(title, kind, url)])

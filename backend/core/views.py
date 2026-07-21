@@ -5,10 +5,13 @@ the serializers' HiddenField user stamp, the API is single-tenant per
 request even though the schema is multi-tenant-ready.
 """
 
+from django.contrib.postgres.search import SearchQuery, SearchRank, SearchVector
 from django.db.models import Count, Q
 from django.http import HttpResponse
 from rest_framework import viewsets
 from rest_framework.decorators import action
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
 from .models import Attachment, Interest, Item, Journey, Metric, Milestone, Note, Tag
 from .services import journey_to_markdown
@@ -175,3 +178,33 @@ class MetricViewSet(UserScopedViewSet):
 class AttachmentViewSet(UserScopedViewSet):
     queryset = Attachment.objects.all()
     serializer_class = AttachmentSerializer
+
+
+class SearchView(APIView):
+    """Cross-entity search: Postgres FTS over notes (title weighted above
+    body), plain icontains for the small title-only entities. Computed
+    on the fly — a GIN index joins in Phase 2 alongside embeddings."""
+
+    def get(self, request):
+        q = request.query_params.get("q", "").strip()
+        if not q:
+            return Response({"notes": [], "items": [], "interests": []})
+        user = request.user
+        vector = SearchVector("title", weight="A") + SearchVector("body", weight="B")
+        query = SearchQuery(q)
+        notes = (
+            Note.objects.filter(user=user)
+            .annotate(rank=SearchRank(vector, query))
+            .filter(Q(rank__gt=0) | Q(title__icontains=q) | Q(body__icontains=q))
+            .order_by("-rank")[:20]
+        )
+        items = Item.objects.filter(user=user, title__icontains=q)[:10]
+        interests = Interest.objects.filter(user=user, name__icontains=q)[:10]
+        ctx = {"request": request}
+        return Response(
+            {
+                "notes": NoteSerializer(notes, many=True, context=ctx).data,
+                "items": ItemSerializer(items, many=True, context=ctx).data,
+                "interests": InterestSerializer(interests, many=True, context=ctx).data,
+            }
+        )

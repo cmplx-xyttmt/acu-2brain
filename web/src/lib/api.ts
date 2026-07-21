@@ -188,6 +188,9 @@ export async function login(username: string, password: string): Promise<void> {
 }
 
 export const notes = {
+  get: (id: number) => request<Note>(`/notes/${id}/`),
+  update: (id: number, data: { title?: string; body?: string; item?: number | null }) =>
+    request<Note>(`/notes/${id}/`, { method: "PATCH", body: JSON.stringify(data) }),
   list: (filter?: { interest?: number; item?: number; journey?: number }) => {
     const q = new URLSearchParams();
     if (filter?.interest) q.set("interest", String(filter.interest));
@@ -196,7 +199,7 @@ export const notes = {
     const qs = q.size ? `?${q}` : "";
     return request<Paginated<Note>>(`/notes/${qs}`);
   },
-  create: (body: string, attach?: { journey?: number; milestone?: number }) =>
+  create: (body: string, attach?: { journey?: number; milestone?: number; item?: number }) =>
     request<Note>("/notes/", { method: "POST", body: JSON.stringify({ body, ...attach }) }),
   remove: (id: number) => request<void>(`/notes/${id}/`, { method: "DELETE" }),
 };
@@ -252,6 +255,7 @@ export const interests = {
 };
 
 export const items = {
+  get: (id: number) => request<Item>(`/items/${id}/`),
   list: (filter?: { interest?: number }) => {
     const qs = filter?.interest ? `?interest=${filter.interest}` : "";
     return request<Paginated<Item>>(`/items/${qs}`);
@@ -259,3 +263,12 @@ export const items = {
   create: (data: { interest: number; title: string; kind?: Item["kind"] }) =>
     request<Item>("/items/", { method: "POST", body: JSON.stringify(data) }),
 };
+
+export interface SearchResults {
+  notes: Note[];
+  items: Item[];
+  interests: Interest[];
+}
+
+export const search = (q: string) =>
+  request<SearchResults>(`/search/?q=${encodeURIComponent(q)}`);

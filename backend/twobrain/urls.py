@@ -15,6 +15,7 @@ from core.views import (
     MetricViewSet,
     MilestoneViewSet,
     NoteViewSet,
+    SearchView,
     TagViewSet,
 )
 
@@ -31,6 +32,7 @@ router.register("metrics", MetricViewSet)
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/", include(router.urls)),
+    path("api/search/", SearchView.as_view(), name="search"),
     # JWT — the auth contract all clients (web/desktop/mobile) share
     path("api/auth/token/", TokenObtainPairView.as_view(), name="token_obtain_pair"),
     path("api/auth/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),

@@ -12,6 +12,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import vm from "node:vm";
 
 const src = readFileSync(process.argv[2] ?? "../../dist-sys-interview-prep/roadmap.html", "utf8");
+const SHIFT_DAYS = Number(process.argv[3] ?? 0); // shift the whole plan (keeps weekdays aligned in 7-day steps)
 
 // slice the main <script>: from 'use strict' up to (not including) the DOM
 // wiring that starts at the first document.addEventListener
@@ -46,10 +47,11 @@ vm.runInContext(
 // helpers defined after the cut — reimplemented here (verbatim semantics)
 const DAY_MS = 864e5;
 const fmtD = (d) => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+const shift = (iso) => new Date(new Date(iso).getTime() + SHIFT_DAYS * DAY_MS);
 const monthWeeks = (m) => {
   const out = [];
-  let d = new Date(m.start);
-  const endD = new Date(m.end);
+  let d = shift(m.start);
+  const endD = shift(m.end);
   while (d <= endD) {
     out.push(new Date(d));
     d = new Date(d.getTime() + 7 * DAY_MS);
@@ -84,7 +86,8 @@ const months = MONTHS.map((m, mi) => {
 
   const weekNodes = weeks.map((wk, wi) => {
     const wkEnd = new Date(wk.getTime() + 6 * DAY_MS);
-    const courseWeek = wk <= new Date("2026-07-20") && new Date("2026-07-20") <= wkEnd;
+    const courseDay = shift("2026-07-20");
+    const courseWeek = wk <= courseDay && courseDay <= wkEnd;
     const [mon, wed, fri] = distribute(wProbs[wi], 3);
     const probTasks = (arr) =>
       arr.length
@@ -130,7 +133,7 @@ const months = MONTHS.map((m, mi) => {
   // month tasks NOT derived from scheduled items (stories, resume, retros…)
   const thematic = m.tasks.filter(([id]) => !AUTO[id]).map(([, txt]) => ({ title: txt }));
 
-  return { title: m.name, start: m.start, end: m.end, weeks: weekNodes, thematic };
+  return { title: m.name, start: ymd(shift(m.start)), end: ymd(shift(m.end)), weeks: weekNodes, thematic };
 });
 
 mkdirSync("core/fixtures", { recursive: true });

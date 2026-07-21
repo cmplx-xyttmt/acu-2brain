@@ -118,7 +118,9 @@ export default function InterestDetail() {
                 className="glass rounded-full! px-3.5 py-1.5 text-sm text-ink"
                 title={it.kind}
               >
-                {it.title}
+                <Link href={`/items/${it.id}`} className="hover:text-pine">
+                  {it.title}
+                </Link>
                 <span className="font-mono text-[0.6rem] text-faint ml-1.5">{it.kind}</span>
                 {it.url && (
                   <a href={it.url} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} title={it.url} className="ml-1.5 font-mono text-[0.7rem] text-pine hover:text-emerald">↗</a>
@@ -148,8 +150,10 @@ export default function InterestDetail() {
           </div>
           {stream.map((n) => (
             <article key={n.id} className="glass px-5 py-4">
-              {n.title && <h3 className="font-semibold text-ink">{n.title}</h3>}
-              <p className="text-ink/85 whitespace-pre-wrap">{n.body}</p>
+              <Link href={`/notes/${n.id}`} className="block hover:opacity-90">
+                {n.title && <h3 className="font-semibold text-ink">{n.title}</h3>}
+                <p className="text-ink/85 whitespace-pre-wrap">{n.body}</p>
+              </Link>
               <div className="mt-2 flex items-center gap-2">
                 <span className="font-mono text-[0.65rem] text-faint ml-auto">
                   {relativeTime(n.created_at)}

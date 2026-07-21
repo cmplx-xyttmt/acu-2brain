@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -387,8 +388,10 @@ export default function JourneyDetailScreen() {
         </form>
         {reviews.map((n) => (
           <article key={n.id} className="glass px-5 py-4">
-            {n.title && <h3 className="font-semibold text-ink">{n.title}</h3>}
-            <p className="text-ink/85 whitespace-pre-wrap">{n.body}</p>
+            <Link href={`/notes/${n.id}`} className="block hover:opacity-90">
+              {n.title && <h3 className="font-semibold text-ink">{n.title}</h3>}
+              <p className="text-ink/85 whitespace-pre-wrap">{n.body}</p>
+            </Link>
             <div className="mt-1.5 flex items-center justify-end gap-2 font-mono text-[0.65rem] text-faint">
               {relativeTime(n.created_at)}
               <button

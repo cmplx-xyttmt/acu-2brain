@@ -7,6 +7,7 @@ const TABS = [
   { href: "/", label: "Home" },
   { href: "/interests", label: "Interests" },
   { href: "/journeys", label: "Journeys" },
+  { href: "/search", label: "Search" },
 ] as const;
 
 export default function SiteNav() {

@@ -134,3 +134,43 @@ body::before {
     transition: none !important;
   }
 }
+
+/* rendered markdown (note editor preview) */
+.prose-verdant h1, .prose-verdant h2, .prose-verdant h3 {
+  font-family: var(--font-serif);
+  color: var(--color-forest);
+  margin: 1em 0 0.4em;
+  line-height: 1.2;
+}
+.prose-verdant h1 { font-size: 1.5rem; }
+.prose-verdant h2 { font-size: 1.25rem; }
+.prose-verdant h3 { font-size: 1.1rem; }
+.prose-verdant p { margin: 0.5em 0; max-width: 68ch; }
+.prose-verdant ul { list-style: disc; margin: 0.5em 0; padding-left: 1.4em; }
+.prose-verdant ol { list-style: decimal; margin: 0.5em 0; padding-left: 1.4em; }
+.prose-verdant li { margin: 0.2em 0; }
+.prose-verdant code {
+  background: rgba(46, 134, 89, 0.12);
+  color: var(--color-pine);
+  border-radius: 5px;
+  padding: 0.1em 0.35em;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+.prose-verdant pre {
+  background: #122a1d;
+  color: #dcebdd;
+  border-radius: 12px;
+  padding: 0.9em 1.1em;
+  overflow-x: auto;
+  margin: 0.7em 0;
+}
+.prose-verdant pre code { background: none; color: inherit; padding: 0; }
+.prose-verdant blockquote {
+  border-left: 3px solid var(--color-amber);
+  padding-left: 0.9em;
+  color: var(--muted);
+  margin: 0.7em 0;
+}
+.prose-verdant a { color: var(--color-pine); text-decoration: underline; text-underline-offset: 2px; }
+.prose-verdant hr { border: 0; border-top: 1px solid rgba(26, 40, 28, 0.12); margin: 1em 0; }
