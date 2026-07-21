@@ -109,6 +109,7 @@ ADR-lite (ADR = Architecture Decision Record — a short write-up of one decisio
 
 ## 7. Change log
 
+- **2026-07-21** — **DR-13 shipped**: Journey/Milestone/Metric models + API + screens. Re-baselines recorded server-side (append-only, unforgeable); reviews are ordinary Notes with a journey FK; status lifecycle incl. park + close-out. Isaac's real interview-prep journey seeded via smoke test.
 - **2026-07-21** — **Phase 0 build started; vertical slice + interests shipped.** Django 5.2 + DRF (API-first, JWT), `SyncModel` base (tombstone delete, dual managers, partial unique indexes), pgvector enabled by migration; Next.js 16 + Tailwind v4 with Verdant Glass tokens + organics; capture bar (⌘K), note stream, interests bento + sidebar detail. Notable deviations/learnings: Docker Postgres on host port **5434** (brew PGs squat 5432/5433); Django runs on host, services in compose; `annotate()` drops `Meta.ordering` (explicit `order_by` restored).
 - **2026-07-21** — Added **DR-13**: Journeys (goal-lite: `Journey` M2M→Interests, `Milestone`, `Metric`) in Phase 0; reviews as templated Notes; manual scoreboard v1 (derivation open as §6.8); anti-shame park/re-baseline mechanics. Review prompts → Phase 2, journey-aware coach → Phase 3. First Journey = `dist-sys-interview-prep`.
 - **2026-07-04** — Added **DR-12** (frontend substrate: shadcn/ui + Tailwind + Radix). Started `design-system.md` (living) — mood, reference board, tokens, screens. Design approach: gather references first, then synthesize a direction.

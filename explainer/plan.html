@@ -117,7 +117,7 @@ Metric      scoreboard row (name, target, current) — manual in v1</pre>
           <li class="done">Project scaffold + Docker Compose (Postgres/pgvector on host port 5434 + Redis)</li>
           <li class="done">DRF + JWT auth; seeded superuser</li>
           <li class="done">Substrate models (Interest/Item/Note/Tag/Attachment) on SyncModel — sync-ready (updated_at + tombstones)</li>
-          <li>Journey/Milestone/Metric models (same base)</li>
+          <li class="done">Journey/Milestone/Metric models (same base; append-only re-baseline history)</li>
           <li class="done">pgvector extension via migration (embedding column empty until Phase 2)</li>
           <li class="done">DRF serializers + user-scoped viewsets (+ filters, counts); Django admin over all_objects</li>
           <li class="done">Next.js (TS) + Tailwind v4 scaffold; typed API client; Verdant Glass theme + organics</li>
@@ -126,7 +126,7 @@ Metric      scoreboard row (name, target, current) — manual in v1</pre>
           <li class="done">Interest list (bento) + detail (sidebar · items · note stream)</li>
           <li>Capture-with-destination + tags-by-name · Item detail page</li>
           <li>Note editor (inline edit + markdown preview) · full-text search</li>
-          <li>Journey list + detail (milestones · manual scoreboard · linked notes · park/re-baseline)</li>
+          <li class="done">Journey list + detail (milestones · manual scoreboard · reviews-as-notes · park/re-baseline)</li>
           <li>(stretch) importer: seed first Journey from dist-sys-interview-prep</li>
           <li>Full data export endpoint · deploy to Fly.io + Cloudflare at the end</li>
         </ul>

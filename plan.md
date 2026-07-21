@@ -327,7 +327,7 @@ New section, per the reframe. As I execute I'll need working familiarity with:
 - [ ] Wire `ruff` / `black` / `pytest` / `pre-commit` (tests are ad-hoc smoke scripts so far)
 - [x] DRF + JWT (SimpleJWT) auth; single seeded superuser (me)
 - [x] Substrate models: `Interest`, `Item`, `Note`, `Tag`, `Attachment` — on `SyncModel` base (`user_id` FK + `updated_at` + tombstone, sync-ready per §4.4)
-- [ ] Journey models: `Journey` (many-to-many → Interests), `Milestone`, `Metric` (same base)
+- [x] Journey models: `Journey` (many-to-many → Interests), `Milestone` (append-only re-baseline history), `Metric` (same base)
 - [x] Enable pgvector extension via migration (populate embeddings in Phase 2)
 - [x] DRF serializers + user-scoped viewsets for substrate models (+ `?interest=`/`?item=` filters, counts)
 - [x] Django admin registrations (over `all_objects` — tombstones recoverable)
@@ -339,7 +339,7 @@ New section, per the reframe. As I execute I'll need working familiarity with:
 - [ ] Item detail page with note stream
 - [ ] Note editor (inline edit + markdown preview)
 - [ ] Postgres full-text search
-- [ ] Journey list + detail (milestone checklist · manual scoreboard · linked notes · park / re-baseline)
+- [x] Journey list + detail (milestone checklist · manual scoreboard · reviews-as-notes · park/re-baseline/close-out)
 - [ ] (stretch) one-off importer: seed the first Journey from `../dist-sys-interview-prep`'s `ROADMAP.md` + `PROGRESS.md`
 - [ ] Full data export endpoint (JSON dump of everything under my user)
 - [x] Local dev stable: compose one-command up + README runbook
