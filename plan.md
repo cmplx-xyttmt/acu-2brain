@@ -336,9 +336,9 @@ New section, per the reframe. As I execute I'll need working familiarity with:
 - [x] Dashboard with quick-capture (⌘K in-app; OS-global hotkey is Phase 1 desktop)
 - [x] Interest list (bento) + detail (sidebar, items, note stream)
 - [ ] Capture-with-destination (attach note to item/interest at capture time) + tags-by-name
-- [ ] Item detail page with note stream
-- [ ] Note editor (inline edit + markdown preview)
-- [ ] Postgres full-text search
+- [x] Item detail page with note stream (+ capture-into-item bar)
+- [x] Note editor (title + markdown write/preview, ⌘S)
+- [x] Postgres full-text search (/api/search/ + /search page; GIN index with Phase 2)
 - [x] Journey list + detail (milestone checklist · manual scoreboard · reviews-as-notes · park/re-baseline/close-out)
 - [x] (stretch) one-off importer: seed the first Journey from `../dist-sys-interview-prep` (`import_prep_journey` command — 5 interests, 10 items, 6 milestones, 10 metrics)
 - [ ] Full data export endpoint (JSON dump of everything under my user)
