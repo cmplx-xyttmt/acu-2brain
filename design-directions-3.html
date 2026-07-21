@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2brain-cc — Verdant Glass (round 3, corrected palette)</title>
+<style>
+  :root{
+    --cream:#F3EFE4; --cream2:#E9EEDF; --sage:#DCE7D5;
+    --ink:#1E2C24; --muted:rgba(30,44,36,.64); --faint:rgba(30,44,36,.44);
+    --forest:#1F5C3D; --emerald:#2E8B5E; --leaf:#8CC24C; --amber:#E8913C; --peach:#F4B063;
+    --teal:#57B6A6; --coral:#E8735A;
+    --gel-green:linear-gradient(135deg,#41A96F 0%,#1F5C3D 100%);
+    --gel-amber:linear-gradient(135deg,#F6BC72 0%,#E8913C 100%);
+    --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,ui-serif,serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,Roboto,sans-serif;
+    --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+    --shadow:0 22px 54px -26px rgba(28,54,38,.5);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+    background:linear-gradient(168deg,#F5F1E7 0%,#EAEFE0 42%,#DEEAD8 78%,#D3E4D2 100%)}
+  /* soft daylight bloom + floating organics */
+  .bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+  .sun{position:absolute;right:-6%;top:-10%;width:44vw;height:44vw;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,244,214,.9),rgba(255,240,205,.25) 55%,transparent 72%);filter:blur(6px)}
+  .orb{position:absolute;border-radius:50%;filter:blur(1px);opacity:.5}
+  .orb.s1{width:120px;height:120px;left:4%;top:14%;background:radial-gradient(circle at 38% 34%,#fff,#cfd3c4);box-shadow:0 30px 50px -20px rgba(0,0,0,.2)}
+  .orb.s2{width:70px;height:70px;right:8%;bottom:16%;background:radial-gradient(circle at 38% 34%,#fff,#d3d7c9)}
+  .leaf{position:absolute;width:46px;height:46px;background:var(--emerald);opacity:.5;
+    border-radius:0 60% 0 60%;transform:rotate(30deg)}
+  .leaf.l1{left:9%;bottom:12%} .leaf.l2{right:5%;top:24%;background:var(--leaf);transform:rotate(-20deg)}
+
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.14;margin:0;text-wrap:balance}
+  .eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+  /* light frosted glass (default chrome) */
+  .gl{background:rgba(255,255,255,.52);-webkit-backdrop-filter:blur(20px) saturate(135%);
+    backdrop-filter:blur(20px) saturate(135%);border:1px solid rgba(255,255,255,.75);
+    box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.85);border-radius:18px}
+  /* green-tinted glass (over nature imagery) */
+  .gg{background:rgba(20,58,42,.42);-webkit-backdrop-filter:blur(20px) saturate(140%);
+    backdrop-filter:blur(20px) saturate(140%);border:1px solid rgba(255,255,255,.22);
+    box-shadow:0 22px 54px -26px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.3);border-radius:18px;color:#EDF4ED}
+
+  .gel-green{background:var(--gel-green);border:none;border-radius:12px;color:#fff;font-weight:600;font-family:var(--sans);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 20px -9px rgba(31,92,61,.7);cursor:default}
+  .gel-amber{background:var(--gel-amber);border:none;border-radius:12px;color:#3d2400;font-weight:600;font-family:var(--sans);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 20px -9px rgba(232,145,60,.6);cursor:default}
+  .pill{border-radius:999px}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+  .mini{font-family:var(--mono);font-size:.64rem;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+
+  header{padding:60px 0 16px}
+  header h1{font-size:clamp(2.1rem,6vw,3.3rem);letter-spacing:-.015em;margin:.2em 0 .16em;color:var(--forest)}
+  header .lede{font-size:clamp(1.02rem,2.2vw,1.22rem);color:var(--muted);max-width:60ch;margin:0}
+  header .lede b{color:var(--ink)}
+
+  .callout{padding:16px 18px;margin:22px 0 6px}
+  .callout b{color:var(--forest)}
+  .swatches{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+  .sw{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+  .chipc{width:30px;height:30px;border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 14px -6px rgba(0,0,0,.3)}
+  .adjs{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+  .adj{font-family:var(--mono);font-size:.72rem;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8)}
+
+  nav.jump{position:sticky;top:12px;z-index:30;display:flex;gap:6px;flex-wrap:wrap;padding:9px 11px;margin:18px 0 8px}
+  nav.jump a{font-family:var(--mono);font-size:.75rem;color:var(--muted);padding:6px 11px;border-radius:999px}
+  nav.jump a:hover{color:var(--forest);background:rgba(255,255,255,.6);text-decoration:none}
+
+  section.screen{padding:30px 0 6px}
+  .s-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+  .s-head h2{font-size:clamp(1.4rem,3vw,1.9rem);color:var(--forest)}
+  .s-head .tag{font-family:var(--mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;
+    padding:3px 9px;border-radius:999px;border:1px solid var(--sc,var(--emerald));color:var(--sc,var(--emerald))}
+  .s-cap{color:var(--muted);max-width:74ch;margin:.2em 0 16px;font-size:.94rem}
+
+  .frame{position:relative;border-radius:22px;padding:20px;overflow:hidden;box-shadow:var(--shadow)}
+  .frame.light{background:linear-gradient(160deg,#FBF9F2,#EDF1E4 70%,#E2ECDE);border:1px solid rgba(255,255,255,.8)}
+  .frame.nature{background:linear-gradient(172deg,#5C8A5F 0%,#2C6045 46%,#123829 100%);border:1px solid rgba(255,255,255,.14)}
+  .frame.nature::before{content:"";position:absolute;right:-8%;top:-14%;width:50%;height:60%;
+    background:radial-gradient(circle,rgba(190,225,180,.5),transparent 70%);filter:blur(10px)}
+  .frame.nature::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;
+    background:linear-gradient(180deg,transparent,rgba(87,182,166,.35))}
+
+  .cap-bar{display:flex;align-items:center;gap:12px;padding:14px 16px}
+  .cap-bar .txt{flex:1;font-size:1.02rem}
+  .cap-plus{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;flex:none}
+  .two{display:grid;grid-template-columns:1.5fr 1fr;gap:13px;margin-top:15px;position:relative}
+  .panel{padding:15px 16px}
+  .panel h4{margin:0 0 11px;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
+  .reentry{padding:11px 13px;margin-bottom:9px}
+  .reentry .rt{font-size:.92rem;font-weight:600} .reentry .rp{font-size:.8rem;opacity:.75;margin-top:2px}
+  .reentry .rw{font-size:.72rem;margin-top:5px;font-family:var(--mono)}
+  .ichips{display:flex;flex-wrap:wrap;gap:8px}
+  .ichip{padding:7px 12px;font-size:.82rem;display:flex;align-items:center;gap:8px}
+  .nudge{margin-top:9px;padding:12px 14px;border-left:3px solid var(--amber)}
+
+  .detail{display:grid;grid-template-columns:168px 1fr;gap:13px}
+  .side{padding:13px 11px} .side .si{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:10px;font-size:.86rem;margin-bottom:3px}
+  .side .si{color:var(--muted)} .side .si.on{background:rgba(46,139,94,.16);color:var(--forest);font-weight:600}
+  .side .add{margin-top:8px;font-size:.78rem;color:var(--faint);padding:8px 10px}
+  .dhead{display:flex;align-items:center;gap:12px;margin-bottom:11px}
+  .dhead h3{font-size:1.35rem;color:var(--forest)} .dhead .g{margin-left:auto;padding:8px 14px;font-size:.8rem}
+  .stream{display:flex;flex-direction:column;gap:9px}
+  .snote{padding:12px 14px} .snote .st{font-size:.93rem;font-weight:600} .snote .sp{font-size:.82rem;opacity:.75;margin-top:3px}
+  .tags{display:flex;gap:6px;margin-top:8px} .tags b{font-family:var(--mono);font-weight:500;font-size:.62rem;background:rgba(46,139,94,.14);color:var(--forest);border-radius:6px;padding:2px 7px}
+
+  .ed-grid{display:grid;grid-template-columns:1fr 158px;gap:14px}
+  .ed-title{font-family:var(--serif);font-size:1.3rem;color:var(--forest);margin:0 0 8px}
+  .ed-body{font-family:var(--serif);font-size:.98rem;line-height:1.7;opacity:.9}
+  .ctrl{padding:14px} .ctrl h4{margin:0 0 12px;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .seg{display:flex;padding:3px;gap:3px;border-radius:10px;background:rgba(30,44,36,.08);margin-bottom:14px}
+  .seg span{flex:1;text-align:center;font-size:.74rem;padding:6px 0;border-radius:8px;color:var(--muted)}
+  .seg span.on{background:var(--gel-green);color:#fff;font-weight:600}
+  .lbl{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted)}
+  .slider{height:8px;border-radius:999px;background:rgba(30,44,36,.12);margin:8px 0 15px;position:relative}
+  .slider .fill{position:absolute;left:0;top:0;height:100%;border-radius:999px;background:var(--gel-green)}
+  .slider .knob{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;transform:translate(-50%,-50%);background:#fff;box-shadow:0 4px 9px -2px rgba(0,0,0,.35)}
+
+  .empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:280px;gap:13px}
+  .empty .eblob{width:110px;height:110px;border-radius:46% 54% 60% 40%/50% 45% 55% 50%;
+    background:conic-gradient(from 120deg,var(--leaf),var(--emerald),var(--teal),var(--amber),var(--leaf));filter:blur(5px);opacity:.55}
+  .empty h3{font-size:1.5rem;color:var(--forest);margin-top:-6px} .empty p{color:var(--muted);max-width:36ch}
+  .empty .g{padding:12px 22px;margin-top:2px}
+
+  .feedback{padding:22px 24px;margin:32px 0 12px;text-align:center}
+  .feedback .mono{font-family:var(--mono);color:var(--forest);font-size:.9rem;margin-top:8px}
+  footer{color:var(--faint);font-size:.8rem;text-align:center;padding:24px 0 60px}
+  @media (max-width:800px){.two,.detail,.ed-grid{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <div class="sun"></div><span class="orb s1"></span><span class="orb s2"></span>
+  <span class="leaf l1"></span><span class="leaf l2"></span>
+</div>
+
+<header class="wrap">
+  <div class="eyebrow">2brain-cc · design directions · round 3 — corrected palette</div>
+  <h1>Verdant Glass</h1>
+  <p class="lede">Green, cream, and warm amber — drawn from your <b>actual</b> images (forest glass + the light Vision-Pro scene). Same glassy, tactile language; a much warmer, more natural palette than my round-1/2 miss.</p>
+</header>
+
+<div class="wrap">
+  <div class="gl callout">
+    <b>Course-correction.</b> Round 1–2 went dark/iridescent-purple from your <em>words</em>; your <em>images</em> are light, green, and organic. Fixed.
+    <div class="swatches">
+      <div class="sw"><span class="chipc" style="background:var(--forest)"></span>forest</div>
+      <div class="sw"><span class="chipc" style="background:var(--emerald)"></span>emerald</div>
+      <div class="sw"><span class="chipc" style="background:var(--leaf)"></span>leaf</div>
+      <div class="sw"><span class="chipc" style="background:var(--amber)"></span>amber</div>
+      <div class="sw"><span class="chipc" style="background:var(--teal)"></span>water</div>
+      <div class="sw"><span class="chipc" style="background:var(--cream)"></span>cream</div>
+    </div>
+    <div class="adjs"><span class="adj">organic</span><span class="adj">fresh</span><span class="adj">calm</span><span class="adj">premium</span><span class="adj">tactile</span></div>
+  </div>
+
+  <nav class="jump gl">
+    <a href="#home-a">Home · light</a><a href="#home-b">Home · nature</a>
+    <a href="#detail">Interest detail</a><a href="#editor">Editor</a><a href="#empty">Empty</a><a href="#feedback">Reply</a>
+  </nav>
+
+  <!-- HOME A: light airy -->
+  <section class="screen" id="home-a" style="--sc:var(--emerald)">
+    <div class="s-head"><h2>Home — light &amp; airy</h2><span class="tag">Vision-Pro style</span></div>
+    <p class="s-cap">Cream ground, soft-white frosted glass, green + amber accents. Calm and highly legible — my recommendation for dense daily screens.</p>
+    <div class="frame light">
+      <div style="font-family:var(--serif);font-size:1.45rem;color:var(--forest)">Good morning, Isaac</div>
+      <div class="mini" style="margin:3px 0 13px">Tuesday · 3 notes ready to resurface</div>
+      <div class="gl cap-bar pill"><span class="cap-plus gel-green">+</span><span class="txt" style="color:var(--muted)">Capture a thought…</span><span class="mini">⌘K</span></div>
+      <div class="two">
+        <div class="gl panel">
+          <h4 style="color:var(--muted)">Jump back in</h4>
+          <div class="gl reentry"><div class="rt">Sync protocol</div><div class="rp">last-write-wins by updated_at; tombstones so deletes propagate…</div><div class="rw" style="color:var(--emerald)">↳ you were weighing conflict handling</div></div>
+          <div class="gl reentry"><div class="rt">Refactoring UI — ch. 3</div><div class="rp">spacing &amp; hierarchy; start with too much whitespace…</div><div class="rw" style="color:var(--amber)">↳ 2 days untouched — resume?</div></div>
+        </div>
+        <div class="gl panel">
+          <h4 style="color:var(--muted)">Active interests</h4>
+          <div class="ichips">
+            <span class="gl ichip pill"><span class="dot" style="background:var(--emerald)"></span>2brain-cc</span>
+            <span class="gl ichip pill"><span class="dot" style="background:var(--teal)"></span>Rust</span>
+            <span class="gl ichip pill"><span class="dot" style="background:var(--amber)"></span>Spaced rep.</span>
+            <span class="gl ichip pill"><span class="dot" style="background:var(--coral)"></span>Reading</span>
+          </div>
+          <div class="gl nudge"><div style="font-size:.9rem;font-weight:600">Review 3 notes from last week?</div><div class="mini" style="margin-top:6px">2-minute version →</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOME B: immersive nature -->
+  <section class="screen" id="home-b" style="--sc:var(--emerald)">
+    <div class="s-head"><h2>Home — immersive nature</h2><span class="tag">forest-glass style</span></div>
+    <p class="s-cap">Green-tinted glass over nature imagery (here faked with a gradient; the real app would use a photo like your reference). Gorgeous and calming for ambient moments — but watch legibility on busy screens.</p>
+    <div class="frame nature">
+      <div style="font-family:var(--serif);font-size:1.45rem;color:#fff;position:relative">Good morning, Isaac</div>
+      <div class="mini" style="margin:3px 0 13px;color:rgba(255,255,255,.6);position:relative">Tuesday · 3 notes ready to resurface</div>
+      <div class="gg cap-bar pill" style="position:relative"><span class="cap-plus gel-amber">+</span><span class="txt" style="color:rgba(255,255,255,.85)">Capture a thought…</span><span class="mini" style="color:rgba(255,255,255,.55)">⌘K</span></div>
+      <div class="two">
+        <div class="gg panel">
+          <h4 style="color:rgba(255,255,255,.7)">Jump back in</h4>
+          <div class="gg reentry" style="background:rgba(20,58,42,.32)"><div class="rt">Sync protocol</div><div class="rp" style="color:rgba(255,255,255,.75)">last-write-wins; tombstones so deletes propagate…</div></div>
+          <div class="gg reentry" style="background:rgba(20,58,42,.32)"><div class="rt">Refactoring UI — ch. 3</div><div class="rp" style="color:rgba(255,255,255,.75)">start with too much whitespace…</div></div>
+        </div>
+        <div class="gg panel">
+          <h4 style="color:rgba(255,255,255,.7)">Active interests</h4>
+          <div class="ichips">
+            <span class="gg ichip pill"><span class="dot" style="background:var(--leaf)"></span>2brain-cc</span>
+            <span class="gg ichip pill"><span class="dot" style="background:var(--teal)"></span>Rust</span>
+            <span class="gg ichip pill"><span class="dot" style="background:var(--peach)"></span>Reading</span>
+          </div>
+          <div class="gg nudge" style="background:rgba(20,58,42,.32)"><div style="font-size:.9rem;font-weight:600">Review 3 notes?</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DETAIL -->
+  <section class="screen" id="detail" style="--sc:var(--coral)">
+    <div class="s-head"><h2>Interest — detail</h2><span class="tag">sidebar · light</span></div>
+    <p class="s-cap">Your sidebar pattern in the corrected palette — switch interest without leaving the detail view. Green active state, amber "＋ note".</p>
+    <div class="frame light">
+      <div class="detail">
+        <div class="gl side">
+          <div class="mini" style="margin:2px 4px 10px;color:var(--muted)">Interests</div>
+          <div class="si on"><span class="dot" style="background:var(--emerald)"></span>2brain-cc</div>
+          <div class="si"><span class="dot" style="background:var(--teal)"></span>Rust</div>
+          <div class="si"><span class="dot" style="background:var(--amber)"></span>Spaced rep.</div>
+          <div class="si"><span class="dot" style="background:var(--coral)"></span>Reading</div>
+          <div class="add">+ new interest</div>
+        </div>
+        <div>
+          <div class="dhead"><h3>2brain-cc</h3><span class="mini">8 items · 34 notes</span><span class="gel-amber g pill">+ note</span></div>
+          <div class="stream">
+            <div class="gl snote"><div class="st">Sync protocol</div><div class="sp">last-write-wins by updated_at; tombstones so deletes propagate to every device.</div><div class="tags"><b>sync</b><b>phase-1</b></div></div>
+            <div class="gl snote"><div class="st">Coach v1 scope</div><div class="sp">writing prompts + streaming critique; quiz-from-material.</div><div class="tags"><b>ai</b><b>phase-3</b></div></div>
+            <div class="gl snote"><div class="st">pgvector</div><div class="sp">ANN semantic search inside Postgres — no separate vector DB.</div><div class="tags"><b>search</b></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDITOR -->
+  <section class="screen" id="editor" style="--sc:var(--emerald)">
+    <div class="s-head"><h2>Note editor</h2><span class="tag">Editor B · light</span></div>
+    <p class="s-cap">Typography-forward prose with the glass control panel — tactile green segmented control + gel sliders.</p>
+    <div class="frame light">
+      <div class="ed-grid">
+        <div>
+          <div class="ed-title">On spaced repetition</div>
+          <div class="ed-body">Memory fades on a curve. If you review just before you'd forget, each pass buys a longer interval — the idea behind FSRS. The trick 2brain adds: I never write the cards. The coach turns my notes into them.</div>
+        </div>
+        <div class="gl ctrl">
+          <h4>Typography</h4>
+          <div class="seg"><span class="on">Serif</span><span>Sans</span><span>Mono</span></div>
+          <div class="lbl"><span>Size</span><span>18</span></div>
+          <div class="slider"><span class="fill" style="width:52%"></span><span class="knob" style="left:52%"></span></div>
+          <div class="lbl"><span>Line height</span><span>1.7</span></div>
+          <div class="slider"><span class="fill" style="width:70%"></span><span class="knob" style="left:70%"></span></div>
+          <div class="lbl"><span>Width</span><span>68ch</span></div>
+          <div class="slider"><span class="fill" style="width:60%"></span><span class="knob" style="left:60%"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMPTY -->
+  <section class="screen" id="empty" style="--sc:var(--teal)">
+    <div class="s-head"><h2>Empty / first-run</h2><span class="tag">forgiving</span></div>
+    <p class="s-cap">Calm and organic — one warm line, one amber button, a soft natural blob.</p>
+    <div class="frame light">
+      <div class="empty">
+        <div class="eblob"></div>
+        <h3>Your second brain is empty — for now.</h3>
+        <p>Plant one thing you're curious about today. Everything else grows from there.</p>
+        <span class="gel-green g pill">＋ Capture your first thought</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="gl feedback" id="feedback">
+    <div class="eyebrow">Your turn</div>
+    <h2 style="font-size:1.4rem;color:var(--forest);margin:.3em 0">Is this the right palette now?</h2>
+    <p style="color:var(--muted);max-width:56ch;margin:.3em auto 0">And on the big fork: <b>light-airy</b> everywhere, <b>immersive nature</b> everywhere, or <b>light for working screens + nature for ambient ones</b> (home, empty, lock)?</p>
+    <div class="mono">e.g. “palette yes · go light for work + nature on home · more amber”</div>
+  </div>
+</div>
+
+<footer>Round 3 · corrected palette · throwaway exploration, not code · 2brain-cc</footer>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2brain-cc — Verdant Glass tokens</title>
+<style>
+  :root{
+    /* greens (dominant) */
+    --forest:#17492F; --pine:#20603E; --emerald:#2E8659; --moss:#5B9E5A; --leaf:#9AC85A;
+    /* warm accents */
+    --amber:#E4882E; --peach:#F2B15E; --clay:#D96E43;
+    /* support */
+    --teal:#4CA58C;
+    /* neutrals — warm, faintly green */
+    --cream:#F4EFDD; --cream2:#EAE8D0; --sage:#DCE4C7; --ink:#1A281C;
+    --muted:rgba(26,40,28,.64); --faint:rgba(26,40,28,.44);
+    --gel-green:linear-gradient(135deg,#2E8659 0%,#17492F 100%);
+    --gel-amber:linear-gradient(135deg,#F2B15E 0%,#E4882E 100%);
+    --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,ui-serif,serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,Roboto,sans-serif;
+    --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+    --shadow:0 20px 48px -24px rgba(23,73,47,.5);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    background:linear-gradient(165deg,#F5F0DE 0%,#E8EACF 52%,#DBE4C6 100%);background-attachment:fixed}
+  .sun{position:fixed;right:-8%;top:-12%;width:42vw;height:42vw;border-radius:50%;z-index:-1;
+    background:radial-gradient(circle,rgba(255,246,214,.85),transparent 70%);filter:blur(8px)}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+  .eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+  .gl{background:rgba(255,255,255,.52);-webkit-backdrop-filter:blur(20px) saturate(135%);
+    backdrop-filter:blur(20px) saturate(135%);border:1px solid rgba(255,255,255,.78);
+    box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.85);border-radius:18px}
+
+  header{padding:56px 0 10px}
+  header h1{font-size:clamp(2rem,5.5vw,3rem);color:var(--forest);letter-spacing:-.015em;margin:.2em 0 .12em}
+  header p{color:var(--muted);max-width:60ch;margin:0}
+
+  section{padding:26px 0}
+  section > h2{font-size:1.4rem;color:var(--forest);margin-bottom:2px}
+  section > .lead{color:var(--muted);font-size:.92rem;margin:.2em 0 16px}
+
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .sw{border-radius:14px;overflow:hidden;box-shadow:var(--shadow);background:rgba(255,255,255,.4)}
+  .sw .chip{height:66px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+  .sw .meta{padding:9px 12px;font-family:var(--mono);font-size:.72rem}
+  .sw .role{color:var(--ink);font-weight:600} .sw .hex{color:var(--muted);text-transform:uppercase}
+  .grouplbl{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:16px 0 8px}
+
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .demo{border-radius:20px;padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .demo.light{background:linear-gradient(160deg,#FCFAF0,#EDEFDD 70%,#E3EAD3);border:1px solid rgba(255,255,255,.8)}
+  .demo.nature{background:linear-gradient(172deg,#4E8551 0%,#245A3B 48%,#123727 100%);border:1px solid rgba(255,255,255,.15)}
+  .demo .lbl{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+  .demo.light .lbl{color:var(--muted)} .demo.nature .lbl{color:rgba(255,255,255,.7)}
+  .gcard{padding:14px;border-radius:14px;margin-bottom:10px}
+  .light .gcard{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+  .nature .gcard{background:rgba(18,54,38,.4);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.2);color:#EAF3EC}
+  .gcard .t{font-weight:600;font-size:.95rem} .gcard .p{font-size:.82rem;opacity:.75;margin-top:2px}
+  .nature .gcard .p{color:rgba(255,255,255,.78)}
+  .usehint{font-size:.82rem;margin-top:6px}
+  .light .usehint{color:var(--muted)} .nature .usehint{color:rgba(255,255,255,.75)}
+
+  .btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{border:none;font-family:var(--sans);font-weight:600;font-size:.9rem;padding:11px 20px;border-radius:12px;cursor:default}
+  .btn.pill{border-radius:999px}
+  .gel-green{background:var(--gel-green);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 20px -9px rgba(23,73,47,.7)}
+  .gel-amber{background:var(--gel-amber);color:#3d2400;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 20px -9px rgba(228,136,46,.55)}
+  .ghost{background:rgba(255,255,255,.5);border:1px solid rgba(46,134,89,.4);color:var(--pine)}
+  input.tf{font:inherit;font-size:.92rem;padding:10px 14px;border-radius:12px;border:1px solid rgba(46,134,89,.3);
+    background:rgba(255,255,255,.6);color:var(--ink);width:260px;max-width:100%}
+  input.tf::placeholder{color:var(--faint)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .tag{font-family:var(--mono);font-size:.66rem;background:rgba(46,134,89,.14);color:var(--pine);border-radius:7px;padding:4px 9px}
+  .ichip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.8);
+    border-radius:999px;padding:7px 13px;font-size:.84rem;box-shadow:var(--shadow)}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+
+  .type .row{padding:12px 0;border-bottom:1px solid rgba(26,40,28,.1);display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .type .row:last-child{border-bottom:0}
+  .type .spec{font-family:var(--mono);font-size:.66rem;color:var(--faint);width:150px;flex:none}
+  .d1{font-family:var(--serif);font-size:2rem;color:var(--forest)}
+  .h2s{font-family:var(--serif);font-size:1.35rem;color:var(--forest)}
+  .body{font-size:1rem;max-width:56ch} .lbls{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+  .meta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .mcard{padding:14px 16px} .mcard h4{margin:0 0 6px;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .mcard p{margin:0;font-size:.88rem}
+  .radii{display:flex;gap:10px;align-items:flex-end;margin-top:8px}
+  .radii span{background:rgba(46,134,89,.18);border:1px solid rgba(46,134,89,.35);width:46px;height:46px}
+  footer{color:var(--faint);font-size:.8rem;text-align:center;padding:26px 0 60px}
+  @media (max-width:720px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="sun" aria-hidden="true"></div>
+
+<header class="wrap">
+  <div class="eyebrow">2brain-cc · design tokens · Verdant Glass (locked)</div>
+  <h1>Verdant Glass</h1>
+  <p>Greener and warmer, per your call. Green leads; amber warms; cream grounds. Treatment is <b>hybrid</b>: soft-white glass for working screens, green-tinted glass over nature imagery for ambient ones (home, empty, lock).</p>
+</header>
+
+<div class="wrap">
+  <section>
+    <h2>Palette</h2>
+    <p class="lead">Green is now dominant; the whole set is nudged warmer.</p>
+    <div class="grouplbl">Greens — dominant</div>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#17492F"></div><div class="meta"><div class="role">forest</div><div class="hex">#17492F</div></div></div>
+      <div class="sw"><div class="chip" style="background:#20603E"></div><div class="meta"><div class="role">pine</div><div class="hex">#20603E</div></div></div>
+      <div class="sw"><div class="chip" style="background:#2E8659"></div><div class="meta"><div class="role">emerald · capture</div><div class="hex">#2E8659</div></div></div>
+      <div class="sw"><div class="chip" style="background:#5B9E5A"></div><div class="meta"><div class="role">moss</div><div class="hex">#5B9E5A</div></div></div>
+      <div class="sw"><div class="chip" style="background:#9AC85A"></div><div class="meta"><div class="role">leaf</div><div class="hex">#9AC85A</div></div></div>
+    </div>
+    <div class="grouplbl">Warm accents &amp; support</div>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#E4882E"></div><div class="meta"><div class="role">amber · train</div><div class="hex">#E4882E</div></div></div>
+      <div class="sw"><div class="chip" style="background:#F2B15E"></div><div class="meta"><div class="role">peach</div><div class="hex">#F2B15E</div></div></div>
+      <div class="sw"><div class="chip" style="background:#D96E43"></div><div class="meta"><div class="role">clay · engage</div><div class="hex">#D96E43</div></div></div>
+      <div class="sw"><div class="chip" style="background:#4CA58C"></div><div class="meta"><div class="role">teal · resurface</div><div class="hex">#4CA58C</div></div></div>
+    </div>
+    <div class="grouplbl">Neutrals — warm, faintly green</div>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#F4EFDD"></div><div class="meta"><div class="role">cream (ground)</div><div class="hex">#F4EFDD</div></div></div>
+      <div class="sw"><div class="chip" style="background:#DCE4C7"></div><div class="meta"><div class="role">sage</div><div class="hex">#DCE4C7</div></div></div>
+      <div class="sw"><div class="chip" style="background:#1A281C"></div><div class="meta"><div class="role">ink (text)</div><div class="hex">#1A281C</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Treatment — hybrid</h2>
+    <p class="lead">Two glass tokens for two contexts. Working screens stay light and legible; ambient screens go immersive.</p>
+    <div class="cards">
+      <div class="demo light">
+        <div class="lbl">Light glass · working screens (editor, lists, search)</div>
+        <div class="gcard"><div class="t">Sync protocol</div><div class="p">last-write-wins by updated_at; tombstones so deletes propagate.</div></div>
+        <div class="gcard"><div class="t">pgvector</div><div class="p">ANN semantic search inside Postgres.</div></div>
+        <div class="usehint">soft-white frosted · ink text · calm &amp; high-contrast</div>
+      </div>
+      <div class="demo nature">
+        <div class="lbl">Nature glass · ambient screens (home, empty, lock)</div>
+        <div class="gcard"><div class="t">Good morning, Isaac</div><div class="p">3 notes ready to resurface.</div></div>
+        <div class="gcard"><div class="t">Capture a thought…</div><div class="p">⌘K from anywhere</div></div>
+        <div class="usehint">green-tinted glass over a real nature photo · light text</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Controls</h2>
+    <p class="lead">Tactile gel pills; green is primary, amber for the warm/secondary action.</p>
+    <div class="btns">
+      <button class="btn gel-green pill">＋ Capture</button>
+      <button class="btn gel-amber pill">Save note</button>
+      <button class="btn ghost pill">Cancel</button>
+      <input class="tf" placeholder="Search your brain…">
+    </div>
+    <div class="chips">
+      <span class="ichip"><span class="dot" style="background:#2E8659"></span>2brain-cc</span>
+      <span class="ichip"><span class="dot" style="background:#4CA58C"></span>Rust</span>
+      <span class="ichip"><span class="dot" style="background:#E4882E"></span>Spaced rep.</span>
+      <span class="ichip"><span class="dot" style="background:#D96E43"></span>Reading</span>
+      <span class="tag">sync</span><span class="tag">phase-1</span><span class="tag">ai</span>
+    </div>
+  </section>
+
+  <section class="type gl" style="padding:20px 22px">
+    <h2>Type</h2>
+    <p class="lead">Serif for reading &amp; headings; sans for UI; mono for labels &amp; tags.</p>
+    <div class="row"><span class="spec">serif · display</span><span class="d1">Nature fuels thinking</span></div>
+    <div class="row"><span class="spec">serif · heading</span><span class="h2s">On spaced repetition</span></div>
+    <div class="row"><span class="spec">sans · body</span><span class="body">Memory fades on a curve; review just before you'd forget and each pass buys a longer interval.</span></div>
+    <div class="row"><span class="spec">mono · label</span><span class="lbls">Active interests</span></div>
+  </section>
+
+  <section>
+    <h2>Shape · elevation · motion</h2>
+    <div class="meta-grid">
+      <div class="gl mcard"><h4>Radius</h4><div class="radii"><span style="border-radius:8px"></span><span style="border-radius:14px"></span><span style="border-radius:999px"></span></div><p style="margin-top:8px">8 / 14–18px surfaces · 999 pills</p></div>
+      <div class="gl mcard"><h4>Elevation</h4><p>soft, low, green-tinted shadows + a 1px inner top-highlight for the "lit glass" edge.</p></div>
+      <div class="gl mcard"><h4>Motion</h4><p>gentle and sparing; everything gated behind <code>prefers-reduced-motion</code>.</p></div>
+      <div class="gl mcard"><h4>Meaning-coding</h4><p>capture=emerald · resurface=teal · train=amber · engage=clay.</p></div>
+    </div>
+  </section>
+</div>
+
+<footer>Verdant Glass · locked tokens · becomes the Tailwind theme for Phase 0 · 2brain-cc</footer>
+</body>
+</html>

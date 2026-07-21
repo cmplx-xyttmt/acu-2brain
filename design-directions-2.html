@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2brain-cc — Aurora Glass, applied (round 2)</title>
+<style>
+  :root{
+    --txt:#F3F5FB; --muted:rgba(243,245,251,.66); --faint:rgba(243,245,251,.42);
+    --blue:#6AA8F7; --violet:#B48CF2; --rose:#F27FA8; --teal:#4FD1C5;
+    --glass:rgba(255,255,255,.08); --glass-2:rgba(255,255,255,.14); --glass-brd:rgba(255,255,255,.22);
+    --shadow:0 26px 70px -30px rgba(0,0,0,.75);
+    --gel:linear-gradient(135deg,#89B7FF 0%,#B48CF2 58%,#F27FA8 100%);
+    --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,ui-serif,serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,Roboto,sans-serif;
+    --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--txt);font-family:var(--sans);font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;background:#070B18}
+
+  /* ---------- nature background: aurora over misty mountains ---------- */
+  .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;
+    background:linear-gradient(180deg,#05070F 0%,#0A1024 34%,#101A38 62%,#1a2647 82%,#243258 100%)}
+  .aurora{position:absolute;left:-20%;width:140%;height:60%;top:6%;filter:blur(46px);opacity:.55;
+    mix-blend-mode:screen;animation:sway 24s ease-in-out infinite}
+  .aurora.a1{background:linear-gradient(96deg,rgba(79,209,197,0) 8%,rgba(79,209,197,.5) 26%,rgba(106,168,247,.55) 48%,rgba(180,140,242,.5) 68%,rgba(242,127,168,.35) 84%,transparent 96%);
+    transform:rotate(-8deg);top:4%}
+  .aurora.a2{background:linear-gradient(92deg,transparent 12%,rgba(106,168,247,.4) 40%,rgba(180,140,242,.45) 60%,rgba(242,127,168,.3) 80%,transparent 94%);
+    transform:rotate(-3deg);top:22%;animation-delay:-9s;opacity:.4}
+  @keyframes sway{0%,100%{transform:translateX(0) rotate(-8deg)}50%{transform:translateX(-4%) rotate(-6deg)}}
+  #stars{position:absolute;inset:0 0 45% 0}
+  .star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.7}
+  .moon{position:absolute;right:16%;top:12%;width:96px;height:96px;border-radius:50%;
+    background:radial-gradient(circle at 38% 36%,#fdf6e3,#e9edf7 55%,#c7d0e6);
+    box-shadow:0 0 60px 18px rgba(233,237,247,.35);opacity:.9}
+  .mtns{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;display:block}
+  .mist{position:absolute;left:0;right:0;bottom:22%;height:16%;filter:blur(24px);opacity:.5;
+    background:linear-gradient(180deg,transparent,rgba(200,214,247,.35),transparent)}
+
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.14;margin:0;text-wrap:balance}
+  .eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .glass{background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(160%);
+    backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--glass-brd);
+    box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.28);border-radius:20px}
+
+  header{padding:64px 0 20px}
+  header h1{font-size:clamp(2.2rem,6vw,3.5rem);letter-spacing:-.015em;margin:.2em 0 .16em;color:#fff;
+    text-shadow:0 2px 30px rgba(0,0,0,.4)}
+  header .lede{font-size:clamp(1.02rem,2.2vw,1.25rem);color:var(--muted);max-width:60ch;margin:0}
+
+  .summary{padding:18px 22px;margin:24px 0 6px;display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+  .summary .pick{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+  .summary .pick b{color:#fff;font-weight:600}
+  .summary .pick .k{color:var(--teal)}
+  .note{padding:13px 18px;margin:16px 0;font-size:.9rem;color:var(--muted)}
+  .note b{color:#fff}
+
+  nav.jump{position:sticky;top:12px;z-index:30;display:flex;gap:6px;flex-wrap:wrap;padding:9px 11px;margin:18px 0 8px}
+  nav.jump a{font-family:var(--mono);font-size:.75rem;color:var(--muted);padding:6px 11px;border-radius:999px}
+  nav.jump a:hover{color:#fff;background:var(--glass-2);text-decoration:none}
+
+  section.screen{padding:30px 0 6px}
+  .s-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+  .s-head h2{font-size:clamp(1.4rem,3vw,1.9rem);color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+  .s-head .tag{font-family:var(--mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;
+    padding:3px 9px;border-radius:999px;border:1px solid var(--sc,var(--glass-brd));color:var(--sc,var(--muted))}
+  .s-cap{color:var(--muted);max-width:74ch;margin:.2em 0 16px;font-size:.94rem}
+
+  /* frame = transparent app viewport onto the aurora */
+  .frame{position:relative;border-radius:22px;border:1px solid rgba(255,255,255,.14);padding:20px;
+    box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.18);overflow:hidden}
+
+  /* shared bits */
+  .g{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);
+    border:1px solid var(--glass-brd);border-radius:15px;box-shadow:0 16px 40px -20px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.3)}
+  .gel{background:var(--gel);border:none;border-radius:12px;color:#161029;font-weight:600;font-family:var(--sans);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 22px -10px rgba(124,66,214,.7);cursor:default}
+  .pill{border-radius:999px}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+  .mini{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .avatar{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--mono);
+    font-size:.72rem;color:#15102b;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+
+  /* dashboard */
+  .cap-bar{display:flex;align-items:center;gap:12px;padding:15px 16px}
+  .cap-bar .txt{flex:1;color:var(--muted);font-size:1.02rem}
+  .cap-plus{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--gel);color:#161029;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+  .dash-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-top:16px}
+  .panel{padding:15px 16px}
+  .panel h4{margin:0 0 11px;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .reentry{padding:11px 13px;margin-bottom:9px}
+  .reentry .rt{font-size:.92rem;color:#fff} .reentry .rp{font-size:.8rem;color:var(--muted);margin-top:2px}
+  .reentry .rw{font-size:.72rem;color:var(--teal);margin-top:5px;font-family:var(--mono)}
+  .ichips{display:flex;flex-wrap:wrap;gap:8px}
+  .ichip{padding:7px 12px;font-size:.82rem;display:flex;align-items:center;gap:8px}
+  .nudge{margin-top:9px;padding:13px 14px;border-left:3px solid var(--blue)}
+  .nudge .nt{font-size:.9rem;color:#fff}
+
+  /* bento */
+  .bento{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:96px;gap:12px}
+  .bcard{padding:14px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+  .bcard.big{grid-row:span 2} .bcard.wide{grid-column:span 2}
+  .bcard .bt{font-family:var(--serif);font-size:1.1rem;color:#fff}
+  .bcard .bc{font-family:var(--mono);font-size:.64rem;color:var(--muted)}
+  .bcard .oblob{position:absolute;right:-18px;bottom:-18px;width:78px;height:78px;
+    border-radius:46% 54% 60% 40%/50% 45% 55% 50%;opacity:.85;filter:blur(1px);mix-blend-mode:screen}
+  .itemchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .itemchips b{font-family:var(--mono);font-weight:500;font-size:.62rem;color:var(--txt);background:rgba(255,255,255,.12);border-radius:6px;padding:3px 7px}
+
+  /* detail: sidebar + stream */
+  .detail{display:grid;grid-template-columns:170px 1fr;gap:14px}
+  .side{padding:14px 12px}
+  .side .si{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:10px;font-size:.86rem;color:var(--muted);margin-bottom:3px;cursor:default}
+  .side .si.on{background:var(--glass-2);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+  .side .add{margin-top:8px;font-size:.78rem;color:var(--faint);padding:8px 10px}
+  .dhead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .dhead h3{font-size:1.4rem;color:#fff} .dhead .gel{padding:8px 14px;font-size:.8rem;margin-left:auto}
+  .stream{display:flex;flex-direction:column;gap:10px}
+  .snote{padding:12px 14px} .snote .st{font-size:.94rem;color:#fff} .snote .sp{font-size:.82rem;color:var(--muted);margin-top:3px}
+  .snote .tags{display:flex;gap:6px;margin-top:8px} .snote .tags b{font-family:var(--mono);font-weight:500;font-size:.62rem;color:var(--txt);background:rgba(255,255,255,.1);border-radius:6px;padding:2px 7px}
+
+  /* search */
+  .searchbar{display:flex;align-items:center;gap:12px;padding:14px 16px}
+  .searchbar .q{flex:1;color:#fff;font-size:1.02rem} .searchbar .q .cur{color:var(--muted)}
+  .sfilters{display:flex;gap:8px;margin:14px 0} .sfilters b{font-family:var(--mono);font-size:.72rem;padding:6px 12px;border-radius:999px;background:var(--glass-2);color:var(--muted);font-weight:500}
+  .sfilters b.on{background:var(--gel);color:#161029}
+  .sresult{padding:12px 14px;margin-bottom:9px} .sresult .srt{font-size:.94rem;color:#fff}
+  .sresult .srmatch{font-size:.8rem;color:var(--muted);margin-top:3px} .sresult .srmatch em{color:var(--teal);font-style:normal}
+  .sresult .srmeta{font-family:var(--mono);font-size:.64rem;color:var(--faint);margin-top:6px}
+
+  /* empty state */
+  .empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:300px;gap:14px;position:relative}
+  .empty .eblob{width:120px;height:120px;border-radius:46% 54% 60% 40%/50% 45% 55% 50%;
+    background:conic-gradient(from 90deg,var(--teal),var(--blue),var(--violet),var(--rose),var(--teal));
+    filter:blur(6px);opacity:.6}
+  .empty h3{font-size:1.6rem;color:#fff;margin-top:-8px} .empty p{color:var(--muted);max-width:36ch}
+  .empty .gel{padding:12px 22px;margin-top:4px}
+
+  /* feed */
+  .feedcard{padding:16px 18px;max-width:640px;margin:0 auto}
+  .feedcard .origin{font-size:.82rem;color:var(--muted);border-left:2px solid var(--rose);padding-left:10px;margin-bottom:13px}
+  .feedcard .origin b{color:#fff;font-weight:600}
+  .comment{display:flex;gap:11px;margin-top:13px} .comment .body{flex:1}
+  .comment .cn{font-size:.86rem;color:#fff;font-weight:600} .comment .cn span{font-family:var(--mono);font-size:.62rem;color:var(--faint);font-weight:400;margin-left:7px}
+  .comment .ct{font-size:.9rem;color:var(--muted);margin-top:2px}
+  .comment.reply{margin-left:26px}
+  .feedcard .join{margin-top:15px;display:flex;gap:9px;align-items:center}
+  .feedcard .join .g{flex:1;padding:9px 13px;font-size:.86rem;color:var(--faint);border-radius:999px}
+
+  /* review */
+  .review{display:flex;flex-direction:column;align-items:center;gap:16px;padding:8px 0}
+  .flash{width:100%;max-width:460px;padding:26px 24px;text-align:center}
+  .flash .qlabel{font-family:var(--mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.1em;color:var(--violet);margin-bottom:12px}
+  .flash .q{font-family:var(--serif);font-size:1.35rem;color:#fff;line-height:1.4}
+  .flash .reveal{margin-top:18px;padding-top:16px;border-top:1px solid var(--glass-brd);color:var(--muted);font-size:.95rem}
+  .rate{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
+  .rate b{font-weight:600;font-size:.82rem;padding:9px 16px;border-radius:11px;color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25);border:1px solid var(--c)}
+  .rate b.again{--c:var(--rose)} .rate b.hard{--c:#F6B44A} .rate b.good{--c:var(--teal)} .rate b.easy{--c:var(--blue)}
+
+  /* mobile */
+  .phones{display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
+  .phone{width:266px;height:540px;border-radius:38px;border:1px solid rgba(255,255,255,.16);position:relative;
+    overflow:hidden;padding:22px 16px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.2)}
+  .phone::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:92px;height:22px;border-radius:999px;background:rgba(0,0,0,.4)}
+  .phone .pcap{margin-top:34px} .phlabel{text-align:center;font-family:var(--mono);font-size:.7rem;color:var(--muted);margin-top:10px}
+
+  .feedback{padding:22px 24px;margin:34px 0 12px;text-align:center}
+  .feedback .mono{font-family:var(--mono);color:#fff;font-size:.9rem;margin-top:8px}
+  footer{color:var(--faint);font-size:.8rem;text-align:center;padding:26px 0 60px}
+
+  @media (max-width:800px){.dash-grid,.detail{grid-template-columns:1fr}.bento{grid-template-columns:repeat(2,1fr)}}
+  @media (prefers-reduced-motion:reduce){.aurora{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <div class="moon"></div>
+  <div class="aurora a1"></div>
+  <div class="aurora a2"></div>
+  <div id="stars"></div>
+  <div class="mist"></div>
+  <svg class="mtns" viewBox="0 0 1440 400" preserveAspectRatio="none">
+    <path fill="#20305c" fill-opacity=".55" d="M0,400 L0,250 L180,175 L400,255 L640,150 L900,250 L1160,165 L1440,235 L1440,400Z"/>
+    <path fill="#152241" d="M0,400 L0,300 L240,215 L520,300 L760,205 L1020,300 L1260,225 L1440,290 L1440,400Z"/>
+    <path fill="#0B1428" d="M0,400 L0,340 L300,280 L560,345 L820,275 L1100,350 L1320,295 L1440,335 L1440,400Z"/>
+  </svg>
+</div>
+
+<header class="wrap">
+  <div class="eyebrow">2brain-cc · design directions · round 2 — the direction, applied</div>
+  <h1>Aurora Glass, across the app</h1>
+  <p class="lede">Your picks, extrapolated to the screens we haven't seen yet — over a nature backdrop (aurora + mountains). This is about <b>feel and consistency</b>, not final pixels.</p>
+</header>
+
+<div class="wrap">
+  <div class="summary glass">
+    <div class="pick"><span class="k">locked ✓</span> &nbsp;<b>Capture A</b> (floating bar)</div>
+    <div class="pick"><b>Editor B</b> (glass type controls)</div>
+    <div class="pick"><b>Lists</b> — bento to choose <b>·</b> sidebar in detail</div>
+    <div class="pick"><b>Background</b> — nature / aurora</div>
+  </div>
+
+  <div class="note glass"><b>Couldn't load your pin</b> (Pinterest blocks fetchers), so the background is my read of "nature-themed": an aurora over misty mountains — self-contained (no external images), and it keeps your blue/violet/rose palette. Wrong vibe? Tell me (forest? water? a photo?) and I'll swap the scene.</div>
+
+  <nav class="jump glass">
+    <a href="#home">Home</a><a href="#bento">Interests</a><a href="#detail">Interest detail</a>
+    <a href="#search">Search</a><a href="#empty">Empty state</a><a href="#feed">Feed</a>
+    <a href="#review">Review</a><a href="#mobile">Mobile</a><a href="#feedback">Reply</a>
+  </nav>
+
+  <!-- HOME -->
+  <section class="screen" id="home" style="--sc:var(--teal)">
+    <div class="s-head"><h2>Home / dashboard</h2><span class="tag">daily landing</span></div>
+    <p class="s-cap">Capture A leads (the thing you do most), then gentle re-entry: where you left off, your active interests, one soft resurface nudge — no counters, no guilt.</p>
+    <div class="frame">
+      <div style="font-family:var(--serif);font-size:1.5rem;color:#fff;margin-bottom:4px">Good evening, Isaac</div>
+      <div class="mini" style="margin-bottom:14px">Thursday · 3 notes ready to resurface</div>
+      <div class="g cap-bar pill"><span class="cap-plus">+</span><span class="txt">Capture a thought…</span><span class="mini">⌘K</span></div>
+      <div class="dash-grid">
+        <div class="g panel">
+          <h4>Jump back in</h4>
+          <div class="g reentry"><div class="rt">Sync protocol</div><div class="rp">last-write-wins by updated_at; tombstones so deletes propagate…</div><div class="rw">↳ you were weighing conflict handling</div></div>
+          <div class="g reentry"><div class="rt">Refactoring UI — ch. 3</div><div class="rp">spacing & hierarchy; "start with too much white space"…</div><div class="rw">↳ 2 days untouched — resume?</div></div>
+        </div>
+        <div class="g panel">
+          <h4>Active interests</h4>
+          <div class="ichips">
+            <span class="g ichip pill"><span class="dot" style="background:var(--violet)"></span>2brain-cc</span>
+            <span class="g ichip pill"><span class="dot" style="background:var(--teal)"></span>Rust</span>
+            <span class="g ichip pill"><span class="dot" style="background:var(--blue)"></span>Spaced rep.</span>
+            <span class="g ichip pill"><span class="dot" style="background:var(--rose)"></span>Reading</span>
+          </div>
+          <div class="g nudge"><div class="nt">Review 3 notes from last week?</div><div class="mini" style="margin-top:6px">2-minute version →</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENTO -->
+  <section class="screen" id="bento" style="--sc:var(--rose)">
+    <div class="s-head"><h2>Interests — overview</h2><span class="tag">Lists A · choosing</span></div>
+    <p class="s-cap">The aurora bento (your pick for choosing). Tactile gel cards, organic blobs, sizes hint at how much lives inside each.</p>
+    <div class="frame">
+      <div class="bento">
+        <div class="g bcard big"><span class="oblob" style="background:var(--violet)"></span><div><div class="bt">2brain-cc</div><div class="itemchips"><b>plan</b><b>sync</b><b>coach</b></div></div><div class="bc">8 items · 34 notes</div></div>
+        <div class="g bcard"><span class="oblob" style="background:var(--teal)"></span><div class="bt">Rust</div><div class="bc">5 notes</div></div>
+        <div class="g bcard"><span class="oblob" style="background:var(--blue)"></span><div class="bt">Spaced rep.</div><div class="bc">3 notes</div></div>
+        <div class="g bcard wide"><span class="oblob" style="background:var(--rose)"></span><div class="bt">Reading list</div><div class="itemchips"><b>Refactoring UI</b><b>DDIA</b></div><div class="bc">12 items</div></div>
+        <div class="g bcard"><span class="oblob" style="background:var(--teal)"></span><div class="bt">Guitar</div><div class="bc">2 notes</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DETAIL -->
+  <section class="screen" id="detail" style="--sc:var(--rose)">
+    <div class="s-head"><h2>Interest — detail</h2><span class="tag">Lists B · switch without going back</span></div>
+    <p class="s-cap">Your insight in action: once you're inside an interest, the sidebar stays so you can hop to another without a round-trip to the overview.</p>
+    <div class="frame">
+      <div class="detail">
+        <div class="g side">
+          <div class="mini" style="margin:2px 4px 10px">Interests</div>
+          <div class="si on"><span class="dot" style="background:var(--violet)"></span>2brain-cc</div>
+          <div class="si"><span class="dot" style="background:var(--teal)"></span>Rust</div>
+          <div class="si"><span class="dot" style="background:var(--blue)"></span>Spaced rep.</div>
+          <div class="si"><span class="dot" style="background:var(--rose)"></span>Reading</div>
+          <div class="si"><span class="dot" style="background:var(--teal)"></span>Guitar</div>
+          <div class="add">+ new interest</div>
+        </div>
+        <div>
+          <div class="dhead"><h3>2brain-cc</h3><span class="mini">8 items · 34 notes</span><span class="gel pill">+ note</span></div>
+          <div class="stream">
+            <div class="g snote"><div class="st">Sync protocol</div><div class="sp">last-write-wins by updated_at; tombstones so deletes propagate to every device.</div><div class="tags"><b>sync</b><b>phase-1</b></div></div>
+            <div class="g snote"><div class="st">Coach v1 scope</div><div class="sp">writing prompts on my interests + streaming critique; quiz-from-material.</div><div class="tags"><b>ai</b><b>phase-3</b></div></div>
+            <div class="g snote"><div class="st">pgvector</div><div class="sp">ANN semantic search inside Postgres — no separate vector DB.</div><div class="tags"><b>search</b></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <section class="screen" id="search" style="--sc:var(--blue)">
+    <div class="s-head"><h2>Search</h2><span class="tag">resurface</span></div>
+    <p class="s-cap">Semantic search surfaces meaning, not just keywords — note the "matched on meaning" hints. Glass bar, gel filter chips.</p>
+    <div class="frame">
+      <div class="g searchbar pill"><span class="dot" style="background:var(--blue)"></span><span class="q">spaced repetition<span class="cur">▏</span></span><span class="mini">semantic</span></div>
+      <div class="sfilters"><b class="on">All</b><b>Notes</b><b>Items</b><b>Interests</b></div>
+      <div class="g sresult"><div class="srt">FSRS beats SM-2</div><div class="srmatch">matched on meaning: <em>“forgetting curve”, “review intervals”</em></div><div class="srmeta">note · Spaced rep. · 4 days ago</div></div>
+      <div class="g sresult"><div class="srt">Coach turns notes into cards</div><div class="srmatch">matched on meaning: <em>“active recall”, “rate the card”</em></div><div class="srmeta">note · 2brain-cc · 1 week ago</div></div>
+      <div class="g sresult"><div class="srt">Reading list</div><div class="srmatch">contains: <em>spaced</em> repetition (Make It Stick)</div><div class="srmeta">interest · 12 items</div></div>
+    </div>
+  </section>
+
+  <!-- EMPTY -->
+  <section class="screen" id="empty" style="--sc:var(--teal)">
+    <div class="s-head"><h2>Empty / first-run</h2><span class="tag">forgiving by design</span></div>
+    <p class="s-cap">The first thing you'll ever see. One warm sentence, one button — never a scary blank page.</p>
+    <div class="frame">
+      <div class="empty">
+        <div class="eblob"></div>
+        <h3>Your second brain is empty — for now.</h3>
+        <p>Capture one thing you're curious about today. Everything else grows from there.</p>
+        <span class="gel pill">＋ Capture your first thought</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEED -->
+  <section class="screen" id="feed" style="--sc:var(--rose)">
+    <div class="s-head"><h2>Feed — personas</h2><span class="tag">engage · phase 4</span></div>
+    <p class="s-cap">A taste of later: AI personas comment on your notes and — crucially — disagree, so it's signal, not praise.</p>
+    <div class="frame">
+      <div class="g feedcard">
+        <div class="origin">from your note · <b>“Offline sync: last-write-wins”</b></div>
+        <div class="comment"><span class="avatar" style="background:var(--gel)">M</span><div class="body"><div class="cn">Maren <span>· systems skeptic</span></div><div class="ct">Last-write-wins quietly loses edits. For a single user it's fine — but you'll want that revision history the day you edit on two devices.</div></div></div>
+        <div class="comment reply"><span class="avatar" style="background:linear-gradient(135deg,#4FD1C5,#6AA8F7)">T</span><div class="body"><div class="cn">Theo <span>· ship-it pragmatist</span></div><div class="ct">Disagree on priority. LWW + a tombstone gets you 95% for one user. Don't build CRDTs in Phase 1.</div></div></div>
+        <div class="join"><div class="g pill">Add your take…</div><span class="gel pill" style="padding:9px 16px">Reply</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEW -->
+  <section class="screen" id="review" style="--sc:var(--violet)">
+    <div class="s-head"><h2>Review — flashcard</h2><span class="tag">resurface · phase 2</span></div>
+    <p class="s-cap">Spaced-repetition review. Gentle, tactile rating — the colours map to the surface palette.</p>
+    <div class="frame">
+      <div class="review">
+        <div class="g flash">
+          <div class="qlabel">recall</div>
+          <div class="q">Why store a <em>tombstone</em> instead of deleting a row outright?</div>
+          <div class="reveal">So the deletion itself can sync — a hard-deleted row has nothing left to tell other devices.</div>
+        </div>
+        <div class="rate"><b class="again">Again</b><b class="hard">Hard</b><b class="good">Good</b><b class="easy">Easy</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOBILE -->
+  <section class="screen" id="mobile" style="--sc:var(--teal)">
+    <div class="s-head"><h2>Mobile</h2><span class="tag">same language, in the pocket</span></div>
+    <p class="s-cap">The glass + aurora reads just as well on a phone — capture from anywhere, feed on the go.</p>
+    <div class="phones">
+      <div>
+        <div class="phone">
+          <div class="mini pcap" style="margin-bottom:12px">Capture</div>
+          <div class="g cap-bar pill"><span class="cap-plus">+</span><span class="txt" style="font-size:.92rem">A thought…</span></div>
+          <div class="mini" style="margin:16px 0 8px">Recent</div>
+          <div class="g reentry"><div class="rt" style="font-size:.86rem">pgvector = ANN in Postgres</div></div>
+          <div class="g reentry"><div class="rt" style="font-size:.86rem">Tauri global hotkey idea</div></div>
+          <div class="g reentry"><div class="rt" style="font-size:.86rem">read → Refactoring UI</div></div>
+        </div>
+        <div class="phlabel">Quick capture</div>
+      </div>
+      <div>
+        <div class="phone">
+          <div class="mini pcap" style="margin-bottom:12px">Feed</div>
+          <div class="g feedcard" style="padding:13px">
+            <div class="origin" style="font-size:.76rem;margin-bottom:10px">on <b>“LWW sync”</b></div>
+            <div class="comment" style="margin-top:0"><span class="avatar" style="background:var(--gel);width:26px;height:26px">M</span><div class="body"><div class="cn" style="font-size:.8rem">Maren</div><div class="ct" style="font-size:.82rem">You'll want revision history the day you edit on two devices.</div></div></div>
+            <div class="comment reply" style="margin-left:16px"><span class="avatar" style="background:linear-gradient(135deg,#4FD1C5,#6AA8F7);width:26px;height:26px">T</span><div class="body"><div class="cn" style="font-size:.8rem">Theo</div><div class="ct" style="font-size:.82rem">Don't build CRDTs in Phase 1.</div></div></div>
+          </div>
+        </div>
+        <div class="phlabel">Persona feed</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="feedback glass" id="feedback">
+    <div class="eyebrow">Your turn</div>
+    <h2 style="font-size:1.4rem;color:#fff;margin:.3em 0">Does the whole thing hang together?</h2>
+    <p style="color:var(--muted);max-width:56ch;margin:.3em auto 0">Which screens land, which feel off, and is the aurora background right or should we try a different nature scene? Anything that reads hard on the glass?</p>
+    <div class="mono">e.g. “Home + detail are great · empty state too sparse · try a forest/dawn bg”</div>
+  </div>
+</div>
+
+<footer>Round 2 · throwaway exploration, not code · 2brain-cc</footer>
+
+<script>
+// scatter stars in the upper sky (browser Math.random is fine here)
+(function(){
+  var host=document.getElementById('stars');if(!host)return;
+  var n=window.matchMedia('(prefers-reduced-motion:reduce)').matches?30:52;
+  for(var i=0;i<n;i++){var s=document.createElement('span');s.className='star';
+    s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';
+    var sz=Math.random()<.2?2.5:1.4;s.style.width=sz+'px';s.style.height=sz+'px';
+    s.style.opacity=(0.35+Math.random()*0.5).toFixed(2);host.appendChild(s);}
+})();
+</script>
+</body>
+</html>

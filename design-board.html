@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2brain-cc — design reference board</title>
+<style>
+  :root{
+    --ink:#0F1622; --ink-2:#151E2C; --ink-3:#1C2739; --line:#2A3547; --line-soft:#212C3D;
+    --text:#E8EAEF; --muted:#95A2B6; --faint:#63718A;
+    --amber:#F4B740; --amber-dim:rgba(244,183,64,.14); --amber-line:rgba(244,183,64,.42);
+    --s-capture:#4FD1C5; --s-resurface:#6AA8F7; --s-train:#B48CF2; --s-engage:#F27FA8;
+    --good:#5FD08A; --bad:#F0736A;
+    --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,ui-serif,serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,Roboto,sans-serif;
+    --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--text);font-family:var(--sans);
+    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--amber);text-decoration:none} a:hover{text-decoration:underline;text-underline-offset:2px}
+  h1,h2{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  .eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+
+  header{border-bottom:1px solid var(--line-soft);padding:34px 0 26px;
+    background:radial-gradient(120% 100% at 85% -20%,#1a2740 0%,var(--ink) 60%)}
+  header h1{font-size:clamp(1.9rem,5vw,2.6rem);margin:.25em 0 .15em}
+  header p{color:var(--muted);max-width:60ch;margin:.4em 0 0}
+
+  .callout{background:var(--ink-2);border:1px solid var(--line);border-left:3px solid var(--amber);
+    border-radius:10px;padding:14px 16px;margin:22px 0}
+  .callout b{color:var(--amber)} .callout .ex{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+  .callout .ex.good{color:var(--text)} .mk-good{color:var(--good);font-family:var(--mono)}
+  .mk-bad{color:var(--bad);font-family:var(--mono)}
+
+  .card{background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}
+  label{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--faint);margin:0 0 5px}
+  .field{margin:0 0 13px}
+  input,select,textarea{width:100%;font:inherit;font-size:.95rem;background:#0B111B;color:var(--text);
+    border:1px solid var(--line);border-radius:9px;padding:9px 12px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--amber-line);box-shadow:0 0 0 3px var(--amber-dim)}
+  textarea{min-height:64px;resize:vertical;line-height:1.5}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  .hint{font-size:.8rem;color:var(--faint);margin:5px 0 0}
+  .btn{font:inherit;font-size:.9rem;cursor:pointer;border-radius:9px;padding:9px 16px;border:1px solid var(--line);
+    background:var(--ink-3);color:var(--text);transition:.15s}
+  .btn:hover{border-color:var(--amber-line)}
+  .btn.primary{background:var(--amber);border-color:var(--amber);color:#1a1200;font-weight:600}
+  .btn.primary:hover{filter:brightness(1.06);text-decoration:none}
+  .btn.ghost{background:transparent}
+  .btn.sm{padding:5px 10px;font-size:.8rem}
+  .actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:4px}
+
+  .toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:26px 0 6px}
+  .toolbar h2{font-size:1.3rem;margin-right:auto}
+  .progress{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+  .progress b{color:var(--amber)}
+  .saved{font-family:var(--mono);font-size:.72rem;color:var(--good);opacity:0;transition:opacity .3s}
+  .saved.show{opacity:1}
+
+  .group{margin:20px 0}
+  .group > .gh{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line-soft);
+    padding-bottom:7px;margin-bottom:12px}
+  .group .gname{font-family:var(--mono);font-size:.82rem;letter-spacing:.06em;color:var(--sc,var(--text))}
+  .group .gcount{font-family:var(--mono);font-size:.72rem;color:var(--faint)}
+  .group.empty .gname{color:var(--faint)}
+  .none{font-size:.85rem;color:var(--faint);font-style:italic}
+
+  .ref{display:flex;gap:12px;background:var(--ink-2);border:1px solid var(--line);
+    border-left:3px solid var(--sc,var(--line));border-radius:10px;padding:12px 14px;margin:9px 0}
+  .ref .body{flex:1;min-width:0}
+  .ref .top{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:3px}
+  .ref .src{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--faint);border:1px solid var(--line);border-radius:5px;padding:2px 7px}
+  .ref .lnk{font-size:.86rem;word-break:break-all}
+  .ref .note{font-size:.93rem;color:var(--text);margin:2px 0 0}
+  .ref .note.none{color:var(--faint);font-style:italic}
+  .ref .ctl{display:flex;flex-direction:column;gap:6px}
+  .ref .ctl button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:7px;
+    cursor:pointer;font-size:.72rem;padding:3px 8px;font-family:var(--mono)}
+  .ref .ctl button:hover{border-color:var(--amber-line);color:var(--text)}
+  .ref .ctl .del:hover{border-color:var(--bad);color:var(--bad)}
+
+  .export{background:var(--ink-2);border:1px solid var(--line);border-radius:12px;padding:16px;margin:18px 0;display:none}
+  .export.show{display:block}
+  .export textarea{min-height:210px;font-family:var(--mono);font-size:.78rem;white-space:pre;overflow:auto}
+  footer{color:var(--faint);font-size:.8rem;padding:30px 0 60px;text-align:center}
+  @media (max-width:560px){.row{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">2brain-cc &middot; design reference board</div>
+    <h1>Collect what you like &mdash; and why</h1>
+    <p>Add references from Mobbin, Pinterest, or apps you admire (Bear, Craft, Reflect, Tana, Readwise, Linear). Aim for ~15&ndash;25, a few per moment. Everything autosaves in this browser; use <b>Export</b> to hand the board back to Claude or paste it into <code>design-system.md</code>.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="callout">
+    <b>What's an "annotation"?</b> One line naming the <em>specific</em> thing you'd steal &mdash; not a description of the whole screen. If it could describe any app, it's too vague.
+    <div class="ex"><span class="mk-bad">weak</span> &nbsp;"Clean note app, dark mode, nice icons."</div>
+    <div class="ex good"><span class="mk-good">good</span> &nbsp;"Capture box floats over a dimmed screen so nothing else competes &mdash; good for quick-capture."</div>
+    <div class="ex good"><span class="mk-good">good</span> &nbsp;"Empty state is one friendly sentence + a single button, not a scary blank page."</div>
+  </div>
+
+  <div class="card">
+    <div class="field">
+      <label for="moment">Moment (what part of the app it informs)</label>
+      <select id="moment"></select>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="url">Link (optional)</label>
+        <input id="url" type="url" placeholder="https://mobbin.com/…" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="source">Source</label>
+        <input id="source" list="sources" placeholder="Mobbin, Pinterest, Bear…" autocomplete="off">
+        <datalist id="sources">
+          <option>Mobbin</option><option>Pinterest</option><option>Dribbble</option><option>Behance</option>
+          <option>Bear</option><option>Craft</option><option>Reflect</option><option>Tana</option>
+          <option>Readwise Reader</option><option>Linear</option><option>Other</option>
+        </datalist>
+      </div>
+    </div>
+    <div class="field">
+      <label for="note">Annotation &mdash; what specifically do you like? (the pattern to steal)</label>
+      <textarea id="note" placeholder="e.g. Generous line-height in the editor makes it feel calm to read, not cramped."></textarea>
+      <div class="hint">Name one concrete detail and why it works. Watch for calm cues: low noise, one clear primary action, soft contrast, forgiving empty states.</div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="add">Add reference</button>
+      <button class="btn ghost" id="cancel" style="display:none">Cancel edit</button>
+      <span class="saved" id="saved">saved ✓</span>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <h2>Your board</h2>
+    <span class="progress" id="progress">0 references</span>
+    <button class="btn sm" id="toggleExport">Export ▾</button>
+  </div>
+
+  <div class="export" id="exportPanel">
+    <div class="actions" style="margin-bottom:10px">
+      <button class="btn sm" id="copyMd">Copy Markdown</button>
+      <button class="btn sm" id="downloadMd">Download .md</button>
+      <button class="btn sm" id="downloadJson">Backup .json</button>
+      <label class="btn sm" style="margin:0;cursor:pointer">Import .json<input id="importJson" type="file" accept="application/json,.json" style="display:none"></label>
+      <button class="btn sm ghost" id="clearAll" style="margin-left:auto;color:var(--bad);border-color:var(--bad)">Clear all</button>
+    </div>
+    <textarea id="exportText" readonly aria-label="Exported markdown"></textarea>
+    <div class="hint">This Markdown matches <code>design-system.md &sect;2</code>. Paste it there, or paste it back to Claude to synthesize a direction.</div>
+  </div>
+
+  <div id="board"></div>
+</div>
+
+<footer>Autosaves to this browser only (localStorage). Back up with <b>Export &rarr; .json</b> if it matters.</footer>
+
+<script>
+var MOMENTS=[
+  ['capture','Capture / quick-add','--s-capture'],
+  ['editor','Note editor','--s-capture'],
+  ['home','Home / dashboard','--s-resurface'],
+  ['lists','Lists & organization','--s-resurface'],
+  ['search','Search','--s-resurface'],
+  ['empty','Empty / first-run','--s-train'],
+  ['feed','Feed / cards (later)','--s-engage'],
+  ['review','Review / flashcards (later)','--s-train'],
+  ['mood','Pure mood (palette / type)','--s-engage']
+];
+var MLABEL={},MCOLOR={};
+MOMENTS.forEach(function(m){MLABEL[m[0]]=m[1];MCOLOR[m[0]]=m[2];});
+var KEY='2brain-design-board-v1';
+var state=[];
+try{state=JSON.parse(localStorage.getItem(KEY))||[];}catch(e){state=[];}
+var editingId=null;
+
+var sel=document.getElementById('moment');
+MOMENTS.forEach(function(m){var o=document.createElement('option');o.value=m[0];o.textContent=m[1];sel.appendChild(o);});
+
+var el={url:document.getElementById('url'),source:document.getElementById('source'),
+  note:document.getElementById('note'),add:document.getElementById('add'),
+  cancel:document.getElementById('cancel'),board:document.getElementById('board'),
+  progress:document.getElementById('progress'),saved:document.getElementById('saved')};
+
+function uid(){return 'r'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36);}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));flashSaved();render();if(document.getElementById('exportPanel').classList.contains('show'))buildExport();}
+function flashSaved(){el.saved.classList.add('show');setTimeout(function(){el.saved.classList.remove('show');},1100);}
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+el.add.addEventListener('click',function(){
+  var m=sel.value,url=el.url.value.trim(),source=el.source.value.trim(),note=el.note.value.trim();
+  if(!url&&!note){el.note.focus();return;}
+  if(editingId){var it=state.find(function(x){return x.id===editingId;});
+    if(it){it.moment=m;it.url=url;it.source=source;it.note=note;}editingId=null;
+    el.add.textContent='Add reference';el.cancel.style.display='none';}
+  else{state.unshift({id:uid(),moment:m,url:url,source:source,note:note});}
+  el.url.value='';el.source.value='';el.note.value='';el.url.focus();
+  save();
+});
+el.cancel.addEventListener('click',function(){editingId=null;el.add.textContent='Add reference';
+  el.cancel.style.display='none';el.url.value='';el.source.value='';el.note.value='';});
+
+function startEdit(id){var it=state.find(function(x){return x.id===id;});if(!it)return;
+  sel.value=it.moment;el.url.value=it.url||'';el.source.value=it.source||'';el.note.value=it.note||'';
+  editingId=id;el.add.textContent='Save changes';el.cancel.style.display='';
+  window.scrollTo({top:0,behavior:'smooth'});el.note.focus();}
+function del(id){if(!confirm('Delete this reference?'))return;state=state.filter(function(x){return x.id!==id;});
+  if(editingId===id){editingId=null;el.add.textContent='Add reference';el.cancel.style.display='none';}save();}
+
+function render(){
+  el.progress.innerHTML='<b>'+state.length+'</b> reference'+(state.length===1?'':'s')+' &middot; aim ~15–25';
+  el.board.innerHTML='';
+  MOMENTS.forEach(function(m){
+    var key=m[0],items=state.filter(function(x){return x.moment===key;});
+    var g=document.createElement('div');g.className='group'+(items.length?'':' empty');
+    g.style.setProperty('--sc','var('+m[2]+')');
+    g.innerHTML='<div class="gh"><span class="gname">'+m[1]+'</span><span class="gcount">'+items.length+'</span></div>';
+    if(!items.length){g.innerHTML+='<div class="none">nothing yet</div>';}
+    items.forEach(function(it){
+      var link=it.url?'<a class="lnk" href="'+encodeURI(it.url)+'" target="_blank" rel="noopener">'+esc(it.url)+'</a>':'<span class="lnk" style="color:var(--faint)">no link</span>';
+      var note=it.note?'<p class="note">'+esc(it.note)+'</p>':'<p class="note none">no annotation yet &mdash; what would you steal?</p>';
+      var src=it.source?'<span class="src">'+esc(it.source)+'</span>':'';
+      var d=document.createElement('div');d.className='ref';d.style.setProperty('--sc','var('+m[2]+')');
+      d.innerHTML='<div class="body"><div class="top">'+src+link+'</div>'+note+'</div>'
+        +'<div class="ctl"><button data-edit="'+it.id+'">edit</button><button class="del" data-del="'+it.id+'">del</button></div>';
+      g.appendChild(d);
+    });
+    el.board.appendChild(g);
+  });
+}
+el.board.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.edit)startEdit(b.dataset.edit);if(b.dataset.del)del(b.dataset.del);});
+
+// ---- export ----
+function pad(n){return n<10?'0'+n:''+n;}
+function today(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function buildMarkdown(){
+  var out='## 2brain-cc — design reference board ('+today()+')\n\n';
+  MOMENTS.forEach(function(m){
+    var items=state.filter(function(x){return x.moment===m[0];});if(!items.length)return;
+    out+='### '+m[1]+'\n';
+    items.forEach(function(it){
+      var link=it.url?'['+(it.source||'link')+']('+it.url+')':(it.source||'(no link)');
+      out+='- '+link+' — '+(it.note||'_(no annotation)_')+'\n';
+    });
+    out+='\n';
+  });
+  if(!state.length)out+='_(empty)_\n';
+  return out;
+}
+var exportPanel=document.getElementById('exportPanel'),exportText=document.getElementById('exportText');
+function buildExport(){exportText.value=buildMarkdown();}
+document.getElementById('toggleExport').addEventListener('click',function(){
+  exportPanel.classList.toggle('show');if(exportPanel.classList.contains('show'))buildExport();});
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(fallback);}
+  else fallback();
+  function fallback(){exportText.focus();exportText.select();try{document.execCommand('copy');}catch(e){}}
+}
+document.getElementById('copyMd').addEventListener('click',function(){buildExport();copyText(exportText.value);
+  this.textContent='Copied ✓';var b=this;setTimeout(function(){b.textContent='Copy Markdown';},1200);});
+function download(name,text,mime){var blob=new Blob([text],{type:mime});var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},100);}
+document.getElementById('downloadMd').addEventListener('click',function(){download('2brain-design-board-'+today()+'.md',buildMarkdown(),'text/markdown');});
+document.getElementById('downloadJson').addEventListener('click',function(){download('2brain-design-board-'+today()+'.json',JSON.stringify(state,null,2),'application/json');});
+document.getElementById('importJson').addEventListener('change',function(e){
+  var f=e.target.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){try{var data=JSON.parse(r.result);if(Array.isArray(data)){
+    if(confirm('Import '+data.length+' references? This adds to your current board.')){
+      data.forEach(function(x){if(!x.id)x.id=uid();});state=data.concat(state);save();}
+  }else alert('That file doesn’t look like a board backup.');}catch(err){alert('Could not read that file.');}};
+  r.readAsText(f);e.target.value='';});
+document.getElementById('clearAll').addEventListener('click',function(){
+  if(confirm('Delete ALL references? Consider a .json backup first.')){state=[];save();}});
+
+render();
+</script>
+</body>
+</html>
