@@ -1,0 +1,13 @@
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = ["core/migrations", ".venv"]
+
+[tool.ruff.lint]
+# defaults + import sorting + bugbear
+extend-select = ["I", "B"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "twobrain.settings"
+python_files = ["tests.py", "test_*.py"]
+addopts = "-q"

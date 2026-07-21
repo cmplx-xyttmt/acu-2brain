@@ -9,6 +9,7 @@ from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 from core.views import (
     AttachmentViewSet,
+    ExportAllView,
     InterestViewSet,
     ItemViewSet,
     JourneyViewSet,
@@ -33,6 +34,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/", include(router.urls)),
     path("api/search/", SearchView.as_view(), name="search"),
+    path("api/export/", ExportAllView.as_view(), name="export_all"),
     # JWT — the auth contract all clients (web/desktop/mobile) share
     path("api/auth/token/", TokenObtainPairView.as_view(), name="token_obtain_pair"),
     path("api/auth/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),

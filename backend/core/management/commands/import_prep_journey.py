@@ -123,7 +123,9 @@ class Command(BaseCommand):
             self.stdout.write(f"interest: {name} ({'created' if created else 'existing'})")
             for title, kind, url in items:
                 _, c = Item.objects.get_or_create(
-                    user=user, interest=interest, title=title,
+                    user=user,
+                    interest=interest,
+                    title=title,
                     defaults={"kind": kind, "url": url},
                 )
                 if c:
@@ -139,8 +141,13 @@ class Command(BaseCommand):
             nonlocal n_nodes
             n_nodes += 1
             return Milestone.objects.create(
-                user=user, journey=journey, title=title, order=order,
-                parent=parent, target_date=date, url=url,
+                user=user,
+                journey=journey,
+                title=title,
+                order=order,
+                parent=parent,
+                target_date=date,
+                url=url,
             )
 
         for morder, month in enumerate(plan["months"], start=1):
@@ -150,15 +157,18 @@ class Command(BaseCommand):
                 for dorder, day in enumerate(week["days"], start=1):
                     dnode = mk(day["title"], dorder, parent=wnode, date=day["date"])
                     for torder, task in enumerate(day["tasks"], start=1):
-                        mk(task["title"], torder, parent=dnode,
-                           date=day["date"], url=task.get("url", ""))
+                        mk(
+                            task["title"],
+                            torder,
+                            parent=dnode,
+                            date=day["date"],
+                            url=task.get("url", ""),
+                        )
             for torder, t in enumerate(month["thematic"], start=100):
                 mk(t["title"], torder, parent=mnode)
         self.stdout.write(f"milestone tree: {n_nodes} nodes")
         for name, target, unit in METRICS:
-            Metric.objects.create(
-                user=user, journey=journey, name=name, target=target, unit=unit
-            )
+            Metric.objects.create(user=user, journey=journey, name=name, target=target, unit=unit)
         Note.objects.create(
             user=user,
             journey=journey,

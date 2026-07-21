@@ -14,7 +14,6 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .models import Attachment, Interest, Item, Journey, Metric, Milestone, Note, Tag
-from .services import journey_to_markdown
 from .serializers import (
     AttachmentSerializer,
     InterestSerializer,
@@ -25,6 +24,7 @@ from .serializers import (
     NoteSerializer,
     TagSerializer,
 )
+from .services import export_all, journey_to_markdown
 
 
 class UserScopedViewSet(viewsets.ModelViewSet):
@@ -46,9 +46,7 @@ class InterestViewSet(UserScopedViewSet):
             super()
             .get_queryset()
             .annotate(
-                items_count=Count(
-                    "items", filter=Q(items__deleted_at__isnull=True), distinct=True
-                ),
+                items_count=Count("items", filter=Q(items__deleted_at__isnull=True), distinct=True),
                 notes_count=Count(
                     "items__notes",
                     filter=Q(items__notes__deleted_at__isnull=True),
@@ -151,11 +149,13 @@ class MilestoneViewSet(UserScopedViewSet):
         if self.request.query_params.get("leaves"):
             # docket shows actionable tasks, not derived containers:
             # exclude milestones that have live children
-            qs = qs.annotate(
-                live_children=Count(
-                    "children", filter=Q(children__deleted_at__isnull=True)
+            qs = (
+                qs.annotate(
+                    live_children=Count("children", filter=Q(children__deleted_at__isnull=True))
                 )
-            ).filter(live_children=0).order_by("order", "id")  # annotate drops Meta.ordering
+                .filter(live_children=0)
+                .order_by("order", "id")
+            )  # annotate drops Meta.ordering
         return qs
 
     def perform_destroy(self, instance):
@@ -208,3 +208,10 @@ class SearchView(APIView):
                 "interests": InterestSerializer(interests, many=True, context=ctx).data,
             }
         )
+
+
+class ExportAllView(APIView):
+    """GET /api/export/ — the whole account as one JSON document."""
+
+    def get(self, request):
+        return Response(export_all(request.user))

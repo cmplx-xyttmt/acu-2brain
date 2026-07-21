@@ -7,12 +7,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   AuthRequired,
   clearSession,
+  exportAll,
   hasSession,
+  interests as interestsApi,
+  items as itemsApi,
   milestones as milestonesApi,
   notes as notesApi,
+  type Interest,
+  type Item,
   type Milestone,
   type Note,
 } from "@/lib/api";
+import { parseCapture } from "@/lib/capture";
 
 /** local YYYY-MM-DD (not UTC — the docket is about *your* day) */
 function ymd(d: Date): string {
@@ -58,6 +64,9 @@ export default function Dashboard() {
   const [loaded, setLoaded] = useState(false);
   const [docketDate, setDocketDate] = useState(() => ymd(new Date()));
   const [docket, setDocket] = useState<Milestone[]>([]);
+  const [dest, setDest] = useState<string>(""); // "" = inbox; else item id
+  const [destInterests, setDestInterests] = useState<Interest[]>([]);
+  const [destItems, setDestItems] = useState<Item[]>([]);
   const captureRef = useRef<HTMLInputElement>(null);
 
   const toLogin = useCallback(() => {
@@ -81,6 +90,9 @@ export default function Dashboard() {
       .catch((e) => {
         if (e instanceof AuthRequired) toLogin();
       });
+    // destination picker data (interest -> items)
+    interestsApi.list().then((p) => setDestInterests(p.results)).catch(() => {});
+    itemsApi.list().then((p) => setDestItems(p.results)).catch(() => {});
   }, [router, toLogin]);
 
   // the docket: leaf tasks (across all journeys) scheduled on this day
@@ -113,11 +125,14 @@ export default function Dashboard() {
 
   async function capture(e: React.FormEvent) {
     e.preventDefault();
-    const text = body.trim();
-    if (!text || busy) return;
+    const parsed = parseCapture(body);
+    if (!parsed.body || busy) return;
     setBusy(true);
     try {
-      const note = await notesApi.create(text);
+      const note = await notesApi.create(parsed.body, {
+        ...(dest ? { item: Number(dest) } : {}), // filing is optional, never a gate
+        ...(parsed.tags.length ? { tags: parsed.tags } : {}),
+      });
       setItems((prev) => [note, ...prev]);
       setCount((c) => c + 1);
       setBody("");
@@ -145,12 +160,29 @@ export default function Dashboard() {
             {count} note{count === 1 ? "" : "s"} in your second brain
           </p>
         </div>
-        <button
-          onClick={toLogin}
-          className="font-mono text-[0.72rem] text-faint hover:text-pine"
-        >
-          sign out
-        </button>
+        <div className="flex items-center gap-3">
+          <button
+            onClick={async () => {
+              const data = await exportAll();
+              const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+              const a = document.createElement("a");
+              a.href = URL.createObjectURL(blob);
+              a.download = `2brain-export-${ymd(new Date())}.json`;
+              a.click();
+              URL.revokeObjectURL(a.href);
+            }}
+            title="download everything as JSON (principle #4: data must be walkable)"
+            className="font-mono text-[0.72rem] text-faint hover:text-pine"
+          >
+            export all ⤓
+          </button>
+          <button
+            onClick={toLogin}
+            className="font-mono text-[0.72rem] text-faint hover:text-pine"
+          >
+            sign out
+          </button>
+        </div>
       </header>
 
       {/* Capture bar — the thing this whole slice exists to prove */}
@@ -173,7 +205,26 @@ export default function Dashboard() {
           placeholder="Capture a thought…"
           className="flex-1 bg-transparent text-ink placeholder:text-faint outline-none"
         />
-        <span className="font-mono text-[0.68rem] text-faint">⌘K</span>
+        <select
+          value={dest}
+          onChange={(e) => setDest(e.target.value)}
+          aria-label="capture destination"
+          className="max-w-36 shrink-0 rounded-full bg-white/50 px-2 py-1 font-mono text-[0.68rem] text-muted outline-none hover:text-forest"
+        >
+          <option value="">→ inbox</option>
+          {destInterests.map((i) => (
+            <optgroup key={i.id} label={i.name}>
+              {destItems
+                .filter((it) => it.interest === i.id)
+                .map((it) => (
+                  <option key={it.id} value={it.id}>
+                    {it.title}
+                  </option>
+                ))}
+            </optgroup>
+          ))}
+        </select>
+        <span className="font-mono text-[0.68rem] text-faint">⌘K · #tag</span>
       </form>
 
       {/* Today's docket — leaf tasks across all journeys, by day */}

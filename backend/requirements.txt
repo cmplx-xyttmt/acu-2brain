@@ -7,3 +7,13 @@ django-environ>=0.12
 psycopg[binary]>=3.2
 pgvector>=0.4
 django-cors-headers>=4.7
+
+# dev tooling
+ruff>=0.14
+pytest>=8
+pytest-django>=4.9
+pre-commit>=4
+
+# production serving
+gunicorn>=23
+whitenoise>=6.8

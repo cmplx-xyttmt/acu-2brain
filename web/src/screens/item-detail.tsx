@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { parseCapture } from "@/lib/capture";
 import {
   AuthRequired,
   clearSession,
@@ -59,9 +60,12 @@ export default function ItemDetailScreen() {
 
   async function capture(e: React.FormEvent) {
     e.preventDefault();
-    const text = body.trim();
-    if (!text) return;
-    const created = await notesApi.create(text, { item: id });
+    const parsed = parseCapture(body);
+    if (!parsed.body) return;
+    const created = await notesApi.create(parsed.body, {
+      item: id,
+      ...(parsed.tags.length ? { tags: parsed.tags } : {}),
+    });
     setStream((prev) => [created, ...prev]);
     setBody("");
   }

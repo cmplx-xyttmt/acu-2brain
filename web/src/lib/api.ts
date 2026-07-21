@@ -199,8 +199,10 @@ export const notes = {
     const qs = q.size ? `?${q}` : "";
     return request<Paginated<Note>>(`/notes/${qs}`);
   },
-  create: (body: string, attach?: { journey?: number; milestone?: number; item?: number }) =>
-    request<Note>("/notes/", { method: "POST", body: JSON.stringify({ body, ...attach }) }),
+  create: (
+    body: string,
+    attach?: { journey?: number; milestone?: number; item?: number; tags?: string[] },
+  ) => request<Note>("/notes/", { method: "POST", body: JSON.stringify({ body, ...attach }) }),
   remove: (id: number) => request<void>(`/notes/${id}/`, { method: "DELETE" }),
 };
 
@@ -272,3 +274,5 @@ export interface SearchResults {
 
 export const search = (q: string) =>
   request<SearchResults>(`/search/?q=${encodeURIComponent(q)}`);
+
+export const exportAll = () => request<unknown>("/export/");

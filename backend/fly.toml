@@ -1,0 +1,19 @@
+# 2brain API on Fly.io — deploy from backend/ (see ../DEPLOY.md)
+app = "twobrain-api" # change if taken
+primary_region = "ams"
+
+[build]
+
+[deploy]
+  release_command = "python manage.py migrate"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"   # personal app: scale to zero when idle
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

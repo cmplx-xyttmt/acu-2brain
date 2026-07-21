@@ -53,9 +53,16 @@ class InterestSerializer(UserStampedSerializer):
     class Meta(UserStampedSerializer.Meta):
         model = Interest
         fields = [
-            "id", "user", "name", "description", "color",
-            "items_count", "notes_count",
-            "created_at", "updated_at", "deleted_at",
+            "id",
+            "user",
+            "name",
+            "description",
+            "color",
+            "items_count",
+            "notes_count",
+            "created_at",
+            "updated_at",
+            "deleted_at",
         ]
 
 
@@ -63,22 +70,70 @@ class ItemSerializer(UserStampedSerializer):
     class Meta(UserStampedSerializer.Meta):
         model = Item
         fields = [
-            "id", "user", "interest", "title", "kind", "description", "url",
-            "created_at", "updated_at", "deleted_at",
+            "id",
+            "user",
+            "interest",
+            "title",
+            "kind",
+            "description",
+            "url",
+            "created_at",
+            "updated_at",
+            "deleted_at",
         ]
 
 
+class TagsByNameField(serializers.ListField):
+    """Write: a list of tag names (created per-user on first use).
+    Read: full tag objects. The capture bar sends what the user typed
+    (#rust -> "rust"); nobody manages tag ids by hand."""
+
+    child = serializers.CharField(max_length=60)
+
+    def to_representation(self, value):
+        return TagSerializer(value.all(), many=True).data
+
+
 class NoteSerializer(UserStampedSerializer):
-    # Read-only in v0: the capture bar only needs {body}. Write-by-name
-    # tags come with the capture UX iteration.
-    tags = TagSerializer(many=True, read_only=True)
+    tags = TagsByNameField(required=False)
 
     class Meta(UserStampedSerializer.Meta):
         model = Note
         fields = [
-            "id", "user", "item", "journey", "milestone", "title", "body", "tags",
-            "created_at", "updated_at", "deleted_at",
+            "id",
+            "user",
+            "item",
+            "journey",
+            "milestone",
+            "title",
+            "body",
+            "tags",
+            "created_at",
+            "updated_at",
+            "deleted_at",
         ]
+
+    def _resolve_tags(self, names):
+        user = self.context["request"].user
+        return [
+            Tag.objects.get_or_create(user=user, name=n.strip().lower())[0]
+            for n in names
+            if n.strip()
+        ]
+
+    def create(self, validated_data):
+        names = validated_data.pop("tags", None)
+        note = super().create(validated_data)
+        if names:
+            note.tags.set(self._resolve_tags(names))
+        return note
+
+    def update(self, instance, validated_data):
+        names = validated_data.pop("tags", None)
+        note = super().update(instance, validated_data)
+        if names is not None:  # explicit [] clears tags
+            note.tags.set(self._resolve_tags(names))
+        return note
 
 
 class JourneySerializer(UserStampedSerializer):
@@ -89,9 +144,17 @@ class JourneySerializer(UserStampedSerializer):
     class Meta(UserStampedSerializer.Meta):
         model = Journey
         fields = [
-            "id", "user", "title", "narrative", "status", "interests",
-            "milestones_total", "milestones_done",
-            "created_at", "updated_at", "deleted_at",
+            "id",
+            "user",
+            "title",
+            "narrative",
+            "status",
+            "interests",
+            "milestones_total",
+            "milestones_done",
+            "created_at",
+            "updated_at",
+            "deleted_at",
         ]
 
 
@@ -102,9 +165,20 @@ class MilestoneSerializer(UserStampedSerializer):
     class Meta(UserStampedSerializer.Meta):
         model = Milestone
         fields = [
-            "id", "user", "journey", "journey_title", "parent", "title", "url", "order", "target_date", "done",
+            "id",
+            "user",
+            "journey",
+            "journey_title",
+            "parent",
+            "title",
+            "url",
+            "order",
+            "target_date",
+            "done",
             "rebaseline_history",
-            "created_at", "updated_at", "deleted_at",
+            "created_at",
+            "updated_at",
+            "deleted_at",
         ]
         read_only_fields = UserStampedSerializer.Meta.read_only_fields + [
             "rebaseline_history"  # server-maintained, append-only
@@ -122,9 +196,7 @@ class MilestoneSerializer(UserStampedSerializer):
                 node = parent
                 while node is not None:
                     if node.id == self.instance.id:
-                        raise serializers.ValidationError(
-                            "a waypoint cannot be its own ancestor"
-                        )
+                        raise serializers.ValidationError("a waypoint cannot be its own ancestor")
                     node = node.parent
         # a parent with children has DERIVED done — reject direct toggles
         if (
@@ -163,8 +235,16 @@ class MetricSerializer(UserStampedSerializer):
     class Meta(UserStampedSerializer.Meta):
         model = Metric
         fields = [
-            "id", "user", "journey", "name", "target", "current", "unit",
-            "created_at", "updated_at", "deleted_at",
+            "id",
+            "user",
+            "journey",
+            "name",
+            "target",
+            "current",
+            "unit",
+            "created_at",
+            "updated_at",
+            "deleted_at",
         ]
 
 
@@ -172,6 +252,12 @@ class AttachmentSerializer(UserStampedSerializer):
     class Meta(UserStampedSerializer.Meta):
         model = Attachment
         fields = [
-            "id", "user", "note", "file", "original_name",
-            "created_at", "updated_at", "deleted_at",
+            "id",
+            "user",
+            "note",
+            "file",
+            "original_name",
+            "created_at",
+            "updated_at",
+            "deleted_at",
         ]
