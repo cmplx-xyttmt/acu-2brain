@@ -11,6 +11,9 @@ from core.views import (
     AttachmentViewSet,
     InterestViewSet,
     ItemViewSet,
+    JourneyViewSet,
+    MetricViewSet,
+    MilestoneViewSet,
     NoteViewSet,
     TagViewSet,
 )
@@ -21,6 +24,9 @@ router.register("items", ItemViewSet)
 router.register("tags", TagViewSet)
 router.register("notes", NoteViewSet)
 router.register("attachments", AttachmentViewSet)
+router.register("journeys", JourneyViewSet)
+router.register("milestones", MilestoneViewSet)
+router.register("metrics", MetricViewSet)
 
 urlpatterns = [
     path("admin/", admin.site.urls),

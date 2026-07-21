@@ -55,6 +55,49 @@ export interface Item {
   updated_at: string;
 }
 
+export type JourneyStatus = "active" | "parked" | "done" | "closed_out";
+
+export interface Journey {
+  id: number;
+  title: string;
+  narrative: string;
+  status: JourneyStatus;
+  interests: number[];
+  milestones_total: number;
+  milestones_done: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Rebaseline {
+  from: string;
+  to: string | null;
+  at: string;
+}
+
+export interface Milestone {
+  id: number;
+  journey: number;
+  title: string;
+  order: number;
+  target_date: string | null;
+  done: boolean;
+  rebaseline_history: Rebaseline[];
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Metric {
+  id: number;
+  journey: number;
+  name: string;
+  target: number;
+  current: number;
+  unit: string;
+  created_at: string;
+  updated_at: string;
+}
+
 // ---------- token handling ----------
 
 const ACCESS = "tb_access";
@@ -139,16 +182,47 @@ export async function login(username: string, password: string): Promise<void> {
 }
 
 export const notes = {
-  list: (filter?: { interest?: number; item?: number }) => {
+  list: (filter?: { interest?: number; item?: number; journey?: number }) => {
     const q = new URLSearchParams();
     if (filter?.interest) q.set("interest", String(filter.interest));
     if (filter?.item) q.set("item", String(filter.item));
+    if (filter?.journey) q.set("journey", String(filter.journey));
     const qs = q.size ? `?${q}` : "";
     return request<Paginated<Note>>(`/notes/${qs}`);
   },
-  create: (body: string) =>
-    request<Note>("/notes/", { method: "POST", body: JSON.stringify({ body }) }),
+  create: (body: string, attach?: { journey?: number; milestone?: number }) =>
+    request<Note>("/notes/", { method: "POST", body: JSON.stringify({ body, ...attach }) }),
   remove: (id: number) => request<void>(`/notes/${id}/`, { method: "DELETE" }),
+};
+
+export const journeys = {
+  list: () => request<Paginated<Journey>>("/journeys/"),
+  get: (id: number) => request<Journey>(`/journeys/${id}/`),
+  create: (data: { title: string; narrative?: string; interests?: number[] }) =>
+    request<Journey>("/journeys/", { method: "POST", body: JSON.stringify(data) }),
+  setStatus: (id: number, status: JourneyStatus) =>
+    request<Journey>(`/journeys/${id}/`, { method: "PATCH", body: JSON.stringify({ status }) }),
+};
+
+export const milestones = {
+  list: (journey: number) => request<Paginated<Milestone>>(`/milestones/?journey=${journey}`),
+  create: (data: { journey: number; title: string; order?: number; target_date?: string }) =>
+    request<Milestone>("/milestones/", { method: "POST", body: JSON.stringify(data) }),
+  setDone: (id: number, done: boolean) =>
+    request<Milestone>(`/milestones/${id}/`, { method: "PATCH", body: JSON.stringify({ done }) }),
+  rebaseline: (id: number, target_date: string) =>
+    request<Milestone>(`/milestones/${id}/`, {
+      method: "PATCH",
+      body: JSON.stringify({ target_date }),
+    }),
+};
+
+export const metrics = {
+  list: (journey: number) => request<Paginated<Metric>>(`/metrics/?journey=${journey}`),
+  create: (data: { journey: number; name: string; target: number; unit?: string }) =>
+    request<Metric>("/metrics/", { method: "POST", body: JSON.stringify(data) }),
+  setCurrent: (id: number, current: number) =>
+    request<Metric>(`/metrics/${id}/`, { method: "PATCH", body: JSON.stringify({ current }) }),
 };
 
 export const interests = {

@@ -128,7 +128,13 @@ const QUIZ=[
   correct:2,why:"Principle #7: capture in under 2 seconds. Forcing a destination at capture time is friction exactly when friction is fatal. The substrate says 'attached to an Item OR standalone' by design."},
  {cat:'Phase 0 build',q:"Django gotcha met in the wild: after adding annotate(Count(...)) to the Interest queryset, pagination order became unstable. Why?",
   opts:["Count() is nondeterministic","Aggregation drops the model's Meta.ordering (GROUP BY hygiene), so the queryset was unordered until an explicit order_by was restored","pgvector interferes with sorting","DRF paginates before filtering"],
-  correct:1,why:"Django clears default ordering on aggregate queries; you must re-add order_by explicitly. The fix (and the lesson) lives in InterestViewSet.get_queryset."}
+  correct:1,why:"Django clears default ordering on aggregate queries; you must re-add order_by explicitly. The fix (and the lesson) lives in InterestViewSet.get_queryset."},
+ {cat:'Phase 0 build',q:"The /interests/[id] page rendered half-unstyled while other new pages were fine. What was the root cause?",
+  opts:["The dev server cache was stale and needed a restart","React hydration failed on dynamic routes","Tailwind v4's file scanner skips bracket directories — [id] is glob syntax — so classes appearing only in that file were never generated","The page forgot to import globals.css"],
+  correct:2,why:"Every missing class lived in exactly one file: the one under [id]/. The restart disproved the cache theory; the distribution of the failure pointed at the scanner. Rule since: no styled JSX inside bracket dirs — screens live in src/screens/, route files are thin shims."},
+ {cat:'Phase 0 build',q:"pnpm build 'passed' while those Tailwind classes were missing. Why did that prove nothing?",
+  opts:["The build only checks the backend","Unknown Tailwind classes are silently absent from the output, never build errors — the build can't detect the failure mode being hunted","Turbopack skips CSS in production","The build used a different Node version"],
+  correct:1,why:"'The build passed' only means something if the failure you're hunting is one the build can detect. Missing utility classes aren't errors — verification had to happen at the rendered surface (screenshots + computed styles)."}
 ];
 const LETTERS=['A','B','C','D','E'];
 const quizlist=document.getElementById('quizlist'),scoreEl=document.getElementById('score');

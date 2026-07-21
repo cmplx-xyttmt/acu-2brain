@@ -142,6 +142,15 @@ class Note(SyncModel):
     item = models.ForeignKey(
         Item, null=True, blank=True, on_delete=models.SET_NULL, related_name="notes"
     )
+    # journey linkage (DR-13): a weekly review is just a Note with journey set;
+    # a note can also point at the milestone it serves. Strings because
+    # Journey/Milestone are defined below Note in this module.
+    journey = models.ForeignKey(
+        "Journey", null=True, blank=True, on_delete=models.SET_NULL, related_name="notes"
+    )
+    milestone = models.ForeignKey(
+        "Milestone", null=True, blank=True, on_delete=models.SET_NULL, related_name="notes"
+    )
     title = models.CharField(max_length=200, blank=True)
     body = models.TextField()
     tags = models.ManyToManyField(Tag, blank=True, related_name="notes")
@@ -162,3 +171,65 @@ class Attachment(SyncModel):
 
     def __str__(self):
         return self.original_name or self.file.name
+
+
+class Journey(SyncModel):
+    """A goal spanning one or more Interests (DR-13).
+
+    An overlay, not a container: it *references* interests (many-to-many)
+    and its reviews are ordinary Notes attached via Note.journey — the
+    substrate is never forked. Anti-shame lifecycle: parking and closing
+    out are first-class, honest outcomes, not failures.
+    """
+
+    class Status(models.TextChoices):
+        ACTIVE = "active"
+        PARKED = "parked"
+        DONE = "done"
+        CLOSED_OUT = "closed_out"  # deliberately wrapped up unfinished — a valid end
+
+    title = models.CharField(max_length=200)
+    narrative = models.TextField(blank=True)  # the why/what, markdown
+    status = models.CharField(max_length=12, choices=Status.choices, default=Status.ACTIVE)
+    interests = models.ManyToManyField(Interest, blank=True, related_name="journeys")
+
+    class Meta:
+        ordering = ["-updated_at"]
+
+    def __str__(self):
+        return self.title
+
+
+class Milestone(SyncModel):
+    """Ordered step in a Journey. Slipping a date is a recorded re-plan
+    (rebaseline_history), never a red "overdue" wall."""
+
+    journey = models.ForeignKey(Journey, on_delete=models.CASCADE, related_name="milestones")
+    title = models.CharField(max_length=200)
+    order = models.PositiveIntegerField(default=0)
+    target_date = models.DateField(null=True, blank=True)
+    done = models.BooleanField(default=False)
+    # append-only: [{"from": "2026-10-06", "to": "2026-11-01", "at": "..."}]
+    rebaseline_history = models.JSONField(default=list, blank=True)
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return self.title
+
+
+class Metric(SyncModel):
+    """Scoreboard row on a Journey — manual `current` in v1 (§6.8)."""
+
+    journey = models.ForeignKey(Journey, on_delete=models.CASCADE, related_name="metrics")
+    name = models.CharField(max_length=120)
+    target = models.FloatField()
+    current = models.FloatField(default=0)
+    unit = models.CharField(max_length=40, blank=True)  # "problems", "chapters", …
+
+    class Meta:
+        ordering = ["id"]
+
+    def __str__(self):
+        return f"{self.name}: {self.current:g}/{self.target:g}"

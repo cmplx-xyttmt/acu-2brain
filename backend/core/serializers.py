@@ -5,9 +5,10 @@ stamps request.user server-side (HiddenField + CurrentUserDefault), so a
 client cannot write into another user's data even by crafting payloads.
 """
 
+from django.utils import timezone
 from rest_framework import serializers
 
-from .models import Attachment, Interest, Item, Note, Tag
+from .models import Attachment, Interest, Item, Journey, Metric, Milestone, Note, Tag
 
 
 class UserStampedSerializer(serializers.ModelSerializer):
@@ -56,7 +57,56 @@ class NoteSerializer(UserStampedSerializer):
     class Meta(UserStampedSerializer.Meta):
         model = Note
         fields = [
-            "id", "user", "item", "title", "body", "tags",
+            "id", "user", "item", "journey", "milestone", "title", "body", "tags",
+            "created_at", "updated_at", "deleted_at",
+        ]
+
+
+class JourneySerializer(UserStampedSerializer):
+    # annotated in JourneyViewSet.get_queryset
+    milestones_total = serializers.IntegerField(read_only=True, default=0)
+    milestones_done = serializers.IntegerField(read_only=True, default=0)
+
+    class Meta(UserStampedSerializer.Meta):
+        model = Journey
+        fields = [
+            "id", "user", "title", "narrative", "status", "interests",
+            "milestones_total", "milestones_done",
+            "created_at", "updated_at", "deleted_at",
+        ]
+
+
+class MilestoneSerializer(UserStampedSerializer):
+    class Meta(UserStampedSerializer.Meta):
+        model = Milestone
+        fields = [
+            "id", "user", "journey", "title", "order", "target_date", "done",
+            "rebaseline_history",
+            "created_at", "updated_at", "deleted_at",
+        ]
+        read_only_fields = UserStampedSerializer.Meta.read_only_fields + [
+            "rebaseline_history"  # server-maintained, append-only
+        ]
+
+    def update(self, instance, validated_data):
+        """Changing a set target_date is a re-baseline: record it, never shame it."""
+        new_date = validated_data.get("target_date", instance.target_date)
+        if instance.target_date and new_date != instance.target_date:
+            instance.rebaseline_history.append(
+                {
+                    "from": str(instance.target_date),
+                    "to": str(new_date) if new_date else None,
+                    "at": timezone.now().isoformat(),
+                }
+            )
+        return super().update(instance, validated_data)
+
+
+class MetricSerializer(UserStampedSerializer):
+    class Meta(UserStampedSerializer.Meta):
+        model = Metric
+        fields = [
+            "id", "user", "journey", "name", "target", "current", "unit",
             "created_at", "updated_at", "deleted_at",
         ]
 

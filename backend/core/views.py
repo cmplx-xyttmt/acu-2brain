@@ -8,11 +8,14 @@ request even though the schema is multi-tenant-ready.
 from django.db.models import Count, Q
 from rest_framework import viewsets
 
-from .models import Attachment, Interest, Item, Note, Tag
+from .models import Attachment, Interest, Item, Journey, Metric, Milestone, Note, Tag
 from .serializers import (
     AttachmentSerializer,
     InterestSerializer,
     ItemSerializer,
+    JourneySerializer,
+    MetricSerializer,
+    MilestoneSerializer,
     NoteSerializer,
     TagSerializer,
 )
@@ -78,10 +81,59 @@ class NoteViewSet(UserScopedViewSet):
         qs = super().get_queryset()
         item = self.request.query_params.get("item")
         interest = self.request.query_params.get("interest")
+        journey = self.request.query_params.get("journey")
         if item:
             qs = qs.filter(item_id=item)
         if interest:  # notes reach an interest through their item
             qs = qs.filter(item__interest_id=interest)
+        if journey:  # reviews + notes linked to this journey
+            qs = qs.filter(journey_id=journey)
+        return qs
+
+
+class JourneyViewSet(UserScopedViewSet):
+    queryset = Journey.objects.all()
+    serializer_class = JourneySerializer
+
+    def get_queryset(self):
+        return (
+            super()
+            .get_queryset()
+            .annotate(
+                milestones_total=Count(
+                    "milestones", filter=Q(milestones__deleted_at__isnull=True), distinct=True
+                ),
+                milestones_done=Count(
+                    "milestones",
+                    filter=Q(milestones__deleted_at__isnull=True, milestones__done=True),
+                    distinct=True,
+                ),
+            )
+            .order_by("-updated_at")  # aggregation drops Meta.ordering
+        )
+
+
+class MilestoneViewSet(UserScopedViewSet):
+    queryset = Milestone.objects.all()
+    serializer_class = MilestoneSerializer
+
+    def get_queryset(self):
+        qs = super().get_queryset()
+        journey = self.request.query_params.get("journey")
+        if journey:
+            qs = qs.filter(journey_id=journey)
+        return qs
+
+
+class MetricViewSet(UserScopedViewSet):
+    queryset = Metric.objects.all()
+    serializer_class = MetricSerializer
+
+    def get_queryset(self):
+        qs = super().get_queryset()
+        journey = self.request.query_params.get("journey")
+        if journey:
+            qs = qs.filter(journey_id=journey)
         return qs
 
 

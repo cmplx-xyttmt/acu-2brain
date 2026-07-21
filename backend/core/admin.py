@@ -6,7 +6,7 @@ here even though the API's default manager hides them.
 
 from django.contrib import admin
 
-from .models import Attachment, Interest, Item, Note, Tag
+from .models import Attachment, Interest, Item, Journey, Metric, Milestone, Note, Tag
 
 
 class SyncAdmin(admin.ModelAdmin):
@@ -42,3 +42,20 @@ class NoteAdmin(SyncAdmin):
 @admin.register(Attachment)
 class AttachmentAdmin(SyncAdmin):
     list_display = ("original_name", "note", "updated_at", "deleted_at")
+
+
+@admin.register(Journey)
+class JourneyAdmin(SyncAdmin):
+    list_display = ("title", "status", "user", "updated_at", "deleted_at")
+    list_filter = ("status", "deleted_at")
+
+
+@admin.register(Milestone)
+class MilestoneAdmin(SyncAdmin):
+    list_display = ("title", "journey", "order", "target_date", "done", "deleted_at")
+    list_filter = ("done", "deleted_at")
+
+
+@admin.register(Metric)
+class MetricAdmin(SyncAdmin):
+    list_display = ("name", "journey", "current", "target", "unit", "deleted_at")

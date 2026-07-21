@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const TABS = [
   { href: "/", label: "Home" },
   { href: "/interests", label: "Interests" },
+  { href: "/journeys", label: "Journeys" },
 ] as const;
 
 export default function SiteNav() {
