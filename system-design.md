@@ -109,6 +109,7 @@ ADR-lite (ADR = Architecture Decision Record — a short write-up of one decisio
 
 ## 7. Change log
 
+- **2026-07-21** — **Phase 0 build started; vertical slice + interests shipped.** Django 5.2 + DRF (API-first, JWT), `SyncModel` base (tombstone delete, dual managers, partial unique indexes), pgvector enabled by migration; Next.js 16 + Tailwind v4 with Verdant Glass tokens + organics; capture bar (⌘K), note stream, interests bento + sidebar detail. Notable deviations/learnings: Docker Postgres on host port **5434** (brew PGs squat 5432/5433); Django runs on host, services in compose; `annotate()` drops `Meta.ordering` (explicit `order_by` restored).
 - **2026-07-21** — Added **DR-13**: Journeys (goal-lite: `Journey` M2M→Interests, `Milestone`, `Metric`) in Phase 0; reviews as templated Notes; manual scoreboard v1 (derivation open as §6.8); anti-shame park/re-baseline mechanics. Review prompts → Phase 2, journey-aware coach → Phase 3. First Journey = `dist-sys-interview-prep`.
 - **2026-07-04** — Added **DR-12** (frontend substrate: shadcn/ui + Tailwind + Radix). Started `design-system.md` (living) — mood, reference board, tokens, screens. Design approach: gather references first, then synthesize a direction.
 - **2026-07-04** — Created. Seeded Decision Log (DR-1…DR-11) from the current plan; documented sync protocol (§4), component responsibilities (§3), cross-cutting concerns (§5); added Future Explorations (§6) capturing the learning-project ports (backend → Rust/Go/Kotlin, frontend → Svelte, desktop/mobile → Kotlin Multiplatform).

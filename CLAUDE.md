@@ -1,6 +1,6 @@
 # CLAUDE.md — working notes for 2brain-cc
 
-2brain-cc is a personal learning/knowledge tool for Isaac (a **capture → resurface → train → engage** loop). Currently in the **planning phase — no code yet**.
+2brain-cc is a personal learning/knowledge tool for Isaac (a **capture → resurface → train → engage** loop). **Phase 0 in progress**: Django/DRF backend in `backend/` (venv at `backend/.venv`), Next.js web in `web/`, services via `docker-compose.yml` (Postgres on host port **5434**). Run commands: see `README.md`.
 
 ## The document set (keep these in sync)
 

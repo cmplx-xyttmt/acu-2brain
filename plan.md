@@ -1,6 +1,6 @@
 # 2brain-cc — Plan
 
-> **Status:** planning phase, no code yet. This document is the source of truth for **scope, roadmap, and TODOs** (the *what* and *when*). Deeper architecture — decisions, rationale, component design, the sync protocol, and future explorations — lives in the living [`system-design.md`](./system-design.md) (the *how* and *why*). Speculative ideas and engagement mechanisms live in [`ideas.md`](./ideas.md).
+> **Status:** **Phase 0 in progress** (since 2026-07-21) — vertical slice shipped: Django/DRF API + JWT + Docker Postgres(pgvector) + Next.js web app in Verdant Glass, with capture, note stream, and interests screens working end-to-end. This document is the source of truth for **scope, roadmap, and TODOs** (the *what* and *when*). Deeper architecture — decisions, rationale, component design, the sync protocol, and future explorations — lives in the living [`system-design.md`](./system-design.md) (the *how* and *why*). Speculative ideas and engagement mechanisms live in [`ideas.md`](./ideas.md).
 
 ---
 
@@ -321,25 +321,28 @@ New section, per the reframe. As I execute I'll need working familiarity with:
 - [ ] Confirm scaffolding kickoff (or continue roadmap discussion)
 
 ### Phase 0 tasks (API-first web PWA)
-- [ ] `django-admin startproject twobrain` (or agreed project name)
-- [ ] Docker Compose: Django + Postgres+pgvector + Redis
-- [ ] Base settings with `django-environ`; wire `ruff` / `black` / `pytest` / `pre-commit`
-- [ ] DRF + JWT (SimpleJWT) auth; single seeded superuser (me)
-- [ ] Models: `Interest`, `Item`, `Note`, `Tag`, `Attachment`, `Journey` (many-to-many → Interests), `Milestone`, `Metric` — each with `user_id` FK, **plus `updated_at` + soft-delete tombstone on every model** (sync-ready per §4.4)
-- [ ] Enable pgvector extension via migration (empty embedding column on `Note` now, populate in Phase 2)
-- [ ] DRF serializers + viewsets for all models (the shared client API)
-- [ ] Django admin registrations for everything
-- [ ] Next.js (TS) scaffold with Tailwind; API client + typed models
+- [x] `django-admin startproject twobrain` *(2026-07-21)*
+- [x] Docker Compose: Postgres+pgvector + Redis *(Django runs on host for dev speed; compose service for prod parity later — see README)*
+- [x] Base settings with `django-environ` (env-driven, `.env.example` contract)
+- [ ] Wire `ruff` / `black` / `pytest` / `pre-commit` (tests are ad-hoc smoke scripts so far)
+- [x] DRF + JWT (SimpleJWT) auth; single seeded superuser (me)
+- [x] Substrate models: `Interest`, `Item`, `Note`, `Tag`, `Attachment` — on `SyncModel` base (`user_id` FK + `updated_at` + tombstone, sync-ready per §4.4)
+- [ ] Journey models: `Journey` (many-to-many → Interests), `Milestone`, `Metric` (same base)
+- [x] Enable pgvector extension via migration (populate embeddings in Phase 2)
+- [x] DRF serializers + user-scoped viewsets for substrate models (+ `?interest=`/`?item=` filters, counts)
+- [x] Django admin registrations (over `all_objects` — tombstones recoverable)
+- [x] Next.js (TS) scaffold with Tailwind v4; typed API client (`web/src/lib/api.ts`); Verdant Glass theme + organics
 - [ ] PWA shell: manifest + service worker (offline groundwork)
-- [ ] Dashboard with global quick-capture (Cmd/Ctrl+K)
-- [ ] Interest list + detail
-- [ ] Item list + detail with note stream
+- [x] Dashboard with quick-capture (⌘K in-app; OS-global hotkey is Phase 1 desktop)
+- [x] Interest list (bento) + detail (sidebar, items, note stream)
+- [ ] Capture-with-destination (attach note to item/interest at capture time) + tags-by-name
+- [ ] Item detail page with note stream
 - [ ] Note editor (inline edit + markdown preview)
 - [ ] Postgres full-text search
 - [ ] Journey list + detail (milestone checklist · manual scoreboard · linked notes · park / re-baseline)
 - [ ] (stretch) one-off importer: seed the first Journey from `../dist-sys-interview-prep`'s `ROADMAP.md` + `PROGRESS.md`
 - [ ] Full data export endpoint (JSON dump of everything under my user)
-- [ ] Local Docker Compose stable and one-command up
+- [x] Local dev stable: compose one-command up + README runbook
 - [ ] Deploy to Fly.io + Cloudflare at end of Phase 0
 
 ### Phase 1 tasks (Desktop + Mobile + sync)

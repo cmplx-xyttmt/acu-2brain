@@ -37,7 +37,7 @@
 <header class="page wrap">
   <div class="eyebrow">what &amp; when · readable rendering of <code>plan.md</code></div>
   <h1>The plan</h1>
-  <p class="lede"><b>Status: planning phase, no code yet.</b> Scope, roadmap, phases, TODOs, and the open questions. Speculative ideas live in <code>ideas.md</code>; the how-and-why lives in <a href="system-design.html">System design</a>.</p>
+  <p class="lede"><b>Status: Phase 0 in progress</b> (since 2026-07-21) — the vertical slice is live: API + JWT + capture + note stream + interests, end to end in Verdant Glass. Scope, roadmap, phases, TODOs, and the open questions. Speculative ideas live in <code>ideas.md</code>; the how-and-why lives in <a href="system-design.html">System design</a>.</p>
 </header>
 
 <div class="wrap"><div class="jump glass">
@@ -100,7 +100,7 @@
     <p class="kicker">Phases 0–1 stand up web + desktop + mobile with the full capture loop; every feature phase shifts one step later. The trade is deliberate: a capture surface that's everywhere and offline beats shipping the coach a phase sooner. Mobile push exists by Phase 1, so Resurface (Phase 2) leans on it.</p>
 
     <div class="phase-block card" style="box-shadow:0 0 0 1.5px var(--amber),var(--shadow)">
-      <h3>Phase 0 — Note substrate (API-first web PWA) <span class="pill solid">you are here</span></h3>
+      <h3>Phase 0 — Note substrate (API-first web PWA) <span class="pill solid">you are here · building</span></h3>
       <p class="goal">A daily-usable capture-and-browse app for me alone, backed by the JSON API every later client reuses. No AI, no calendar, no reminders.</p>
       <b style="font-size:.85rem;color:var(--pine)">Data model</b> — every model gets <code>user_id</code>, <code>updated_at</code>, and a soft-delete tombstone from day one:
       <pre>User        (django.contrib.auth.User)
@@ -112,20 +112,23 @@ Attachment  file/image on a Note (local FS first; R2 later)
 Journey     goal spanning Interests (many-to-many) — active/parked/done/closed-out
 Milestone   ordered step in a Journey; target date; re-baseline-able
 Metric      scoreboard row (name, target, current) — manual in v1</pre>
-      <details><summary>screens &amp; tasks (from plan.md §8)</summary>
+      <details open><summary>screens &amp; tasks (mirrors plan.md §8, as of 2026-07-21)</summary>
         <ul class="todo">
-          <li>Project scaffold + Docker Compose (Django + Postgres/pgvector + Redis)</li>
-          <li>DRF + JWT auth; seeded superuser</li>
-          <li>Models incl. Journey/Milestone/Metric — sync-ready (updated_at + tombstones)</li>
-          <li>pgvector extension via migration (embedding column empty until Phase 2)</li>
-          <li>DRF serializers + viewsets; Django admin for everything</li>
-          <li>Next.js (TS) + Tailwind scaffold; typed API client; PWA shell</li>
-          <li>Dashboard + global quick-capture (⌘K)</li>
-          <li>Interest list + detail · Item detail with note stream</li>
+          <li class="done">Project scaffold + Docker Compose (Postgres/pgvector on host port 5434 + Redis)</li>
+          <li class="done">DRF + JWT auth; seeded superuser</li>
+          <li class="done">Substrate models (Interest/Item/Note/Tag/Attachment) on SyncModel — sync-ready (updated_at + tombstones)</li>
+          <li>Journey/Milestone/Metric models (same base)</li>
+          <li class="done">pgvector extension via migration (embedding column empty until Phase 2)</li>
+          <li class="done">DRF serializers + user-scoped viewsets (+ filters, counts); Django admin over all_objects</li>
+          <li class="done">Next.js (TS) + Tailwind v4 scaffold; typed API client; Verdant Glass theme + organics</li>
+          <li>PWA shell (manifest + service worker)</li>
+          <li class="done">Dashboard + quick-capture (⌘K in-app; OS-global hotkey is Phase 1 desktop)</li>
+          <li class="done">Interest list (bento) + detail (sidebar · items · note stream)</li>
+          <li>Capture-with-destination + tags-by-name · Item detail page</li>
           <li>Note editor (inline edit + markdown preview) · full-text search</li>
           <li>Journey list + detail (milestones · manual scoreboard · linked notes · park/re-baseline)</li>
           <li>(stretch) importer: seed first Journey from dist-sys-interview-prep</li>
-          <li>Full data export endpoint · one-command local up · deploy to Fly.io + Cloudflare at the end</li>
+          <li>Full data export endpoint · deploy to Fly.io + Cloudflare at the end</li>
         </ul>
       </details>
     </div>

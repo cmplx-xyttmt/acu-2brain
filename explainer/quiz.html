@@ -116,7 +116,19 @@ const QUIZ=[
   correct:1,why:"Journeys ride the note substrate rather than forking it: reviews are Notes — searchable, syncable, visible to the future coach."},
  {cat:'Journeys',q:"Why are Journey metrics updated manually in v1 instead of auto-derived?",
   opts:["Django makes computed fields impossible","Auto-derivation needs tagging conventions that don't exist yet — a rule invented now would be silently wrong while looking authoritative","Manual entry is more engaging","Metrics change too rarely to automate"],
-  correct:1,why:"Don't automate a judgment before the data exists to automate it correctly. Once real tagging habits form, derivation becomes reliable (open question §6.8)."}
+  correct:1,why:"Don't automate a judgment before the data exists to automate it correctly. Once real tagging habits form, derivation becomes reliable (open question §6.8)."},
+ {cat:'Phase 0 build',q:"The API defends per-user data twice. Where are the two layers?",
+  opts:["A firewall rule and a database trigger","Serializers stamp user=request.user (clients can't even send a user field) AND every viewset filters get_queryset to request.user","JWT expiry and CORS","Postgres row-level security and Django admin permissions"],
+  correct:1,why:"Write-side: HiddenField(CurrentUserDefault) makes the user field unspoofable. Read-side: queryset filtering means you can never even see another user's rows. Either alone works; both means one future mistake isn't a data leak."},
+ {cat:'Phase 0 build',q:"The web client gets a 401 from the API. What happens before you see the login screen?",
+  opts:["Nothing — straight to login","It retries the same request 5 times","It tries one token refresh with the refresh token, retries the request once, and only redirects to login if that fails","It clears the database"],
+  correct:2,why:"api.ts: 401 → POST /auth/token/refresh/ → retry the original request once (retried flag prevents loops) → AuthRequired only if refresh fails. Access tokens can expire quietly without kicking you out."},
+ {cat:'Phase 0 build',q:"Why is a note with no item (unattached) deliberately legal?",
+  opts:["The database can't enforce the relationship","It's a bug we plan to fix","Capture must never wait on a filing decision — unattached notes are the inbox; attaching can happen later or never","Notes without items load faster"],
+  correct:2,why:"Principle #7: capture in under 2 seconds. Forcing a destination at capture time is friction exactly when friction is fatal. The substrate says 'attached to an Item OR standalone' by design."},
+ {cat:'Phase 0 build',q:"Django gotcha met in the wild: after adding annotate(Count(...)) to the Interest queryset, pagination order became unstable. Why?",
+  opts:["Count() is nondeterministic","Aggregation drops the model's Meta.ordering (GROUP BY hygiene), so the queryset was unordered until an explicit order_by was restored","pgvector interferes with sorting","DRF paginates before filtering"],
+  correct:1,why:"Django clears default ordering on aggregate queries; you must re-add order_by explicitly. The fix (and the lesson) lives in InterestViewSet.get_queryset."}
 ];
 const LETTERS=['A','B','C','D','E'];
 const quizlist=document.getElementById('quizlist'),scoreEl=document.getElementById('score');
