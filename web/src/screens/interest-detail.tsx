@@ -52,6 +52,11 @@ export default function InterestDetail() {
     notesApi.list({ interest: id }).then((p) => setStream(p.results)).catch(onAuthFail);
   }, [router, id]);
 
+  async function removeNote(id: number) {
+    await notesApi.remove(id); // tombstone — recoverable in admin
+    setStream((prev) => prev.filter((n) => n.id !== id));
+  }
+
   async function addItem(e: React.FormEvent) {
     e.preventDefault();
     const title = newItem.trim();
@@ -146,6 +151,7 @@ export default function InterestDetail() {
                 <span className="font-mono text-[0.65rem] text-faint ml-auto">
                   {relativeTime(n.created_at)}
                 </span>
+                <button onClick={() => removeNote(n.id)} title="delete (recoverable in admin)" aria-label="delete note" className="font-mono text-sm leading-none text-faint hover:text-clay">×</button>
               </div>
             </article>
           ))}

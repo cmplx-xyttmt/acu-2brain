@@ -111,6 +111,11 @@ export default function JourneyDetailScreen() {
     setReview("");
   }
 
+  async function removeReview(id: number) {
+    await notesApi.remove(id); // tombstone — recoverable in admin
+    setReviews((prev) => prev.filter((n) => n.id !== id));
+  }
+
   async function move(to: JourneyStatus) {
     if (!journey) return;
     setJourney(await journeysApi.setStatus(journey.id, to));
@@ -241,9 +246,18 @@ export default function JourneyDetailScreen() {
         </form>
         {reviews.map((n) => (
           <article key={n.id} className="glass px-5 py-4">
+            {n.title && <h3 className="font-semibold text-ink">{n.title}</h3>}
             <p className="text-ink/85 whitespace-pre-wrap">{n.body}</p>
-            <div className="mt-1.5 text-right font-mono text-[0.65rem] text-faint">
+            <div className="mt-1.5 flex items-center justify-end gap-2 font-mono text-[0.65rem] text-faint">
               {relativeTime(n.created_at)}
+              <button
+                onClick={() => removeReview(n.id)}
+                title="delete (recoverable in admin)"
+                aria-label="delete note"
+                className="text-sm leading-none hover:text-clay"
+              >
+                ×
+              </button>
             </div>
           </article>
         ))}

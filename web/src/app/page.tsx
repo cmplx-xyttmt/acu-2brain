@@ -88,6 +88,13 @@ export default function Dashboard() {
     }
   }
 
+  async function remove(id: number) {
+    // no confirm: delete is a tombstone (recoverable in Django admin)
+    await notesApi.remove(id);
+    setItems((prev) => prev.filter((n) => n.id !== id));
+    setCount((c) => c - 1);
+  }
+
   return (
     <main className="flex-1 w-full max-w-3xl mx-auto p-6 flex flex-col gap-6">
       <header className="flex items-baseline justify-between gap-4 pt-6">
@@ -157,6 +164,14 @@ export default function Dashboard() {
               <span className="font-mono text-[0.65rem] text-faint ml-auto">
                 {relativeTime(n.created_at)}
               </span>
+              <button
+                onClick={() => remove(n.id)}
+                title="delete (recoverable in admin)"
+                aria-label="delete note"
+                className="font-mono text-sm leading-none text-faint hover:text-clay"
+              >
+                ×
+              </button>
             </div>
           </article>
         ))}
