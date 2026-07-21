@@ -21,30 +21,37 @@ NARRATIVE = (
     "~Jan 6, 2027; applications start ~Sept 2026. Source: dist-sys-interview-prep/ROADMAP.md."
 )
 
-# track → (color, items[(title, kind)])
+# track → (color, items[(title, kind, url)])
 INTERESTS = {
     "Coding / DSA": (
         "#2E8659",
-        [("NeetCode 150", "resource"), ("Timed practice log", "project")],
+        [
+            ("NeetCode 150", "resource", "https://neetcode.io/practice"),
+            ("Timed practice log", "project", ""),
+        ],
     ),
     "System design": (
         "#4CA58C",
         [
-            ("DDIA (2nd edition)", "book"),
-            ("Hello Interview", "resource"),
-            ("Weekly design write-ups", "project"),
+            ("DDIA (2nd edition)", "book", "https://dataintensive.net/"),
+            ("Hello Interview", "resource", "https://www.hellointerview.com/"),
+            ("Weekly design write-ups", "project", ""),
         ],
     ),
     "Distributed systems": (
         "#20603E",
         [
-            ("Gossip Glomers", "project"),
-            ("Go on-ramp", "resource"),
-            ("Concurrency in Go", "book"),
+            ("Gossip Glomers", "project", "https://fly.io/dist-sys/"),
+            ("Go on-ramp", "resource", "https://go.dev/tour/"),
+            (
+                "Concurrency in Go",
+                "book",
+                "https://www.oreilly.com/library/view/concurrency-in-go/9781491941294/",
+            ),
         ],
     ),
-    "Behavioral": ("#E4882E", [("STAR story bank", "project")]),
-    "Applications & logistics": ("#D96E43", [("Application pipeline", "project")]),
+    "Behavioral": ("#E4882E", [("STAR story bank", "project", "")]),
+    "Applications & logistics": ("#D96E43", [("Application pipeline", "project", "")]),
 }
 
 # ROADMAP §5 month-by-month schedule → waypoints with granular sub-waypoints
@@ -54,13 +61,26 @@ MILESTONES = [
         "Month 1 — Foundations",
         "2026-08-02",
         [
+            # thematic (undated) — the month's overall workload
             "DSA: arrays/hashing, two pointers, sliding window, stack, binary search (~30 problems, timed)",
             "DDIA ch. 1–5 read, with a note per chapter",
             "Go on-ramp: Tour of Go + Effective Go + ~15 Exercism exercises",
-            "Maelstrom environment set up",
-            "Glomers 1 (Echo) — Python, then Go",
-            "Glomers 2 (Unique IDs) — Python, then Go",
-            "Kaggle × Google 5-day AI agents course (week of Jul 20)",
+            "Weeks 1–2 (Jul 6–20): mark off what already happened",
+            # day plan for the remaining month — Kaggle week (ROADMAP §4) +
+            # the §6 weekly cadence. (title, date) = shows on that day's docket.
+            ("Kaggle agents day 2 — tools & interop · 2 timed DSA (arrays/hashing)", "2026-07-21"),
+            ("Kaggle agents day 3 — context engineering · DDIA ch. 2 + note", "2026-07-22"),
+            ("Kaggle agents day 4 — quality & security · 2 timed DSA (two pointers)", "2026-07-23"),
+            ("Kaggle agents day 5 — prototype→production + retro", "2026-07-24"),
+            ("System design block: DDIA ch. 3 + note · Glomers Echo (Python)", "2026-07-25"),
+            ("Behavioral 30 min · weekly review (in this journey)", "2026-07-26"),
+            ("2 timed DSA (sliding window)", "2026-07-27"),
+            ("DDIA ch. 4 + note", "2026-07-28"),
+            ("2 timed DSA (stack)", "2026-07-29"),
+            ("Glomers Echo in Go", "2026-07-30"),
+            ("DSA re-solves + AI-assisted drill", "2026-07-31"),
+            ("Glomers Unique IDs (Python) · DDIA ch. 5 + note", "2026-08-01"),
+            ("Weekly review · binary search set · Month-1 wrap", "2026-08-02"),
         ],
     ),
     (
@@ -183,9 +203,10 @@ class Command(BaseCommand):
             )
             interests.append(interest)
             self.stdout.write(f"interest: {name} ({'created' if created else 'existing'})")
-            for title, kind in items:
+            for title, kind, url in items:
                 _, c = Item.objects.get_or_create(
-                    user=user, interest=interest, title=title, defaults={"kind": kind}
+                    user=user, interest=interest, title=title,
+                    defaults={"kind": kind, "url": url},
                 )
                 if c:
                     self.stdout.write(f"  item: {title}")
@@ -197,13 +218,15 @@ class Command(BaseCommand):
             parent = Milestone.objects.create(
                 user=user, journey=journey, title=title, order=order, target_date=date
             )
-            for child_order, child_title in enumerate(children, start=1):
+            for child_order, child in enumerate(children, start=1):
+                title_c, date_c = child if isinstance(child, tuple) else (child, None)
                 Milestone.objects.create(
                     user=user,
                     journey=journey,
                     parent=parent,
-                    title=child_title,
+                    title=title_c,
                     order=child_order,
+                    target_date=date_c,
                 )
         for name, target, unit in METRICS:
             Metric.objects.create(

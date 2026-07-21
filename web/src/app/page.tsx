@@ -7,9 +7,31 @@ import {
   AuthRequired,
   clearSession,
   hasSession,
+  milestones as milestonesApi,
   notes as notesApi,
+  type Milestone,
   type Note,
 } from "@/lib/api";
+
+/** local YYYY-MM-DD (not UTC — the docket is about *your* day) */
+function ymd(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(
+    d.getDate(),
+  ).padStart(2, "0")}`;
+}
+
+function dayLabel(iso: string): string {
+  const today = ymd(new Date());
+  const d = new Date(`${iso}T12:00:00`);
+  const name = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  return iso === today ? `Today · ${name}` : name;
+}
+
+function shiftDay(iso: string, delta: number): string {
+  const d = new Date(`${iso}T12:00:00`);
+  d.setDate(d.getDate() + delta);
+  return ymd(d);
+}
 
 function greeting(): string {
   const h = new Date().getHours();
@@ -33,6 +55,8 @@ export default function Dashboard() {
   const [body, setBody] = useState("");
   const [busy, setBusy] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const [docketDate, setDocketDate] = useState(() => ymd(new Date()));
+  const [docket, setDocket] = useState<Milestone[]>([]);
   const captureRef = useRef<HTMLInputElement>(null);
 
   const toLogin = useCallback(() => {
@@ -57,6 +81,22 @@ export default function Dashboard() {
         if (e instanceof AuthRequired) toLogin();
       });
   }, [router, toLogin]);
+
+  // the docket: leaf tasks (across all journeys) scheduled on this day
+  useEffect(() => {
+    if (!hasSession()) return;
+    milestonesApi
+      .list({ due: docketDate, leaves: true })
+      .then((p) => setDocket(p.results))
+      .catch((e) => {
+        if (e instanceof AuthRequired) toLogin();
+      });
+  }, [docketDate, toLogin]);
+
+  async function toggleDocket(m: Milestone) {
+    await milestonesApi.setDone(m.id, !m.done);
+    setDocket((prev) => prev.map((x) => (x.id === m.id ? { ...x, done: !m.done } : x)));
+  }
 
   // ⌘K / Ctrl+K focuses capture — principle #7, capture in under 2s
   useEffect(() => {
@@ -134,6 +174,62 @@ export default function Dashboard() {
         />
         <span className="font-mono text-[0.68rem] text-faint">⌘K</span>
       </form>
+
+      {/* Today's docket — leaf tasks across all journeys, by day */}
+      <section className="glass p-5">
+        <div className="flex items-center pb-3">
+          <span className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-muted">
+            On the docket
+          </span>
+          <div className="ml-auto flex items-center gap-2 font-mono text-[0.7rem]">
+            <button
+              onClick={() => setDocketDate((d) => shiftDay(d, -1))}
+              aria-label="previous day"
+              className="grid size-6 place-items-center rounded-full bg-white/50 text-muted hover:text-forest"
+            >
+              ‹
+            </button>
+            <span className="min-w-28 text-center text-pine">{dayLabel(docketDate)}</span>
+            <button
+              onClick={() => setDocketDate((d) => shiftDay(d, 1))}
+              aria-label="next day"
+              className="grid size-6 place-items-center rounded-full bg-white/50 text-muted hover:text-forest"
+            >
+              ›
+            </button>
+          </div>
+        </div>
+        {docket.length === 0 ? (
+          <p className="text-faint text-sm">
+            Nothing scheduled — that&apos;s allowed. Plan days from a journey&apos;s path.
+          </p>
+        ) : (
+          <div className="flex flex-col">
+            {docket.map((m) => (
+              <div
+                key={m.id}
+                className="flex items-center gap-3 border-b border-ink/8 py-2 last:border-0"
+              >
+                <button
+                  onClick={() => toggleDocket(m)}
+                  aria-label={m.done ? "mark not done" : "mark done"}
+                  className={`grid size-5 shrink-0 place-items-center rounded-md border text-[0.7rem] ${
+                    m.done ? "gel-green border-transparent" : "border-moss/60 bg-white/60"
+                  }`}
+                >
+                  {m.done ? "✓" : ""}
+                </button>
+                <span className={`text-[0.92rem] ${m.done ? "text-faint line-through" : "text-ink"}`}>
+                  {m.title}
+                </span>
+                <span className="ml-auto shrink-0 rounded-full bg-emerald/10 px-2 py-0.5 font-mono text-[0.6rem] text-pine">
+                  {m.journey_title}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
 
       {/* Note stream */}
       <section className="flex flex-col gap-3">

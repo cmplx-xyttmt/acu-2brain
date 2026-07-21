@@ -63,7 +63,7 @@ class ItemSerializer(UserStampedSerializer):
     class Meta(UserStampedSerializer.Meta):
         model = Item
         fields = [
-            "id", "user", "interest", "title", "kind", "description",
+            "id", "user", "interest", "title", "kind", "description", "url",
             "created_at", "updated_at", "deleted_at",
         ]
 
@@ -96,10 +96,13 @@ class JourneySerializer(UserStampedSerializer):
 
 
 class MilestoneSerializer(UserStampedSerializer):
+    # for the cross-journey docket view
+    journey_title = serializers.CharField(source="journey.title", read_only=True)
+
     class Meta(UserStampedSerializer.Meta):
         model = Milestone
         fields = [
-            "id", "user", "journey", "parent", "title", "order", "target_date", "done",
+            "id", "user", "journey", "journey_title", "parent", "title", "order", "target_date", "done",
             "rebaseline_history",
             "created_at", "updated_at", "deleted_at",
         ]

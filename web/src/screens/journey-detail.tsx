@@ -53,6 +53,7 @@ export default function JourneyDetailScreen() {
   const [newStep, setNewStep] = useState("");
   const [review, setReview] = useState("");
   const [drafts, setDrafts] = useState<Record<number, string>>({});
+  const [dateDrafts, setDateDrafts] = useState<Record<number, string>>({});
   const [open, setOpen] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
@@ -67,7 +68,7 @@ export default function JourneyDetailScreen() {
       }
     };
     journeysApi.get(id).then(setJourney).catch(onAuthFail);
-    milestonesApi.list(id).then((p) => setSteps(p.results)).catch(onAuthFail);
+    milestonesApi.list({ journey: id }).then((p) => setSteps(p.results)).catch(onAuthFail);
     metricsApi.list(id).then((p) => setBoard(p.results)).catch(onAuthFail);
     notesApi.list({ journey: id }).then((p) => setReviews(p.results)).catch(onAuthFail);
   }, [router, id]);
@@ -75,7 +76,7 @@ export default function JourneyDetailScreen() {
   // derived-done lives server-side — after any milestone mutation, refetch
   // so parents' auto-completion is always the server's truth, not a guess
   async function refreshPath() {
-    const [ms, j] = await Promise.all([milestonesApi.list(id), journeysApi.get(id)]);
+    const [ms, j] = await Promise.all([milestonesApi.list({ journey: id }), journeysApi.get(id)]);
     setSteps(ms.results);
     setJourney(j);
   }
@@ -104,7 +105,13 @@ export default function JourneyDetailScreen() {
     e.preventDefault();
     const t = (drafts[parent.id] ?? "").trim();
     if (!t) return;
-    await milestonesApi.create({ journey: id, title: t, parent: parent.id });
+    const date = dateDrafts[parent.id];
+    await milestonesApi.create({
+      journey: id,
+      title: t,
+      parent: parent.id,
+      ...(date ? { target_date: date } : {}), // dated step = it shows on that day's docket
+    });
     setDrafts((d) => ({ ...d, [parent.id]: "" }));
     await refreshPath();
   }
@@ -258,14 +265,22 @@ export default function JourneyDetailScreen() {
                           </button>
                         </div>
                       ))}
-                      <form onSubmit={(e) => addSubStep(top, e)} className="pt-0.5">
+                      <form onSubmit={(e) => addSubStep(top, e)} className="flex items-center gap-2 pt-0.5">
                         <input
                           value={drafts[top.id] ?? ""}
                           onChange={(e) =>
                             setDrafts((d) => ({ ...d, [top.id]: e.target.value }))
                           }
-                          placeholder="+ add a step…"
-                          className="w-full bg-transparent text-[0.82rem] text-ink placeholder:text-faint outline-none"
+                          placeholder="+ add a step… (date optional — puts it on that day's docket)"
+                          className="flex-1 bg-transparent text-[0.82rem] text-ink placeholder:text-faint outline-none"
+                        />
+                        <input
+                          type="date"
+                          value={dateDrafts[top.id] ?? ""}
+                          onChange={(e) =>
+                            setDateDrafts((d) => ({ ...d, [top.id]: e.target.value }))
+                          }
+                          className="bg-transparent font-mono text-[0.68rem] text-faint outline-none hover:text-pine"
                         />
                       </form>
                     </div>

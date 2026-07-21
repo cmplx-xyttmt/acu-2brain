@@ -105,6 +105,7 @@ class Item(SyncModel):
     title = models.CharField(max_length=200)
     kind = models.CharField(max_length=20, choices=Kind.choices, default=Kind.OTHER)
     description = models.TextField(blank=True)
+    url = models.URLField(blank=True)  # canonical link for books/resources/articles
 
     class Meta:
         ordering = ["-updated_at"]

@@ -51,6 +51,7 @@ export interface Item {
   title: string;
   kind: "project" | "book" | "resource" | "subtopic" | "other";
   description: string;
+  url: string;
   created_at: string;
   updated_at: string;
 }
@@ -78,6 +79,7 @@ export interface Rebaseline {
 export interface Milestone {
   id: number;
   journey: number;
+  journey_title: string;
   parent: number | null; // one level deep; parent's `done` is derived
   title: string;
   order: number;
@@ -206,7 +208,13 @@ export const journeys = {
 };
 
 export const milestones = {
-  list: (journey: number) => request<Paginated<Milestone>>(`/milestones/?journey=${journey}`),
+  list: (filter: { journey?: number; due?: string; leaves?: boolean }) => {
+    const q = new URLSearchParams();
+    if (filter.journey) q.set("journey", String(filter.journey));
+    if (filter.due) q.set("due", filter.due);
+    if (filter.leaves) q.set("leaves", "1");
+    return request<Paginated<Milestone>>(`/milestones/?${q}`);
+  },
   create: (data: {
     journey: number;
     title: string;

@@ -128,10 +128,21 @@ class MilestoneViewSet(UserScopedViewSet):
     serializer_class = MilestoneSerializer
 
     def get_queryset(self):
-        qs = super().get_queryset()
+        qs = super().get_queryset().select_related("journey")  # journey_title, no N+1
         journey = self.request.query_params.get("journey")
+        due = self.request.query_params.get("due")  # docket: tasks for a day
         if journey:
             qs = qs.filter(journey_id=journey)
+        if due:
+            qs = qs.filter(target_date=due)
+        if self.request.query_params.get("leaves"):
+            # docket shows actionable tasks, not derived containers:
+            # exclude milestones that have live children
+            qs = qs.annotate(
+                live_children=Count(
+                    "children", filter=Q(children__deleted_at__isnull=True)
+                )
+            ).filter(live_children=0)
         return qs
 
     def perform_destroy(self, instance):

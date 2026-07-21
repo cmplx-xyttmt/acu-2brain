@@ -120,6 +120,9 @@ export default function InterestDetail() {
               >
                 {it.title}
                 <span className="font-mono text-[0.6rem] text-faint ml-1.5">{it.kind}</span>
+                {it.url && (
+                  <a href={it.url} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} title={it.url} className="ml-1.5 font-mono text-[0.7rem] text-pine hover:text-emerald">↗</a>
+                )}
               </span>
             ))}
             <form onSubmit={addItem} className="flex items-center">
