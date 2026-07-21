@@ -68,8 +68,10 @@ export default function InterestsPage() {
         </p>
       </header>
 
-      {/* bento: bigger interests get bigger cards (span by note volume) */}
-      <section className="grid grid-cols-2 gap-4 md:grid-cols-3">
+      {/* bento: bigger interests get bigger cards (span by note volume).
+          Fixed auto-rows keep the grid tidy — without them, row-span-2
+          just stretches whole rows and the bento goes ragged. */}
+      <section className="grid grid-cols-2 auto-rows-[6.5rem] gap-4 md:grid-cols-3">
         {list.map((i) => {
           const big = i.notes_count >= 5 || i.items_count >= 3;
           return (
@@ -77,7 +79,7 @@ export default function InterestsPage() {
               key={i.id}
               href={`/interests/${i.id}`}
               className={`glass group relative flex flex-col justify-between overflow-hidden p-4 transition-transform hover:-translate-y-0.5 ${
-                big ? "row-span-2 min-h-44" : "min-h-24"
+                big ? "row-span-2" : ""
               }`}
             >
               {/* organic corner blob in the interest's colour */}
