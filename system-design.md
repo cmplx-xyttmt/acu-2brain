@@ -109,6 +109,7 @@ ADR-lite (ADR = Architecture Decision Record — a short write-up of one decisio
 
 ## 7. Change log
 
+- **2026-07-21** — **Phase 0 functionally complete**: capture-with-destination + tags-by-name, PWA shell (manifest+SW), /api/export/ full dump, 11-test pytest suite + ruff + pre-commit, prod hardening + Fly deploy runbook (DEPLOY.md — awaiting Isaac's account). Remaining tick: the deploy itself.
 - **2026-07-21** — Plan dates shifted +4 weeks (M1 starts Aug 3; extractor gained a shift arg, Kaggle week pinned relatively). **Note editor** (markdown write/preview), **item detail** (capture-into-item + note stream), **FTS** (/api/search/, weighted SearchVector + icontains fallback) shipped. Phase 0 remaining: capture-with-destination+tags, PWA shell, export-all, lint/pytest, deploy.
 - **2026-07-21** — **Waypoint tree goes arbitrary-depth** (month→week→day→task): cycle guard replaces the one-level rule; derived-done propagates recursively upward. Importer reaches parity with roadmap.html via a vm-sandbox extractor + committed JSON fixture (531 nodes, 297 dated day-tasks with links). **Journey markdown export** (`/api/journeys/{id}/export/`) — first `core/services.py` seam. plan.md item-detail/editor/FTS remain next.
 - **2026-07-21** — **Day-level docket**: day-tasks are dated sub-waypoints (no new model); `/api/milestones/?due=&leaves=1` powers a cross-journey daily view on Home with day navigation; add-a-step accepts an optional date. `Item.url` added (canonical links; chips show ↗). Importer seeds Month 1's real day plan (Kaggle week + weekly cadence).

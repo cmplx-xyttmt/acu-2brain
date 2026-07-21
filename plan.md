@@ -324,7 +324,7 @@ New section, per the reframe. As I execute I'll need working familiarity with:
 - [x] `django-admin startproject twobrain` *(2026-07-21)*
 - [x] Docker Compose: Postgres+pgvector + Redis *(Django runs on host for dev speed; compose service for prod parity later — see README)*
 - [x] Base settings with `django-environ` (env-driven, `.env.example` contract)
-- [ ] Wire `ruff` / `black` / `pytest` / `pre-commit` (tests are ad-hoc smoke scripts so far)
+- [x] Wire `ruff` (lint+format) / `pytest` / `pre-commit` — 11-test suite in core/tests.py
 - [x] DRF + JWT (SimpleJWT) auth; single seeded superuser (me)
 - [x] Substrate models: `Interest`, `Item`, `Note`, `Tag`, `Attachment` — on `SyncModel` base (`user_id` FK + `updated_at` + tombstone, sync-ready per §4.4)
 - [x] Journey models: `Journey` (many-to-many → Interests), `Milestone` (append-only re-baseline history), `Metric` (same base)
@@ -332,18 +332,18 @@ New section, per the reframe. As I execute I'll need working familiarity with:
 - [x] DRF serializers + user-scoped viewsets for substrate models (+ `?interest=`/`?item=` filters, counts)
 - [x] Django admin registrations (over `all_objects` — tombstones recoverable)
 - [x] Next.js (TS) scaffold with Tailwind v4; typed API client (`web/src/lib/api.ts`); Verdant Glass theme + organics
-- [ ] PWA shell: manifest + service worker (offline groundwork)
+- [x] PWA shell: manifest + service worker (shell survives offline; real offline is Phase 1)
 - [x] Dashboard with quick-capture (⌘K in-app; OS-global hotkey is Phase 1 desktop)
 - [x] Interest list (bento) + detail (sidebar, items, note stream)
-- [ ] Capture-with-destination (attach note to item/interest at capture time) + tags-by-name
+- [x] Capture-with-destination (optional item picker on the bar) + #tags-by-name
 - [x] Item detail page with note stream (+ capture-into-item bar)
 - [x] Note editor (title + markdown write/preview, ⌘S)
 - [x] Postgres full-text search (/api/search/ + /search page; GIN index with Phase 2)
 - [x] Journey list + detail (milestone checklist · manual scoreboard · reviews-as-notes · park/re-baseline/close-out)
 - [x] (stretch) one-off importer: seed the first Journey from `../dist-sys-interview-prep` (`import_prep_journey` command — 5 interests, 10 items, 6 milestones, 10 metrics)
-- [ ] Full data export endpoint (JSON dump of everything under my user)
+- [x] Full data export endpoint (/api/export/ incl. tombstones; "export all" on Home)
 - [x] Local dev stable: compose one-command up + README runbook
-- [ ] Deploy to Fly.io + Cloudflare at end of Phase 0
+- [ ] Deploy to Fly.io (prepped: Dockerfile + fly.toml + DEPLOY.md — needs Isaac's fly account); Cloudflare when a domain exists
 
 ### Phase 1 tasks (Desktop + Mobile + sync)
 - [ ] `/sync` delta endpoint (LWW, tombstone-aware)
