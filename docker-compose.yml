@@ -10,7 +10,7 @@ services:
       POSTGRES_USER: twobrain
       POSTGRES_PASSWORD: twobrain # local dev only — real secrets live in Fly.io
     ports:
-      - "5433:5432" # 5433 on host: brew postgresql@18 already owns 5432
+      - "5434:5432" # host 5434: brew PGs squat 5432 AND 5433 (postgresql@18 conf)
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:

@@ -73,7 +73,7 @@ WSGI_APPLICATION = "twobrain.wsgi.application"
 DATABASES = {
     "default": env.db(
         "DATABASE_URL",
-        default="postgres://twobrain:twobrain@localhost:5433/twobrain",
+        default="postgres://twobrain:twobrain@localhost:5434/twobrain",
     ),
 }
 
