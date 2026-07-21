@@ -80,7 +80,8 @@ export interface Milestone {
   id: number;
   journey: number;
   journey_title: string;
-  parent: number | null; // one level deep; parent's `done` is derived
+  parent: number | null; // any depth; a parent's `done` is derived
+  url: string;
   title: string;
   order: number;
   target_date: string | null;
@@ -167,6 +168,8 @@ async function request<T>(path: string, init: RequestInit = {}, retried = false)
     throw new ApiError(res.status, body.slice(0, 300));
   }
   if (res.status === 204) return undefined as T;
+  const ct = res.headers.get("content-type") ?? "";
+  if (!ct.includes("json")) return (await res.text()) as T;
   return (await res.json()) as T;
 }
 
@@ -205,6 +208,7 @@ export const journeys = {
     request<Journey>("/journeys/", { method: "POST", body: JSON.stringify(data) }),
   setStatus: (id: number, status: JourneyStatus) =>
     request<Journey>(`/journeys/${id}/`, { method: "PATCH", body: JSON.stringify({ status }) }),
+  exportMd: (id: number) => request<string>(`/journeys/${id}/export/`),
 };
 
 export const milestones = {
@@ -213,6 +217,7 @@ export const milestones = {
     if (filter.journey) q.set("journey", String(filter.journey));
     if (filter.due) q.set("due", filter.due);
     if (filter.leaves) q.set("leaves", "1");
+    q.set("page_size", "2000"); // journey trees are fetched whole
     return request<Paginated<Milestone>>(`/milestones/?${q}`);
   },
   create: (data: {

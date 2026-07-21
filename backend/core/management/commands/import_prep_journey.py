@@ -1,18 +1,26 @@
-"""One-off importer (plan.md §8 stretch): seeds the real interview-prep
-journey from ../dist-sys-interview-prep's ROADMAP.md + PROGRESS.md.
+"""Importer (plan.md §8 stretch): seeds the real interview-prep journey.
 
-Hand-curated structure rather than a markdown parser — this is a one-off,
-and the repo's prose doesn't follow a machine-readable format. Idempotent:
-an existing journey with the same title is tombstoned and rebuilt (pass
---keep-existing to abort instead).
+The month → week → day → task tree comes from core/fixtures/prep_plan.json,
+which scripts/extract_roadmap.mjs generates from roadmap.html's own data
+arrays + scheduling algorithm — full parity with the original tracker
+(individual problems, chapters, Glomers challenges, with dates and links).
+Interests/metrics/exit-criteria remain hand-curated from ROADMAP/PROGRESS.
+
+Idempotent: an existing journey with the same title is tombstoned (children
+included — soft delete doesn't cascade) and rebuilt.
 
 Usage: manage.py import_prep_journey [--username isaac] [--keep-existing]
 """
+
+import json
+from pathlib import Path
 
 from django.contrib.auth.models import User
 from django.core.management.base import BaseCommand, CommandError
 
 from core.models import Interest, Item, Journey, Metric, Milestone, Note
+
+FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "prep_plan.json"
 
 JOURNEY_TITLE = "Interview-ready by Jan 2027"
 NARRATIVE = (
@@ -53,97 +61,6 @@ INTERESTS = {
     "Behavioral": ("#E4882E", [("STAR story bank", "project", "")]),
     "Applications & logistics": ("#D96E43", [("Application pipeline", "project", "")]),
 }
-
-# ROADMAP §5 month-by-month schedule → waypoints with granular sub-waypoints
-# (title, target_date, [children]) — a parent's `done` derives from children.
-MILESTONES = [
-    (
-        "Month 1 — Foundations",
-        "2026-08-02",
-        [
-            # thematic (undated) — the month's overall workload
-            "DSA: arrays/hashing, two pointers, sliding window, stack, binary search (~30 problems, timed)",
-            "DDIA ch. 1–5 read, with a note per chapter",
-            "Go on-ramp: Tour of Go + Effective Go + ~15 Exercism exercises",
-            "Weeks 1–2 (Jul 6–20): mark off what already happened",
-            # day plan for the remaining month — Kaggle week (ROADMAP §4) +
-            # the §6 weekly cadence. (title, date) = shows on that day's docket.
-            ("Kaggle agents day 2 — tools & interop · 2 timed DSA (arrays/hashing)", "2026-07-21"),
-            ("Kaggle agents day 3 — context engineering · DDIA ch. 2 + note", "2026-07-22"),
-            ("Kaggle agents day 4 — quality & security · 2 timed DSA (two pointers)", "2026-07-23"),
-            ("Kaggle agents day 5 — prototype→production + retro", "2026-07-24"),
-            ("System design block: DDIA ch. 3 + note · Glomers Echo (Python)", "2026-07-25"),
-            ("Behavioral 30 min · weekly review (in this journey)", "2026-07-26"),
-            ("2 timed DSA (sliding window)", "2026-07-27"),
-            ("DDIA ch. 4 + note", "2026-07-28"),
-            ("2 timed DSA (stack)", "2026-07-29"),
-            ("Glomers Echo in Go", "2026-07-30"),
-            ("DSA re-solves + AI-assisted drill", "2026-07-31"),
-            ("Glomers Unique IDs (Python) · DDIA ch. 5 + note", "2026-08-01"),
-            ("Weekly review · binary search set · Month-1 wrap", "2026-08-02"),
-        ],
-    ),
-    (
-        "Month 2 — Replication month",
-        "2026-08-30",
-        [
-            "DSA: linked lists, trees, tries, heaps (~30 problems)",
-            "DDIA: replication + partitioning chapters, with notes",
-            "Glomers 3a–3e (Broadcast) — Python; Go for 3d/3e efficiency targets",
-            "Learn the 4-step design framework (Hello Interview)",
-            "First 2 written designs (rate limiter, URL shortener)",
-            "Story bank to 8 drafted STAR stories",
-            "Resume + LinkedIn updated; referral list drafted",
-        ],
-    ),
-    (
-        "Month 3 — Transactions & consistency + START APPLYING",
-        "2026-10-04",
-        [
-            "DSA: graphs (BFS/DFS/topo/union-find), backtracking (~25 problems)",
-            "First timed coding mock",
-            "DDIA: transactions, trouble with distributed systems, consistency & consensus",
-            "Glomers 4 (G-counter) + 5 (Kafka-style log) — Python",
-            "System design: 1 written + 1 timed-verbal per week",
-            "Applications out to warm-up tier",
-            "✅ 3-month checkpoint: minimum viable readiness",
-        ],
-    ),
-    (
-        "Month 4 — Interview simulation",
-        "2026-11-01",
-        [
-            "DSA: DP, intervals, greedy (~25 problems); weekly timed sets",
-            "DDIA: batch + stream processing (read efficiently)",
-            "Glomers 6 (transactions); backfill Go versions",
-            "Weekly design mocks; add AI-system design practice (RAG, semantic search, inference gateway)",
-            "Weekly 45-min AI-assisted build drill",
-            "FAANG applications + referrals out",
-            "Behavioral mock #1",
-        ],
-    ),
-    (
-        "Month 5 — Sharpening",
-        "2026-11-29",
-        [
-            "Re-solve every failed problem; company-tagged lists for live pipelines",
-            "2 design mocks/week; deep-dive weak spots",
-            "Read 3–4 public postmortems (AWS, Cloudflare, SRE book)",
-            "Glomers: performance-tune 3e + 5c in Go",
-            "All stories at 2–3 min spoken; behavioral mock #2",
-            "Interview retros after every real round",
-        ],
-    ),
-    (
-        "Month 6 — Execution",
-        "2027-01-03",
-        [
-            "Interview execution + spaced review — no new material",
-            "Company-specific tuning per scheduled onsite",
-            "Keep one Glomers/2brain thread alive for sanity",
-        ],
-    ),
-]
 
 # PROGRESS.md scoreboard → metrics (currents are the repo's real values: 0)
 METRICS = [
@@ -214,20 +131,29 @@ class Command(BaseCommand):
         journey = Journey.objects.create(user=user, title=JOURNEY_TITLE, narrative=NARRATIVE)
         journey.interests.set(interests)
 
-        for order, (title, date, children) in enumerate(MILESTONES, start=1):
-            parent = Milestone.objects.create(
-                user=user, journey=journey, title=title, order=order, target_date=date
+        plan = json.loads(FIXTURE.read_text())
+        n_nodes = 0
+
+        def mk(title, order, parent=None, date=None, url=""):
+            nonlocal n_nodes
+            n_nodes += 1
+            return Milestone.objects.create(
+                user=user, journey=journey, title=title, order=order,
+                parent=parent, target_date=date, url=url,
             )
-            for child_order, child in enumerate(children, start=1):
-                title_c, date_c = child if isinstance(child, tuple) else (child, None)
-                Milestone.objects.create(
-                    user=user,
-                    journey=journey,
-                    parent=parent,
-                    title=title_c,
-                    order=child_order,
-                    target_date=date_c,
-                )
+
+        for morder, month in enumerate(plan["months"], start=1):
+            mnode = mk(month["title"], morder, date=month["end"])
+            for worder, week in enumerate(month["weeks"], start=1):
+                wnode = mk(week["title"], worder, parent=mnode, date=week["date"])
+                for dorder, day in enumerate(week["days"], start=1):
+                    dnode = mk(day["title"], dorder, parent=wnode, date=day["date"])
+                    for torder, task in enumerate(day["tasks"], start=1):
+                        mk(task["title"], torder, parent=dnode,
+                           date=day["date"], url=task.get("url", ""))
+            for torder, t in enumerate(month["thematic"], start=100):
+                mk(t["title"], torder, parent=mnode)
+        self.stdout.write(f"milestone tree: {n_nodes} nodes")
         for name, target, unit in METRICS:
             Metric.objects.create(
                 user=user, journey=journey, name=name, target=target, unit=unit
@@ -241,7 +167,7 @@ class Command(BaseCommand):
 
         self.stdout.write(
             self.style.SUCCESS(
-                f"journey #{journey.id}: {len(MILESTONES)} milestones, "
+                f"journey #{journey.id}: {n_nodes} tree nodes, "
                 f"{len(METRICS)} metrics, {len(interests)} interests spanned"
             )
         )

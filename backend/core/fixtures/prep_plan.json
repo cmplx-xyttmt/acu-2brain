@@ -1,0 +1,2555 @@
+{
+ "source": "dist-sys-interview-prep/roadmap.html",
+ "months": [
+  {
+   "title": "Month 1 — Foundations",
+   "start": "2026-07-06",
+   "end": "2026-08-02",
+   "weeks": [
+    {
+     "title": "Week of Jul 6 – Jul 12",
+     "date": "2026-07-12",
+     "days": [
+      {
+       "title": "Mon Jul 6",
+       "date": "2026-07-06",
+       "tasks": [
+        {
+         "title": "Arrays & Hashing: Contains Duplicate",
+         "url": "https://leetcode.com/problems/contains-duplicate/"
+        },
+        {
+         "title": "Arrays & Hashing: Valid Anagram",
+         "url": "https://leetcode.com/problems/valid-anagram/"
+        },
+        {
+         "title": "Arrays & Hashing: Two Sum",
+         "url": "https://leetcode.com/problems/two-sum/"
+        }
+       ]
+      },
+      {
+       "title": "Tue Jul 7",
+       "date": "2026-07-07",
+       "tasks": [
+        {
+         "title": "DDIA Ch.1 — Trade-offs in Data Systems Architecture",
+         "url": ""
+        },
+        {
+         "title": "DDIA Ch.2 — Defining Nonfunctional Requirements",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Jul 8",
+       "date": "2026-07-08",
+       "tasks": [
+        {
+         "title": "Arrays & Hashing: Group Anagrams",
+         "url": "https://leetcode.com/problems/group-anagrams/"
+        },
+        {
+         "title": "Arrays & Hashing: Top K Frequent Elements",
+         "url": "https://leetcode.com/problems/top-k-frequent-elements/"
+        },
+        {
+         "title": "Arrays & Hashing: Encode and Decode Strings",
+         "url": "https://leetcode.com/problems/encode-and-decode-strings/"
+        }
+       ]
+      },
+      {
+       "title": "Thu Jul 9",
+       "date": "2026-07-09",
+       "tasks": [
+        {
+         "title": "Set up Maelstrom (document in glomers/README.md)",
+         "url": "https://github.com/jepsen-io/maelstrom"
+        },
+        {
+         "title": "Glomers 1 · Echo — Python",
+         "url": "https://fly.io/dist-sys/1/"
+        },
+        {
+         "title": "Glomers 1 · Echo — Go",
+         "url": "https://fly.io/dist-sys/1/"
+        },
+        {
+         "title": "Tour of Go (first half)",
+         "url": "https://go.dev/tour/"
+        }
+       ]
+      },
+      {
+       "title": "Fri Jul 10",
+       "date": "2026-07-10",
+       "tasks": [
+        {
+         "title": "Arrays & Hashing: Product of Array Except Self",
+         "url": "https://leetcode.com/problems/product-of-array-except-self/"
+        },
+        {
+         "title": "Arrays & Hashing: Valid Sudoku",
+         "url": "https://leetcode.com/problems/valid-sudoku/"
+        },
+        {
+         "title": "Arrays & Hashing: Longest Consecutive Sequence",
+         "url": "https://leetcode.com/problems/longest-consecutive-sequence/"
+        }
+       ]
+      },
+      {
+       "title": "Sat Jul 11",
+       "date": "2026-07-11",
+       "tasks": [
+        {
+         "title": "Design practice / Glomers overflow / exploration",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Sun Jul 12",
+       "date": "2026-07-12",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Week of Jul 13 – Jul 19",
+     "date": "2026-07-19",
+     "days": [
+      {
+       "title": "Mon Jul 13",
+       "date": "2026-07-13",
+       "tasks": [
+        {
+         "title": "Two Pointers: Valid Palindrome",
+         "url": "https://leetcode.com/problems/valid-palindrome/"
+        },
+        {
+         "title": "Two Pointers: Two Sum II",
+         "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"
+        },
+        {
+         "title": "Two Pointers: 3Sum",
+         "url": "https://leetcode.com/problems/3sum/"
+        }
+       ]
+      },
+      {
+       "title": "Tue Jul 14",
+       "date": "2026-07-14",
+       "tasks": [
+        {
+         "title": "DDIA Ch.3 — Data Models and Query Languages",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Jul 15",
+       "date": "2026-07-15",
+       "tasks": [
+        {
+         "title": "Two Pointers: Container With Most Water",
+         "url": "https://leetcode.com/problems/container-with-most-water/"
+        },
+        {
+         "title": "Two Pointers: Trapping Rain Water",
+         "url": "https://leetcode.com/problems/trapping-rain-water/"
+        },
+        {
+         "title": "Sliding Window: Best Time to Buy & Sell Stock",
+         "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+        }
+       ]
+      },
+      {
+       "title": "Thu Jul 16",
+       "date": "2026-07-16",
+       "tasks": [
+        {
+         "title": "Effective Go + Exercism exercises",
+         "url": "https://go.dev/tour/"
+        }
+       ]
+      },
+      {
+       "title": "Fri Jul 17",
+       "date": "2026-07-17",
+       "tasks": [
+        {
+         "title": "Sliding Window: Longest Substring Without Repeating Characters",
+         "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+        },
+        {
+         "title": "Sliding Window: Longest Repeating Character Replacement",
+         "url": "https://leetcode.com/problems/longest-repeating-character-replacement/"
+        }
+       ]
+      },
+      {
+       "title": "Sat Jul 18",
+       "date": "2026-07-18",
+       "tasks": [
+        {
+         "title": "Design practice / Glomers overflow / exploration",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Sun Jul 19",
+       "date": "2026-07-19",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Week of Jul 20 – Jul 26",
+     "date": "2026-07-26",
+     "days": [
+      {
+       "title": "Mon Jul 20",
+       "date": "2026-07-20",
+       "tasks": [
+        {
+         "title": "Sliding Window: Permutation in String",
+         "url": "https://leetcode.com/problems/permutation-in-string/"
+        },
+        {
+         "title": "Sliding Window: Minimum Window Substring",
+         "url": "https://leetcode.com/problems/minimum-window-substring/"
+        },
+        {
+         "title": "Sliding Window: Sliding Window Maximum",
+         "url": "https://leetcode.com/problems/sliding-window-maximum/"
+        },
+        {
+         "title": "Day 1 · Agents & vibe-coding fundamentals",
+         "url": "https://www.kaggle.com/competitions/5-day-ai-agents-intensive-vibecoding-course-with-google"
+        }
+       ]
+      },
+      {
+       "title": "Tue Jul 21",
+       "date": "2026-07-21",
+       "tasks": [
+        {
+         "title": "DDIA Ch.4 — Storage and Retrieval",
+         "url": ""
+        },
+        {
+         "title": "Day 2 · Agent tools & interoperability (APIs, A2A)",
+         "url": "https://www.kaggle.com/competitions/5-day-ai-agents-intensive-vibecoding-course-with-google"
+        }
+       ]
+      },
+      {
+       "title": "Wed Jul 22",
+       "date": "2026-07-22",
+       "tasks": [
+        {
+         "title": "Stack: Valid Parentheses",
+         "url": "https://leetcode.com/problems/valid-parentheses/"
+        },
+        {
+         "title": "Stack: Min Stack",
+         "url": "https://leetcode.com/problems/min-stack/"
+        },
+        {
+         "title": "Stack: Evaluate Reverse Polish Notation",
+         "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/"
+        },
+        {
+         "title": "Day 3 · Context engineering: sessions, skills, memory",
+         "url": "https://www.kaggle.com/competitions/5-day-ai-agents-intensive-vibecoding-course-with-google"
+        }
+       ]
+      },
+      {
+       "title": "Thu Jul 23",
+       "date": "2026-07-23",
+       "tasks": [
+        {
+         "title": "Glomers 2 · Unique ID Generation — Python",
+         "url": "https://fly.io/dist-sys/2/"
+        },
+        {
+         "title": "Glomers 2 · Unique ID Generation — Go",
+         "url": "https://fly.io/dist-sys/2/"
+        },
+        {
+         "title": "Day 4 · Agent quality & security (testing, guardrails)",
+         "url": "https://www.kaggle.com/competitions/5-day-ai-agents-intensive-vibecoding-course-with-google"
+        }
+       ]
+      },
+      {
+       "title": "Fri Jul 24",
+       "date": "2026-07-24",
+       "tasks": [
+        {
+         "title": "Stack: Generate Parentheses",
+         "url": "https://leetcode.com/problems/generate-parentheses/"
+        },
+        {
+         "title": "Stack: Daily Temperatures",
+         "url": "https://leetcode.com/problems/daily-temperatures/"
+        },
+        {
+         "title": "Stack: Car Fleet",
+         "url": "https://leetcode.com/problems/car-fleet/"
+        },
+        {
+         "title": "Day 5 · Prototype → production (deploy, observability)",
+         "url": "https://www.kaggle.com/competitions/5-day-ai-agents-intensive-vibecoding-course-with-google"
+        }
+       ]
+      },
+      {
+       "title": "Sat Jul 25",
+       "date": "2026-07-25",
+       "tasks": [
+        {
+         "title": "Design practice / Glomers overflow / exploration",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Sun Jul 26",
+       "date": "2026-07-26",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Week of Jul 27 – Aug 2",
+     "date": "2026-08-02",
+     "days": [
+      {
+       "title": "Mon Jul 27",
+       "date": "2026-07-27",
+       "tasks": [
+        {
+         "title": "Stack: Largest Rectangle in Histogram",
+         "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/"
+        },
+        {
+         "title": "Binary Search: Binary Search",
+         "url": "https://leetcode.com/problems/binary-search/"
+        },
+        {
+         "title": "Binary Search: Search a 2D Matrix",
+         "url": "https://leetcode.com/problems/search-a-2d-matrix/"
+        }
+       ]
+      },
+      {
+       "title": "Tue Jul 28",
+       "date": "2026-07-28",
+       "tasks": [
+        {
+         "title": "DDIA Ch.5 — Encoding and Evolution",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Jul 29",
+       "date": "2026-07-29",
+       "tasks": [
+        {
+         "title": "Binary Search: Koko Eating Bananas",
+         "url": "https://leetcode.com/problems/koko-eating-bananas/"
+        },
+        {
+         "title": "Binary Search: Find Minimum in Rotated Sorted Array",
+         "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/"
+        },
+        {
+         "title": "Binary Search: Search in Rotated Sorted Array",
+         "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/"
+        }
+       ]
+      },
+      {
+       "title": "Thu Jul 30",
+       "date": "2026-07-30",
+       "tasks": [
+        {
+         "title": "Go practice / Glomers overflow",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Fri Jul 31",
+       "date": "2026-07-31",
+       "tasks": [
+        {
+         "title": "Binary Search: Time Based Key-Value Store",
+         "url": "https://leetcode.com/problems/time-based-key-value-store/"
+        },
+        {
+         "title": "Binary Search: Median of Two Sorted Arrays",
+         "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/"
+        }
+       ]
+      },
+      {
+       "title": "Sat Aug 1",
+       "date": "2026-08-01",
+       "tasks": [
+        {
+         "title": "Design practice / Glomers overflow / exploration",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Sun Aug 2",
+       "date": "2026-08-02",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "thematic": [
+    {
+     "title": "Tour of Go + Effective Go"
+    },
+    {
+     "title": "~15 Exercism Go exercises (slices, maps, structs, errors)"
+    },
+    {
+     "title": "Course retro: change how I use Claude Code on this repo"
+    }
+   ]
+  },
+  {
+   "title": "Month 2 — Replication month",
+   "start": "2026-08-03",
+   "end": "2026-08-30",
+   "weeks": [
+    {
+     "title": "Week of Aug 3 – Aug 9",
+     "date": "2026-08-09",
+     "days": [
+      {
+       "title": "Mon Aug 3",
+       "date": "2026-08-03",
+       "tasks": [
+        {
+         "title": "Linked List: Reverse Linked List",
+         "url": "https://leetcode.com/problems/reverse-linked-list/"
+        },
+        {
+         "title": "Linked List: Merge Two Sorted Lists",
+         "url": "https://leetcode.com/problems/merge-two-sorted-lists/"
+        },
+        {
+         "title": "Linked List: Reorder List",
+         "url": "https://leetcode.com/problems/reorder-list/"
+        }
+       ]
+      },
+      {
+       "title": "Tue Aug 4",
+       "date": "2026-08-04",
+       "tasks": [
+        {
+         "title": "DDIA Ch.6 — Replication",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Aug 5",
+       "date": "2026-08-05",
+       "tasks": [
+        {
+         "title": "Linked List: Remove Nth Node From End of List",
+         "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/"
+        },
+        {
+         "title": "Linked List: Copy List with Random Pointer",
+         "url": "https://leetcode.com/problems/copy-list-with-random-pointer/"
+        },
+        {
+         "title": "Linked List: Add Two Numbers",
+         "url": "https://leetcode.com/problems/add-two-numbers/"
+        }
+       ]
+      },
+      {
+       "title": "Thu Aug 6",
+       "date": "2026-08-06",
+       "tasks": [
+        {
+         "title": "Glomers 3a · Broadcast (single-node) — Python",
+         "url": "https://fly.io/dist-sys/3a/"
+        },
+        {
+         "title": "Glomers 3a · Broadcast (single-node) — Go",
+         "url": "https://fly.io/dist-sys/3a/"
+        },
+        {
+         "title": "Glomers 3b · Multi-Node Broadcast — Python",
+         "url": "https://fly.io/dist-sys/3b/"
+        },
+        {
+         "title": "Glomers 3b · Multi-Node Broadcast — Go",
+         "url": "https://fly.io/dist-sys/3b/"
+        }
+       ]
+      },
+      {
+       "title": "Fri Aug 7",
+       "date": "2026-08-07",
+       "tasks": [
+        {
+         "title": "Linked List: Linked List Cycle",
+         "url": "https://leetcode.com/problems/linked-list-cycle/"
+        },
+        {
+         "title": "Linked List: Find the Duplicate Number",
+         "url": "https://leetcode.com/problems/find-the-duplicate-number/"
+        },
+        {
+         "title": "Linked List: LRU Cache",
+         "url": "https://leetcode.com/problems/lru-cache/"
+        }
+       ]
+      },
+      {
+       "title": "Sat Aug 8",
+       "date": "2026-08-08",
+       "tasks": [
+        {
+         "title": "Design: Distributed rate limiter",
+         "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns"
+        }
+       ]
+      },
+      {
+       "title": "Sun Aug 9",
+       "date": "2026-08-09",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Week of Aug 10 – Aug 16",
+     "date": "2026-08-16",
+     "days": [
+      {
+       "title": "Mon Aug 10",
+       "date": "2026-08-10",
+       "tasks": [
+        {
+         "title": "Linked List: Merge K Sorted Lists",
+         "url": "https://leetcode.com/problems/merge-k-sorted-lists/"
+        },
+        {
+         "title": "Linked List: Reverse Nodes in K-Group",
+         "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/"
+        },
+        {
+         "title": "Trees: Invert Binary Tree",
+         "url": "https://leetcode.com/problems/invert-binary-tree/"
+        }
+       ]
+      },
+      {
+       "title": "Tue Aug 11",
+       "date": "2026-08-11",
+       "tasks": [
+        {
+         "title": "DDIA: continue / review notes",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Aug 12",
+       "date": "2026-08-12",
+       "tasks": [
+        {
+         "title": "Trees: Maximum Depth of Binary Tree",
+         "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/"
+        },
+        {
+         "title": "Trees: Diameter of Binary Tree",
+         "url": "https://leetcode.com/problems/diameter-of-binary-tree/"
+        },
+        {
+         "title": "Trees: Balanced Binary Tree",
+         "url": "https://leetcode.com/problems/balanced-binary-tree/"
+        }
+       ]
+      },
+      {
+       "title": "Thu Aug 13",
+       "date": "2026-08-13",
+       "tasks": [
+        {
+         "title": "Glomers 3c · Fault-Tolerant Broadcast — Python",
+         "url": "https://fly.io/dist-sys/3c/"
+        },
+        {
+         "title": "Glomers 3c · Fault-Tolerant Broadcast — Go",
+         "url": "https://fly.io/dist-sys/3c/"
+        }
+       ]
+      },
+      {
+       "title": "Fri Aug 14",
+       "date": "2026-08-14",
+       "tasks": [
+        {
+         "title": "Trees: Same Tree",
+         "url": "https://leetcode.com/problems/same-tree/"
+        },
+        {
+         "title": "Trees: Subtree of Another Tree",
+         "url": "https://leetcode.com/problems/subtree-of-another-tree/"
+        },
+        {
+         "title": "Trees: Lowest Common Ancestor of a BST",
+         "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/"
+        }
+       ]
+      },
+      {
+       "title": "Sat Aug 15",
+       "date": "2026-08-15",
+       "tasks": [
+        {
+         "title": "Design practice / Glomers overflow / exploration",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Sun Aug 16",
+       "date": "2026-08-16",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Week of Aug 17 – Aug 23",
+     "date": "2026-08-23",
+     "days": [
+      {
+       "title": "Mon Aug 17",
+       "date": "2026-08-17",
+       "tasks": [
+        {
+         "title": "Trees: Binary Tree Level Order Traversal",
+         "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/"
+        },
+        {
+         "title": "Trees: Binary Tree Right Side View",
+         "url": "https://leetcode.com/problems/binary-tree-right-side-view/"
+        },
+        {
+         "title": "Trees: Count Good Nodes in Binary Tree",
+         "url": "https://leetcode.com/problems/count-good-nodes-in-binary-tree/"
+        }
+       ]
+      },
+      {
+       "title": "Tue Aug 18",
+       "date": "2026-08-18",
+       "tasks": [
+        {
+         "title": "DDIA Ch.7 — Sharding",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Aug 19",
+       "date": "2026-08-19",
+       "tasks": [
+        {
+         "title": "Trees: Validate Binary Search Tree",
+         "url": "https://leetcode.com/problems/validate-binary-search-tree/"
+        },
+        {
+         "title": "Trees: Kth Smallest Element in a BST",
+         "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/"
+        },
+        {
+         "title": "Trees: Construct Binary Tree from Preorder & Inorder",
+         "url": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/"
+        }
+       ]
+      },
+      {
+       "title": "Thu Aug 20",
+       "date": "2026-08-20",
+       "tasks": [
+        {
+         "title": "Glomers 3d · Efficient Broadcast I — Python",
+         "url": "https://fly.io/dist-sys/3d/"
+        },
+        {
+         "title": "Glomers 3d · Efficient Broadcast I — Go",
+         "url": "https://fly.io/dist-sys/3d/"
+        }
+       ]
+      },
+      {
+       "title": "Fri Aug 21",
+       "date": "2026-08-21",
+       "tasks": [
+        {
+         "title": "Trees: Binary Tree Maximum Path Sum",
+         "url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/"
+        },
+        {
+         "title": "Trees: Serialize and Deserialize Binary Tree",
+         "url": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/"
+        },
+        {
+         "title": "Tries: Implement Trie (Prefix Tree)",
+         "url": "https://leetcode.com/problems/implement-trie-prefix-tree/"
+        }
+       ]
+      },
+      {
+       "title": "Sat Aug 22",
+       "date": "2026-08-22",
+       "tasks": [
+        {
+         "title": "Design: URL shortener (Bitly)",
+         "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns"
+        }
+       ]
+      },
+      {
+       "title": "Sun Aug 23",
+       "date": "2026-08-23",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Week of Aug 24 – Aug 30",
+     "date": "2026-08-30",
+     "days": [
+      {
+       "title": "Mon Aug 24",
+       "date": "2026-08-24",
+       "tasks": [
+        {
+         "title": "Tries: Design Add and Search Words",
+         "url": "https://leetcode.com/problems/design-add-and-search-words-data-structure/"
+        },
+        {
+         "title": "Tries: Word Search II",
+         "url": "https://leetcode.com/problems/word-search-ii/"
+        },
+        {
+         "title": "Heap / Priority Queue: Kth Largest Element in a Stream",
+         "url": "https://leetcode.com/problems/kth-largest-element-in-a-stream/"
+        }
+       ]
+      },
+      {
+       "title": "Tue Aug 25",
+       "date": "2026-08-25",
+       "tasks": [
+        {
+         "title": "DDIA: continue / review notes",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Aug 26",
+       "date": "2026-08-26",
+       "tasks": [
+        {
+         "title": "Heap / Priority Queue: Last Stone Weight",
+         "url": "https://leetcode.com/problems/last-stone-weight/"
+        },
+        {
+         "title": "Heap / Priority Queue: K Closest Points to Origin",
+         "url": "https://leetcode.com/problems/k-closest-points-to-origin/"
+        },
+        {
+         "title": "Heap / Priority Queue: Kth Largest Element in an Array",
+         "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/"
+        }
+       ]
+      },
+      {
+       "title": "Thu Aug 27",
+       "date": "2026-08-27",
+       "tasks": [
+        {
+         "title": "Glomers 3e · Efficient Broadcast II — Python",
+         "url": "https://fly.io/dist-sys/3e/"
+        },
+        {
+         "title": "Glomers 3e · Efficient Broadcast II — Go",
+         "url": "https://fly.io/dist-sys/3e/"
+        }
+       ]
+      },
+      {
+       "title": "Fri Aug 28",
+       "date": "2026-08-28",
+       "tasks": [
+        {
+         "title": "Heap / Priority Queue: Task Scheduler",
+         "url": "https://leetcode.com/problems/task-scheduler/"
+        },
+        {
+         "title": "Heap / Priority Queue: Design Twitter",
+         "url": "https://leetcode.com/problems/design-twitter/"
+        },
+        {
+         "title": "Heap / Priority Queue: Find Median from Data Stream",
+         "url": "https://leetcode.com/problems/find-median-from-data-stream/"
+        }
+       ]
+      },
+      {
+       "title": "Sat Aug 29",
+       "date": "2026-08-29",
+       "tasks": [
+        {
+         "title": "Design practice / Glomers overflow / exploration",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Sun Aug 30",
+       "date": "2026-08-30",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "thematic": [
+    {
+     "title": "Learn the 4-step design framework (Hello Interview)"
+    },
+    {
+     "title": "Story bank: 8 stories drafted, gaps identified"
+    },
+    {
+     "title": "Resume + LinkedIn updated; referral list drafted (Andela alumni!)"
+    }
+   ]
+  },
+  {
+   "title": "Month 3 — Transactions & consistency · START APPLYING",
+   "start": "2026-08-31",
+   "end": "2026-10-04",
+   "weeks": [
+    {
+     "title": "Week of Aug 31 – Sep 6",
+     "date": "2026-09-06",
+     "days": [
+      {
+       "title": "Mon Aug 31",
+       "date": "2026-08-31",
+       "tasks": [
+        {
+         "title": "Graphs: Number of Islands",
+         "url": "https://leetcode.com/problems/number-of-islands/"
+        },
+        {
+         "title": "Graphs: Clone Graph",
+         "url": "https://leetcode.com/problems/clone-graph/"
+        }
+       ]
+      },
+      {
+       "title": "Tue Sep 1",
+       "date": "2026-09-01",
+       "tasks": [
+        {
+         "title": "DDIA Ch.8 — Transactions",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Sep 2",
+       "date": "2026-09-02",
+       "tasks": [
+        {
+         "title": "Graphs: Max Area of Island",
+         "url": "https://leetcode.com/problems/max-area-of-island/"
+        },
+        {
+         "title": "Graphs: Pacific Atlantic Water Flow",
+         "url": "https://leetcode.com/problems/pacific-atlantic-water-flow/"
+        }
+       ]
+      },
+      {
+       "title": "Thu Sep 3",
+       "date": "2026-09-03",
+       "tasks": [
+        {
+         "title": "Glomers 4 · Grow-Only Counter (CRDT) — Python",
+         "url": "https://fly.io/dist-sys/4/"
+        },
+        {
+         "title": "Glomers 4 · Grow-Only Counter (CRDT) — Go",
+         "url": "https://fly.io/dist-sys/4/"
+        }
+       ]
+      },
+      {
+       "title": "Fri Sep 4",
+       "date": "2026-09-04",
+       "tasks": [
+        {
+         "title": "Graphs: Surrounded Regions",
+         "url": "https://leetcode.com/problems/surrounded-regions/"
+        },
+        {
+         "title": "Graphs: Rotting Oranges",
+         "url": "https://leetcode.com/problems/rotting-oranges/"
+        }
+       ]
+      },
+      {
+       "title": "Sat Sep 5",
+       "date": "2026-09-05",
+       "tasks": [
+        {
+         "title": "Design: Chat system (WhatsApp-lite)",
+         "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns"
+        }
+       ]
+      },
+      {
+       "title": "Sun Sep 6",
+       "date": "2026-09-06",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Week of Sep 7 – Sep 13",
+     "date": "2026-09-13",
+     "days": [
+      {
+       "title": "Mon Sep 7",
+       "date": "2026-09-07",
+       "tasks": [
+        {
+         "title": "Graphs: Walls and Gates",
+         "url": "https://leetcode.com/problems/walls-and-gates/"
+        },
+        {
+         "title": "Graphs: Course Schedule",
+         "url": "https://leetcode.com/problems/course-schedule/"
+        }
+       ]
+      },
+      {
+       "title": "Tue Sep 8",
+       "date": "2026-09-08",
+       "tasks": [
+        {
+         "title": "DDIA Ch.9 — The Trouble with Distributed Systems",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Sep 9",
+       "date": "2026-09-09",
+       "tasks": [
+        {
+         "title": "Graphs: Course Schedule II",
+         "url": "https://leetcode.com/problems/course-schedule-ii/"
+        },
+        {
+         "title": "Graphs: Redundant Connection",
+         "url": "https://leetcode.com/problems/redundant-connection/"
+        }
+       ]
+      },
+      {
+       "title": "Thu Sep 10",
+       "date": "2026-09-10",
+       "tasks": [
+        {
+         "title": "Glomers 5a · Kafka-Style Log (single-node) — Python",
+         "url": "https://fly.io/dist-sys/5a/"
+        },
+        {
+         "title": "Glomers 5a · Kafka-Style Log (single-node) — Go",
+         "url": "https://fly.io/dist-sys/5a/"
+        }
+       ]
+      },
+      {
+       "title": "Fri Sep 11",
+       "date": "2026-09-11",
+       "tasks": [
+        {
+         "title": "Graphs: Number of Connected Components",
+         "url": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/"
+        },
+        {
+         "title": "Graphs: Graph Valid Tree",
+         "url": "https://leetcode.com/problems/graph-valid-tree/"
+        }
+       ]
+      },
+      {
+       "title": "Sat Sep 12",
+       "date": "2026-09-12",
+       "tasks": [
+        {
+         "title": "Design: Ride-hailing backend (Uber-lite, geospatial)",
+         "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns"
+        }
+       ]
+      },
+      {
+       "title": "Sun Sep 13",
+       "date": "2026-09-13",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Week of Sep 14 – Sep 20",
+     "date": "2026-09-20",
+     "days": [
+      {
+       "title": "Mon Sep 14",
+       "date": "2026-09-14",
+       "tasks": [
+        {
+         "title": "Graphs: Word Ladder",
+         "url": "https://leetcode.com/problems/word-ladder/"
+        },
+        {
+         "title": "Advanced Graphs: Reconstruct Itinerary",
+         "url": "https://leetcode.com/problems/reconstruct-itinerary/"
+        }
+       ]
+      },
+      {
+       "title": "Tue Sep 15",
+       "date": "2026-09-15",
+       "tasks": [
+        {
+         "title": "DDIA: continue / review notes",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Sep 16",
+       "date": "2026-09-16",
+       "tasks": [
+        {
+         "title": "Advanced Graphs: Min Cost to Connect All Points",
+         "url": "https://leetcode.com/problems/min-cost-to-connect-all-points/"
+        },
+        {
+         "title": "Advanced Graphs: Network Delay Time",
+         "url": "https://leetcode.com/problems/network-delay-time/"
+        }
+       ]
+      },
+      {
+       "title": "Thu Sep 17",
+       "date": "2026-09-17",
+       "tasks": [
+        {
+         "title": "Glomers 5b · Multi-Node Kafka-Style Log — Python",
+         "url": "https://fly.io/dist-sys/5b/"
+        },
+        {
+         "title": "Glomers 5b · Multi-Node Kafka-Style Log — Go",
+         "url": "https://fly.io/dist-sys/5b/"
+        }
+       ]
+      },
+      {
+       "title": "Fri Sep 18",
+       "date": "2026-09-18",
+       "tasks": [
+        {
+         "title": "Advanced Graphs: Swim in Rising Water",
+         "url": "https://leetcode.com/problems/swim-in-rising-water/"
+        }
+       ]
+      },
+      {
+       "title": "Sat Sep 19",
+       "date": "2026-09-19",
+       "tasks": [
+        {
+         "title": "Design: Financial ledger",
+         "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns"
+        }
+       ]
+      },
+      {
+       "title": "Sun Sep 20",
+       "date": "2026-09-20",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Week of Sep 21 – Sep 27",
+     "date": "2026-09-27",
+     "days": [
+      {
+       "title": "Mon Sep 21",
+       "date": "2026-09-21",
+       "tasks": [
+        {
+         "title": "Advanced Graphs: Alien Dictionary",
+         "url": "https://leetcode.com/problems/alien-dictionary/"
+        },
+        {
+         "title": "Advanced Graphs: Cheapest Flights Within K Stops",
+         "url": "https://leetcode.com/problems/cheapest-flights-within-k-stops/"
+        }
+       ]
+      },
+      {
+       "title": "Tue Sep 22",
+       "date": "2026-09-22",
+       "tasks": [
+        {
+         "title": "DDIA Ch.10 — Consistency and Consensus",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Sep 23",
+       "date": "2026-09-23",
+       "tasks": [
+        {
+         "title": "Backtracking: Subsets",
+         "url": "https://leetcode.com/problems/subsets/"
+        },
+        {
+         "title": "Backtracking: Combination Sum",
+         "url": "https://leetcode.com/problems/combination-sum/"
+        }
+       ]
+      },
+      {
+       "title": "Thu Sep 24",
+       "date": "2026-09-24",
+       "tasks": [
+        {
+         "title": "Glomers 5c · Efficient Kafka-Style Log — Python",
+         "url": "https://fly.io/dist-sys/5c/"
+        },
+        {
+         "title": "Glomers 5c · Efficient Kafka-Style Log — Go",
+         "url": "https://fly.io/dist-sys/5c/"
+        }
+       ]
+      },
+      {
+       "title": "Fri Sep 25",
+       "date": "2026-09-25",
+       "tasks": [
+        {
+         "title": "Backtracking: Permutations",
+         "url": "https://leetcode.com/problems/permutations/"
+        },
+        {
+         "title": "Backtracking: Subsets II",
+         "url": "https://leetcode.com/problems/subsets-ii/"
+        }
+       ]
+      },
+      {
+       "title": "Sat Sep 26",
+       "date": "2026-09-26",
+       "tasks": [
+        {
+         "title": "Design: News feed / timeline",
+         "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns"
+        }
+       ]
+      },
+      {
+       "title": "Sun Sep 27",
+       "date": "2026-09-27",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Week of Sep 28 – Oct 4",
+     "date": "2026-10-04",
+     "days": [
+      {
+       "title": "Mon Sep 28",
+       "date": "2026-09-28",
+       "tasks": [
+        {
+         "title": "Backtracking: Combination Sum II",
+         "url": "https://leetcode.com/problems/combination-sum-ii/"
+        },
+        {
+         "title": "Backtracking: Word Search",
+         "url": "https://leetcode.com/problems/word-search/"
+        }
+       ]
+      },
+      {
+       "title": "Tue Sep 29",
+       "date": "2026-09-29",
+       "tasks": [
+        {
+         "title": "DDIA: continue / review notes",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Sep 30",
+       "date": "2026-09-30",
+       "tasks": [
+        {
+         "title": "Backtracking: Palindrome Partitioning",
+         "url": "https://leetcode.com/problems/palindrome-partitioning/"
+        },
+        {
+         "title": "Backtracking: Letter Combinations of a Phone Number",
+         "url": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/"
+        }
+       ]
+      },
+      {
+       "title": "Thu Oct 1",
+       "date": "2026-10-01",
+       "tasks": [
+        {
+         "title": "Go practice / Glomers overflow",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Fri Oct 2",
+       "date": "2026-10-02",
+       "tasks": [
+        {
+         "title": "Backtracking: N-Queens",
+         "url": "https://leetcode.com/problems/n-queens/"
+        }
+       ]
+      },
+      {
+       "title": "Sat Oct 3",
+       "date": "2026-10-03",
+       "tasks": [
+        {
+         "title": "Coding mock #1",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Sun Oct 4",
+       "date": "2026-10-04",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "thematic": [
+    {
+     "title": "Warm-up tier applications out (5+)"
+    },
+    {
+     "title": "2brain Phase 0 shipped — prep notes captured in it daily"
+    },
+    {
+     "title": "✅ 3-month checkpoint review: mediums ≤25min? coherent 40-min design?"
+    }
+   ]
+  },
+  {
+   "title": "Month 4 — Interview simulation",
+   "start": "2026-10-05",
+   "end": "2026-11-01",
+   "weeks": [
+    {
+     "title": "Week of Oct 5 – Oct 11",
+     "date": "2026-10-11",
+     "days": [
+      {
+       "title": "Mon Oct 5",
+       "date": "2026-10-05",
+       "tasks": [
+        {
+         "title": "1-D Dynamic Programming: Climbing Stairs",
+         "url": "https://leetcode.com/problems/climbing-stairs/"
+        },
+        {
+         "title": "1-D Dynamic Programming: Min Cost Climbing Stairs",
+         "url": "https://leetcode.com/problems/min-cost-climbing-stairs/"
+        },
+        {
+         "title": "1-D Dynamic Programming: House Robber",
+         "url": "https://leetcode.com/problems/house-robber/"
+        },
+        {
+         "title": "1-D Dynamic Programming: House Robber II",
+         "url": "https://leetcode.com/problems/house-robber-ii/"
+        }
+       ]
+      },
+      {
+       "title": "Tue Oct 6",
+       "date": "2026-10-06",
+       "tasks": [
+        {
+         "title": "DDIA Ch.11 — Batch Processing",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Oct 7",
+       "date": "2026-10-07",
+       "tasks": [
+        {
+         "title": "1-D Dynamic Programming: Longest Palindromic Substring",
+         "url": "https://leetcode.com/problems/longest-palindromic-substring/"
+        },
+        {
+         "title": "1-D Dynamic Programming: Palindromic Substrings",
+         "url": "https://leetcode.com/problems/palindromic-substrings/"
+        },
+        {
+         "title": "1-D Dynamic Programming: Decode Ways",
+         "url": "https://leetcode.com/problems/decode-ways/"
+        }
+       ]
+      },
+      {
+       "title": "Thu Oct 8",
+       "date": "2026-10-08",
+       "tasks": [
+        {
+         "title": "Glomers 6a · Totally-Available Transactions — Python",
+         "url": "https://fly.io/dist-sys/6a/"
+        },
+        {
+         "title": "Glomers 6a · Totally-Available Transactions — Go",
+         "url": "https://fly.io/dist-sys/6a/"
+        }
+       ]
+      },
+      {
+       "title": "Fri Oct 9",
+       "date": "2026-10-09",
+       "tasks": [
+        {
+         "title": "1-D Dynamic Programming: Coin Change",
+         "url": "https://leetcode.com/problems/coin-change/"
+        },
+        {
+         "title": "1-D Dynamic Programming: Maximum Product Subarray",
+         "url": "https://leetcode.com/problems/maximum-product-subarray/"
+        },
+        {
+         "title": "1-D Dynamic Programming: Word Break",
+         "url": "https://leetcode.com/problems/word-break/"
+        }
+       ]
+      },
+      {
+       "title": "Sat Oct 10",
+       "date": "2026-10-10",
+       "tasks": [
+        {
+         "title": "Design: RAG pipeline (your home turf)",
+         "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns"
+        },
+        {
+         "title": "Design: Semantic search service (embeddings + vector DB)",
+         "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns"
+        },
+        {
+         "title": "Design: LLM inference gateway (routing, caching, cost)",
+         "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns"
+        }
+       ]
+      },
+      {
+       "title": "Sun Oct 11",
+       "date": "2026-10-11",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Week of Oct 12 – Oct 18",
+     "date": "2026-10-18",
+     "days": [
+      {
+       "title": "Mon Oct 12",
+       "date": "2026-10-12",
+       "tasks": [
+        {
+         "title": "1-D Dynamic Programming: Longest Increasing Subsequence",
+         "url": "https://leetcode.com/problems/longest-increasing-subsequence/"
+        },
+        {
+         "title": "1-D Dynamic Programming: Partition Equal Subset Sum",
+         "url": "https://leetcode.com/problems/partition-equal-subset-sum/"
+        },
+        {
+         "title": "2-D Dynamic Programming: Unique Paths",
+         "url": "https://leetcode.com/problems/unique-paths/"
+        }
+       ]
+      },
+      {
+       "title": "Tue Oct 13",
+       "date": "2026-10-13",
+       "tasks": [
+        {
+         "title": "DDIA: continue / review notes",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Oct 14",
+       "date": "2026-10-14",
+       "tasks": [
+        {
+         "title": "2-D Dynamic Programming: Longest Common Subsequence",
+         "url": "https://leetcode.com/problems/longest-common-subsequence/"
+        },
+        {
+         "title": "2-D Dynamic Programming: Buy & Sell Stock with Cooldown",
+         "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/"
+        },
+        {
+         "title": "2-D Dynamic Programming: Coin Change II",
+         "url": "https://leetcode.com/problems/coin-change-ii/"
+        }
+       ]
+      },
+      {
+       "title": "Thu Oct 15",
+       "date": "2026-10-15",
+       "tasks": [
+        {
+         "title": "Glomers 6b · TA Transactions: Read Uncommitted — Python",
+         "url": "https://fly.io/dist-sys/6b/"
+        },
+        {
+         "title": "Glomers 6b · TA Transactions: Read Uncommitted — Go",
+         "url": "https://fly.io/dist-sys/6b/"
+        }
+       ]
+      },
+      {
+       "title": "Fri Oct 16",
+       "date": "2026-10-16",
+       "tasks": [
+        {
+         "title": "2-D Dynamic Programming: Target Sum",
+         "url": "https://leetcode.com/problems/target-sum/"
+        },
+        {
+         "title": "2-D Dynamic Programming: Interleaving String",
+         "url": "https://leetcode.com/problems/interleaving-string/"
+        },
+        {
+         "title": "2-D Dynamic Programming: Longest Increasing Path in a Matrix",
+         "url": "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/"
+        }
+       ]
+      },
+      {
+       "title": "Sat Oct 17",
+       "date": "2026-10-17",
+       "tasks": [
+        {
+         "title": "Design: Web crawler or Top-K leaderboard",
+         "url": "https://www.hellointerview.com/learn/system-design/problem-breakdowns"
+        },
+        {
+         "title": "Design mock #1",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Sun Oct 18",
+       "date": "2026-10-18",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Week of Oct 19 – Oct 25",
+     "date": "2026-10-25",
+     "days": [
+      {
+       "title": "Mon Oct 19",
+       "date": "2026-10-19",
+       "tasks": [
+        {
+         "title": "2-D Dynamic Programming: Distinct Subsequences",
+         "url": "https://leetcode.com/problems/distinct-subsequences/"
+        },
+        {
+         "title": "2-D Dynamic Programming: Edit Distance",
+         "url": "https://leetcode.com/problems/edit-distance/"
+        },
+        {
+         "title": "2-D Dynamic Programming: Burst Balloons",
+         "url": "https://leetcode.com/problems/burst-balloons/"
+        }
+       ]
+      },
+      {
+       "title": "Tue Oct 20",
+       "date": "2026-10-20",
+       "tasks": [
+        {
+         "title": "DDIA Ch.12 — Stream Processing & Derived Data",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Oct 21",
+       "date": "2026-10-21",
+       "tasks": [
+        {
+         "title": "2-D Dynamic Programming: Regular Expression Matching",
+         "url": "https://leetcode.com/problems/regular-expression-matching/"
+        },
+        {
+         "title": "Greedy: Maximum Subarray",
+         "url": "https://leetcode.com/problems/maximum-subarray/"
+        },
+        {
+         "title": "Greedy: Jump Game",
+         "url": "https://leetcode.com/problems/jump-game/"
+        }
+       ]
+      },
+      {
+       "title": "Thu Oct 22",
+       "date": "2026-10-22",
+       "tasks": [
+        {
+         "title": "Glomers 6c · TA Transactions: Read Committed — Python",
+         "url": "https://fly.io/dist-sys/6c/"
+        },
+        {
+         "title": "Glomers 6c · TA Transactions: Read Committed — Go",
+         "url": "https://fly.io/dist-sys/6c/"
+        }
+       ]
+      },
+      {
+       "title": "Fri Oct 23",
+       "date": "2026-10-23",
+       "tasks": [
+        {
+         "title": "Greedy: Jump Game II",
+         "url": "https://leetcode.com/problems/jump-game-ii/"
+        },
+        {
+         "title": "Greedy: Gas Station",
+         "url": "https://leetcode.com/problems/gas-station/"
+        },
+        {
+         "title": "Greedy: Hand of Straights",
+         "url": "https://leetcode.com/problems/hand-of-straights/"
+        }
+       ]
+      },
+      {
+       "title": "Sat Oct 24",
+       "date": "2026-10-24",
+       "tasks": [
+        {
+         "title": "Design mock #2",
+         "url": ""
+        },
+        {
+         "title": "Design mock #3",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Sun Oct 25",
+       "date": "2026-10-25",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Week of Oct 26 – Nov 1",
+     "date": "2026-11-01",
+     "days": [
+      {
+       "title": "Mon Oct 26",
+       "date": "2026-10-26",
+       "tasks": [
+        {
+         "title": "Greedy: Merge Triplets to Form Target",
+         "url": "https://leetcode.com/problems/merge-triplets-to-form-target-triplet/"
+        },
+        {
+         "title": "Greedy: Partition Labels",
+         "url": "https://leetcode.com/problems/partition-labels/"
+        },
+        {
+         "title": "Greedy: Valid Parenthesis String",
+         "url": "https://leetcode.com/problems/valid-parenthesis-string/"
+        }
+       ]
+      },
+      {
+       "title": "Tue Oct 27",
+       "date": "2026-10-27",
+       "tasks": [
+        {
+         "title": "DDIA: continue / review notes",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Oct 28",
+       "date": "2026-10-28",
+       "tasks": [
+        {
+         "title": "Intervals: Insert Interval",
+         "url": "https://leetcode.com/problems/insert-interval/"
+        },
+        {
+         "title": "Intervals: Merge Intervals",
+         "url": "https://leetcode.com/problems/merge-intervals/"
+        },
+        {
+         "title": "Intervals: Non-overlapping Intervals",
+         "url": "https://leetcode.com/problems/non-overlapping-intervals/"
+        }
+       ]
+      },
+      {
+       "title": "Thu Oct 29",
+       "date": "2026-10-29",
+       "tasks": [
+        {
+         "title": "Go practice / Glomers overflow",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Fri Oct 30",
+       "date": "2026-10-30",
+       "tasks": [
+        {
+         "title": "Intervals: Meeting Rooms",
+         "url": "https://leetcode.com/problems/meeting-rooms/"
+        },
+        {
+         "title": "Intervals: Meeting Rooms II",
+         "url": "https://leetcode.com/problems/meeting-rooms-ii/"
+        },
+        {
+         "title": "Intervals: Minimum Interval to Include Each Query",
+         "url": "https://leetcode.com/problems/minimum-interval-to-include-each-query/"
+        }
+       ]
+      },
+      {
+       "title": "Sat Oct 31",
+       "date": "2026-10-31",
+       "tasks": [
+        {
+         "title": "Design mock #4",
+         "url": ""
+        },
+        {
+         "title": "Behavioral mock #1",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Sun Nov 1",
+       "date": "2026-11-01",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "thematic": [
+    {
+     "title": "Backfill Go versions (1–3 complete + one of 4/5/6)"
+    },
+    {
+     "title": "Weekly 45-min AI-assisted build drills"
+    },
+    {
+     "title": "FAANG applications + referrals out"
+    }
+   ]
+  },
+  {
+   "title": "Month 5 — Sharpening",
+   "start": "2026-11-02",
+   "end": "2026-11-29",
+   "weeks": [
+    {
+     "title": "Week of Nov 2 – Nov 8",
+     "date": "2026-11-08",
+     "days": [
+      {
+       "title": "Mon Nov 2",
+       "date": "2026-11-02",
+       "tasks": [
+        {
+         "title": "Math & Geometry: Rotate Image",
+         "url": "https://leetcode.com/problems/rotate-image/"
+        },
+        {
+         "title": "Math & Geometry: Spiral Matrix",
+         "url": "https://leetcode.com/problems/spiral-matrix/"
+        }
+       ]
+      },
+      {
+       "title": "Tue Nov 3",
+       "date": "2026-11-03",
+       "tasks": [
+        {
+         "title": "DDIA: continue / review notes",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Nov 4",
+       "date": "2026-11-04",
+       "tasks": [
+        {
+         "title": "Math & Geometry: Set Matrix Zeroes",
+         "url": "https://leetcode.com/problems/set-matrix-zeroes/"
+        }
+       ]
+      },
+      {
+       "title": "Thu Nov 5",
+       "date": "2026-11-05",
+       "tasks": [
+        {
+         "title": "Go practice / Glomers overflow",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Fri Nov 6",
+       "date": "2026-11-06",
+       "tasks": [
+        {
+         "title": "Math & Geometry: Happy Number",
+         "url": "https://leetcode.com/problems/happy-number/"
+        }
+       ]
+      },
+      {
+       "title": "Sat Nov 7",
+       "date": "2026-11-07",
+       "tasks": [
+        {
+         "title": "Design mock #5",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Sun Nov 8",
+       "date": "2026-11-08",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Week of Nov 9 – Nov 15",
+     "date": "2026-11-15",
+     "days": [
+      {
+       "title": "Mon Nov 9",
+       "date": "2026-11-09",
+       "tasks": [
+        {
+         "title": "Math & Geometry: Plus One",
+         "url": "https://leetcode.com/problems/plus-one/"
+        },
+        {
+         "title": "Math & Geometry: Pow(x, n)",
+         "url": "https://leetcode.com/problems/powx-n/"
+        }
+       ]
+      },
+      {
+       "title": "Tue Nov 10",
+       "date": "2026-11-10",
+       "tasks": [
+        {
+         "title": "DDIA: continue / review notes",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Nov 11",
+       "date": "2026-11-11",
+       "tasks": [
+        {
+         "title": "Math & Geometry: Multiply Strings",
+         "url": "https://leetcode.com/problems/multiply-strings/"
+        }
+       ]
+      },
+      {
+       "title": "Thu Nov 12",
+       "date": "2026-11-12",
+       "tasks": [
+        {
+         "title": "Go practice / Glomers overflow",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Fri Nov 13",
+       "date": "2026-11-13",
+       "tasks": [
+        {
+         "title": "Math & Geometry: Detect Squares",
+         "url": "https://leetcode.com/problems/detect-squares/"
+        }
+       ]
+      },
+      {
+       "title": "Sat Nov 14",
+       "date": "2026-11-14",
+       "tasks": [
+        {
+         "title": "Design mock #6",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Sun Nov 15",
+       "date": "2026-11-15",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Week of Nov 16 – Nov 22",
+     "date": "2026-11-22",
+     "days": [
+      {
+       "title": "Mon Nov 16",
+       "date": "2026-11-16",
+       "tasks": [
+        {
+         "title": "Bit Manipulation: Single Number",
+         "url": "https://leetcode.com/problems/single-number/"
+        },
+        {
+         "title": "Bit Manipulation: Number of 1 Bits",
+         "url": "https://leetcode.com/problems/number-of-1-bits/"
+        }
+       ]
+      },
+      {
+       "title": "Tue Nov 17",
+       "date": "2026-11-17",
+       "tasks": [
+        {
+         "title": "DDIA: continue / review notes",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Nov 18",
+       "date": "2026-11-18",
+       "tasks": [
+        {
+         "title": "Bit Manipulation: Counting Bits",
+         "url": "https://leetcode.com/problems/counting-bits/"
+        }
+       ]
+      },
+      {
+       "title": "Thu Nov 19",
+       "date": "2026-11-19",
+       "tasks": [
+        {
+         "title": "Go practice / Glomers overflow",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Fri Nov 20",
+       "date": "2026-11-20",
+       "tasks": [
+        {
+         "title": "Bit Manipulation: Reverse Bits",
+         "url": "https://leetcode.com/problems/reverse-bits/"
+        }
+       ]
+      },
+      {
+       "title": "Sat Nov 21",
+       "date": "2026-11-21",
+       "tasks": [
+        {
+         "title": "Behavioral mock #2",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Sun Nov 22",
+       "date": "2026-11-22",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Week of Nov 23 – Nov 29",
+     "date": "2026-11-29",
+     "days": [
+      {
+       "title": "Mon Nov 23",
+       "date": "2026-11-23",
+       "tasks": [
+        {
+         "title": "Bit Manipulation: Missing Number",
+         "url": "https://leetcode.com/problems/missing-number/"
+        }
+       ]
+      },
+      {
+       "title": "Tue Nov 24",
+       "date": "2026-11-24",
+       "tasks": [
+        {
+         "title": "DDIA: continue / review notes",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Nov 25",
+       "date": "2026-11-25",
+       "tasks": [
+        {
+         "title": "Bit Manipulation: Sum of Two Integers",
+         "url": "https://leetcode.com/problems/sum-of-two-integers/"
+        }
+       ]
+      },
+      {
+       "title": "Thu Nov 26",
+       "date": "2026-11-26",
+       "tasks": [
+        {
+         "title": "Go practice / Glomers overflow",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Fri Nov 27",
+       "date": "2026-11-27",
+       "tasks": [
+        {
+         "title": "Bit Manipulation: Reverse Integer",
+         "url": "https://leetcode.com/problems/reverse-integer/"
+        }
+       ]
+      },
+      {
+       "title": "Sat Nov 28",
+       "date": "2026-11-28",
+       "tasks": [
+        {
+         "title": "Coding mock #2",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Sun Nov 29",
+       "date": "2026-11-29",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "thematic": [
+    {
+     "title": "Re-solve every previously-failed problem (+ math/bits patterns)"
+    },
+    {
+     "title": "Read 3–4 public postmortems (AWS, Cloudflare, SRE book)"
+    },
+    {
+     "title": "Performance-tune broadcast 3e + log 5c in Go"
+    },
+    {
+     "title": "Interview retro logged after every real round"
+    }
+   ]
+  },
+  {
+   "title": "Month 6 — Execution",
+   "start": "2026-11-30",
+   "end": "2027-01-03",
+   "weeks": [
+    {
+     "title": "Week of Nov 30 – Dec 6",
+     "date": "2026-12-06",
+     "days": [
+      {
+       "title": "Mon Nov 30",
+       "date": "2026-11-30",
+       "tasks": [
+        {
+         "title": "Re-solve previously-failed problems",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Tue Dec 1",
+       "date": "2026-12-01",
+       "tasks": [
+        {
+         "title": "DDIA: continue / review notes",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Dec 2",
+       "date": "2026-12-02",
+       "tasks": [
+        {
+         "title": "Re-solve previously-failed problems",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Thu Dec 3",
+       "date": "2026-12-03",
+       "tasks": [
+        {
+         "title": "Go practice / Glomers overflow",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Fri Dec 4",
+       "date": "2026-12-04",
+       "tasks": [
+        {
+         "title": "Re-solve previously-failed problems",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Sat Dec 5",
+       "date": "2026-12-05",
+       "tasks": [
+        {
+         "title": "Design practice / Glomers overflow / exploration",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Sun Dec 6",
+       "date": "2026-12-06",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Week of Dec 7 – Dec 13",
+     "date": "2026-12-13",
+     "days": [
+      {
+       "title": "Mon Dec 7",
+       "date": "2026-12-07",
+       "tasks": [
+        {
+         "title": "Re-solve previously-failed problems",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Tue Dec 8",
+       "date": "2026-12-08",
+       "tasks": [
+        {
+         "title": "DDIA: continue / review notes",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Dec 9",
+       "date": "2026-12-09",
+       "tasks": [
+        {
+         "title": "Re-solve previously-failed problems",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Thu Dec 10",
+       "date": "2026-12-10",
+       "tasks": [
+        {
+         "title": "Go practice / Glomers overflow",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Fri Dec 11",
+       "date": "2026-12-11",
+       "tasks": [
+        {
+         "title": "Re-solve previously-failed problems",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Sat Dec 12",
+       "date": "2026-12-12",
+       "tasks": [
+        {
+         "title": "Design practice / Glomers overflow / exploration",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Sun Dec 13",
+       "date": "2026-12-13",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Week of Dec 14 – Dec 20",
+     "date": "2026-12-20",
+     "days": [
+      {
+       "title": "Mon Dec 14",
+       "date": "2026-12-14",
+       "tasks": [
+        {
+         "title": "Re-solve previously-failed problems",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Tue Dec 15",
+       "date": "2026-12-15",
+       "tasks": [
+        {
+         "title": "DDIA: continue / review notes",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Dec 16",
+       "date": "2026-12-16",
+       "tasks": [
+        {
+         "title": "Re-solve previously-failed problems",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Thu Dec 17",
+       "date": "2026-12-17",
+       "tasks": [
+        {
+         "title": "Go practice / Glomers overflow",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Fri Dec 18",
+       "date": "2026-12-18",
+       "tasks": [
+        {
+         "title": "Re-solve previously-failed problems",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Sat Dec 19",
+       "date": "2026-12-19",
+       "tasks": [
+        {
+         "title": "Design practice / Glomers overflow / exploration",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Sun Dec 20",
+       "date": "2026-12-20",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Week of Dec 21 – Dec 27",
+     "date": "2026-12-27",
+     "days": [
+      {
+       "title": "Mon Dec 21",
+       "date": "2026-12-21",
+       "tasks": [
+        {
+         "title": "Re-solve previously-failed problems",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Tue Dec 22",
+       "date": "2026-12-22",
+       "tasks": [
+        {
+         "title": "DDIA: continue / review notes",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Dec 23",
+       "date": "2026-12-23",
+       "tasks": [
+        {
+         "title": "Re-solve previously-failed problems",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Thu Dec 24",
+       "date": "2026-12-24",
+       "tasks": [
+        {
+         "title": "Go practice / Glomers overflow",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Fri Dec 25",
+       "date": "2026-12-25",
+       "tasks": [
+        {
+         "title": "Re-solve previously-failed problems",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Sat Dec 26",
+       "date": "2026-12-26",
+       "tasks": [
+        {
+         "title": "Design practice / Glomers overflow / exploration",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Sun Dec 27",
+       "date": "2026-12-27",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Week of Dec 28 – Jan 3",
+     "date": "2027-01-03",
+     "days": [
+      {
+       "title": "Mon Dec 28",
+       "date": "2026-12-28",
+       "tasks": [
+        {
+         "title": "Re-solve previously-failed problems",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Tue Dec 29",
+       "date": "2026-12-29",
+       "tasks": [
+        {
+         "title": "DDIA: continue / review notes",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Wed Dec 30",
+       "date": "2026-12-30",
+       "tasks": [
+        {
+         "title": "Re-solve previously-failed problems",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Thu Dec 31",
+       "date": "2026-12-31",
+       "tasks": [
+        {
+         "title": "Go practice / Glomers overflow",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Fri Jan 1",
+       "date": "2027-01-01",
+       "tasks": [
+        {
+         "title": "Re-solve previously-failed problems",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Sat Jan 2",
+       "date": "2027-01-02",
+       "tasks": [
+        {
+         "title": "Design practice / Glomers overflow / exploration",
+         "url": ""
+        }
+       ]
+      },
+      {
+       "title": "Sun Jan 3",
+       "date": "2027-01-03",
+       "tasks": [
+        {
+         "title": "Behavioral 30 min · weekly review · export backup · plan next week",
+         "url": ""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "thematic": [
+    {
+     "title": "Interview execution — company-specific tuning per onsite"
+    },
+    {
+     "title": "Spaced review via 2brain Phase 2 (or this quiz deck)"
+    },
+    {
+     "title": "Patch only weaknesses exposed by real loops — no new material"
+    },
+    {
+     "title": "Keep one build thread alive (Glomers/2brain) for sanity"
+    }
+   ]
+  }
+ ]
+}

@@ -205,18 +205,20 @@ class Milestone(SyncModel):
     """Ordered step in a Journey. Slipping a date is a recorded re-plan
     (rebaseline_history), never a red "overdue" wall.
 
-    Two levels: a waypoint may have sub-waypoints (parent FK, one level
-    deep — enforced in the serializer). A parent's `done` is DERIVED:
-    it auto-completes when its last live child completes, and un-completes
-    if a child is unchecked (refresh_done_from_children, called from the
-    API layer on child create/update/delete).
+    Arbitrary-depth nesting (month → week → day → task, or anything else):
+    parent FK with a serializer-side cycle guard. A node with children has
+    DERIVED `done`: it auto-completes when its last live child completes,
+    un-completes when a child is unchecked, and the change PROPAGATES
+    upward (task completes the day, which may complete the week, which
+    may complete the month) — see propagate_done_upward.
     """
 
     journey = models.ForeignKey(Journey, on_delete=models.CASCADE, related_name="milestones")
     parent = models.ForeignKey(
         "self", null=True, blank=True, on_delete=models.CASCADE, related_name="children"
     )
-    title = models.CharField(max_length=200)
+    title = models.CharField(max_length=300)
+    url = models.URLField(blank=True)  # e.g. the LeetCode problem, the chapter
     order = models.PositiveIntegerField(default=0)
     target_date = models.DateField(null=True, blank=True)
     done = models.BooleanField(default=False)
@@ -229,16 +231,28 @@ class Milestone(SyncModel):
     def __str__(self):
         return self.title
 
-    def refresh_done_from_children(self):
-        """Derived-done rule. `children` uses the default manager, so
-        tombstoned sub-waypoints don't count against completion."""
+    def refresh_done_from_children(self) -> bool:
+        """Derived-done rule for THIS node; returns True if `done` flipped.
+        `children` uses the default manager, so tombstoned nodes don't
+        count against completion."""
         kids = self.children.all()
         if not kids.exists():
-            return
+            return False
         new_done = not kids.filter(done=False).exists()
         if new_done != self.done:
             self.done = new_done
             self.save(update_fields=["done", "updated_at"])
+            return True
+        return False
+
+    def propagate_done_upward(self):
+        """Recompute ancestors from the immediate parent up. Stops early:
+        if a level didn't change, no level above it can have changed."""
+        node = self.parent
+        while node is not None:
+            if not node.refresh_done_from_children():
+                break
+            node = node.parent
 
 
 class Metric(SyncModel):

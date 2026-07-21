@@ -6,9 +6,12 @@ request even though the schema is multi-tenant-ready.
 """
 
 from django.db.models import Count, Q
+from django.http import HttpResponse
 from rest_framework import viewsets
+from rest_framework.decorators import action
 
 from .models import Attachment, Interest, Item, Journey, Metric, Milestone, Note, Tag
+from .services import journey_to_markdown
 from .serializers import (
     AttachmentSerializer,
     InterestSerializer,
@@ -122,6 +125,13 @@ class JourneyViewSet(UserScopedViewSet):
             .order_by("-updated_at")  # aggregation drops Meta.ordering
         )
 
+    @action(detail=True, methods=["get"])
+    def export(self, request, pk=None):
+        """Standalone markdown snapshot — paste into an AI agent or a repo."""
+        journey = self.get_object()
+        md = journey_to_markdown(journey)
+        return HttpResponse(md, content_type="text/markdown; charset=utf-8")
+
 
 class MilestoneViewSet(UserScopedViewSet):
     queryset = Milestone.objects.all()
@@ -142,14 +152,12 @@ class MilestoneViewSet(UserScopedViewSet):
                 live_children=Count(
                     "children", filter=Q(children__deleted_at__isnull=True)
                 )
-            ).filter(live_children=0)
+            ).filter(live_children=0).order_by("order", "id")  # annotate drops Meta.ordering
         return qs
 
     def perform_destroy(self, instance):
-        parent = instance.parent
         super().perform_destroy(instance)  # tombstone
-        if parent:  # removing the last undone child can complete the parent
-            parent.refresh_done_from_children()
+        instance.propagate_done_upward()  # removing the last undone child can complete ancestors
 
 
 class MetricViewSet(UserScopedViewSet):

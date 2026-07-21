@@ -102,7 +102,7 @@ class MilestoneSerializer(UserStampedSerializer):
     class Meta(UserStampedSerializer.Meta):
         model = Milestone
         fields = [
-            "id", "user", "journey", "journey_title", "parent", "title", "order", "target_date", "done",
+            "id", "user", "journey", "journey_title", "parent", "title", "url", "order", "target_date", "done",
             "rebaseline_history",
             "created_at", "updated_at", "deleted_at",
         ]
@@ -114,10 +114,18 @@ class MilestoneSerializer(UserStampedSerializer):
         parent = attrs.get("parent", getattr(self.instance, "parent", None))
         journey = attrs.get("journey", getattr(self.instance, "journey", None))
         if parent is not None:
-            if parent.parent_id is not None:
-                raise serializers.ValidationError("waypoints nest one level deep only")
             if journey is not None and parent.journey_id != journey.id:
                 raise serializers.ValidationError("parent belongs to a different journey")
+            # arbitrary depth is allowed; cycles are not — walk the ancestor
+            # chain and make sure we never meet ourselves
+            if self.instance is not None:
+                node = parent
+                while node is not None:
+                    if node.id == self.instance.id:
+                        raise serializers.ValidationError(
+                            "a waypoint cannot be its own ancestor"
+                        )
+                    node = node.parent
         # a parent with children has DERIVED done — reject direct toggles
         if (
             self.instance is not None
@@ -132,8 +140,7 @@ class MilestoneSerializer(UserStampedSerializer):
 
     def create(self, validated_data):
         instance = super().create(validated_data)
-        if instance.parent:  # a fresh undone child can un-complete its parent
-            instance.parent.refresh_done_from_children()
+        instance.propagate_done_upward()  # a fresh undone child can reopen ancestors
         return instance
 
     def update(self, instance, validated_data):
@@ -148,8 +155,7 @@ class MilestoneSerializer(UserStampedSerializer):
                 }
             )
         instance = super().update(instance, validated_data)
-        if instance.parent:  # derived-done: checking the last child completes the parent
-            instance.parent.refresh_done_from_children()
+        instance.propagate_done_upward()  # derived-done cascades: task -> day -> week -> month
         return instance
 
 

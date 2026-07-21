@@ -146,6 +146,147 @@ export default function JourneyDetailScreen() {
     setJourney(await journeysApi.setStatus(journey.id, to));
   }
 
+  async function exportJourney() {
+    if (!journey) return;
+    const md = await journeysApi.exportMd(journey.id);
+    const blob = new Blob([md], { type: "text/markdown" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${journey.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.md`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  // ---- tree machinery (any depth: month -> week -> day -> task) ----
+  const byParent = new Map<number | null, Milestone[]>();
+  steps.forEach((s) => {
+    const arr = byParent.get(s.parent) ?? [];
+    arr.push(s);
+    byParent.set(s.parent, arr);
+  });
+
+  function defaultOpen(node: Milestone, depth: number, hasKids: boolean): boolean {
+    if (node.done || !hasKids) return false;
+    if (depth === 1 && node.target_date) {
+      // week level: only the current-ish week unfolds by default
+      const end = new Date(`${node.target_date}T12:00:00`).getTime();
+      const days = (end - Date.now()) / 86400000;
+      return days >= -1 && days <= 7;
+    }
+    return true;
+  }
+
+  function renderNode(node: Milestone, depth: number): React.ReactNode {
+    const kids = byParent.get(node.id) ?? [];
+    const hasKids = kids.length > 0;
+    const kidsDone = kids.filter((k) => k.done).length;
+    const expanded = open[node.id] ?? defaultOpen(node, depth, hasKids);
+    return (
+      <div
+        key={node.id}
+        className={depth === 0 ? "border-b border-ink/8 py-2.5 last:border-0" : "py-0.5"}
+      >
+        <div className="group flex items-center gap-2.5">
+          {hasKids ? (
+            <button
+              onClick={() => setOpen((o) => ({ ...o, [node.id]: !expanded }))}
+              title="completes automatically when everything inside is done"
+              className={`grid h-5 min-w-9 shrink-0 place-items-center rounded-md px-1 font-mono text-[0.6rem] ${
+                node.done ? "gel-green" : "bg-white/60 border border-moss/50 text-pine"
+              }`}
+            >
+              {node.done ? "✓" : `${kidsDone}/${kids.length}`}
+            </button>
+          ) : (
+            <button
+              onClick={() => toggle(node)}
+              aria-label={node.done ? "mark not done" : "mark done"}
+              className={`grid size-4 shrink-0 place-items-center rounded border text-[0.6rem] ${
+                node.done ? "gel-green border-transparent" : "border-moss/50 bg-white/60"
+              }`}
+            >
+              {node.done ? "✓" : ""}
+            </button>
+          )}
+
+          {hasKids ? (
+            <button
+              onClick={() => setOpen((o) => ({ ...o, [node.id]: !expanded }))}
+              className={`text-left ${depth === 0 ? "font-medium" : "text-[0.9rem]"} ${
+                node.done ? "text-faint line-through" : "text-ink"
+              }`}
+            >
+              {node.title}
+              <span className="ml-1.5 font-mono text-[0.6rem] text-faint">
+                {expanded ? "▾" : "▸"}
+              </span>
+            </button>
+          ) : node.url ? (
+            <a
+              href={node.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`text-[0.88rem] underline-offset-2 hover:underline ${
+                node.done ? "text-faint line-through" : "text-pine"
+              }`}
+            >
+              {node.title}
+            </a>
+          ) : (
+            <span className={`text-[0.88rem] ${node.done ? "text-faint line-through" : "text-ink/90"}`}>
+              {node.title}
+            </span>
+          )}
+
+          {node.rebaseline_history.length > 0 && (
+            <span
+              className="rounded-md bg-amber/15 px-1.5 py-0.5 font-mono text-[0.6rem] text-amber"
+              title={node.rebaseline_history.map((r) => `${r.from} → ${r.to ?? "—"}`).join("\n")}
+            >
+              ×{node.rebaseline_history.length}
+            </span>
+          )}
+          <input
+            type="date"
+            defaultValue={node.target_date ?? ""}
+            onBlur={(e) => replan(node, e.target.value)}
+            className="ml-auto w-28 shrink-0 bg-transparent font-mono text-[0.66rem] text-faint outline-none hover:text-pine"
+          />
+          {!hasKids && (
+            <button
+              onClick={() => removeStep(node)}
+              title="delete (recoverable in admin)"
+              aria-label="delete waypoint"
+              className="font-mono text-sm leading-none text-faint opacity-0 transition-opacity group-hover:opacity-100 hover:text-clay"
+            >
+              ×
+            </button>
+          )}
+        </div>
+
+        {hasKids && expanded && (
+          <div className="ml-2 mt-1 flex flex-col border-l border-ink/8 pl-4">
+            {kids.map((k) => renderNode(k, depth + 1))}
+            <form onSubmit={(e) => addSubStep(node, e)} className="flex items-center gap-2 py-1">
+              <input
+                value={drafts[node.id] ?? ""}
+                onChange={(e) => setDrafts((d) => ({ ...d, [node.id]: e.target.value }))}
+                placeholder="+ add a step… (date optional)"
+                className="flex-1 bg-transparent text-[0.8rem] text-ink placeholder:text-faint outline-none"
+              />
+              <input
+                type="date"
+                value={dateDrafts[node.id] ?? ""}
+                onChange={(e) => setDateDrafts((d) => ({ ...d, [node.id]: e.target.value }))}
+                className="bg-transparent font-mono text-[0.64rem] text-faint outline-none hover:text-pine"
+              />
+            </form>
+          </div>
+        )}
+      </div>
+    );
+  }
+
   if (!journey) return <main className="flex-1 grid place-items-center text-faint">…</main>;
 
   return (
@@ -157,6 +298,13 @@ export default function JourneyDetailScreen() {
             {journey.status.replace("_", " ")}
           </span>
           <span className="ml-auto flex gap-2">
+            <button
+              onClick={exportJourney}
+              title="download as markdown — paste into an AI agent or a repo"
+              className="rounded-full border border-ink/15 bg-white/50 px-3 py-1 font-mono text-[0.68rem] text-muted hover:border-pine/50 hover:text-pine"
+            >
+              export ⤓
+            </button>
             {MOVES[journey.status].map((m) => (
               <button
                 key={m.to}
@@ -171,123 +319,13 @@ export default function JourneyDetailScreen() {
         {journey.narrative && <p className="text-muted mt-2">{journey.narrative}</p>}
       </header>
 
-      {/* the path — waypoints with granular sub-waypoints (the tracker) */}
+      {/* the path — recursive tree: month → week → day → task */}
       <section className="glass p-5">
         <div className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-muted pb-3">
           The path · {journey.milestones_done}/{journey.milestones_total} waypoints
         </div>
         <div className="flex flex-col">
-          {steps
-            .filter((m) => m.parent === null)
-            .map((top) => {
-              const kids = steps.filter((s) => s.parent === top.id);
-              const kidsDone = kids.filter((k) => k.done).length;
-              // done waypoints fold away by default; click the title to toggle
-              const expanded = open[top.id] ?? !top.done;
-              return (
-                <div key={top.id} className="border-b border-ink/8 py-2.5 last:border-0">
-                  <div className="flex items-center gap-3">
-                    {kids.length > 0 ? (
-                      // derived: completion comes from the sub-waypoints
-                      <span
-                        className={`grid h-5 min-w-9 shrink-0 place-items-center rounded-md px-1 font-mono text-[0.6rem] ${
-                          top.done ? "gel-green" : "bg-white/60 border border-moss/50 text-pine"
-                        }`}
-                        title="completes automatically when every sub-waypoint is done"
-                      >
-                        {top.done ? "✓" : `${kidsDone}/${kids.length}`}
-                      </span>
-                    ) : (
-                      <button
-                        onClick={() => toggle(top)}
-                        aria-label={top.done ? "mark not done" : "mark done"}
-                        className={`grid size-5 shrink-0 place-items-center rounded-md border text-[0.7rem] ${
-                          top.done ? "gel-green border-transparent" : "border-moss/60 bg-white/60"
-                        }`}
-                      >
-                        {top.done ? "✓" : ""}
-                      </button>
-                    )}
-                    <button
-                      onClick={() => setOpen((o) => ({ ...o, [top.id]: !expanded }))}
-                      className={`text-left font-medium ${top.done ? "text-faint line-through" : "text-ink"}`}
-                    >
-                      {top.title}
-                      {kids.length > 0 && (
-                        <span className="ml-1.5 font-mono text-[0.65rem] text-faint">
-                          {expanded ? "▾" : "▸"}
-                        </span>
-                      )}
-                    </button>
-                    {top.rebaseline_history.length > 0 && (
-                      <span
-                        className="rounded-md bg-amber/15 px-1.5 py-0.5 font-mono text-[0.6rem] text-amber"
-                        title={top.rebaseline_history
-                          .map((r) => `${r.from} → ${r.to ?? "—"}`)
-                          .join("\n")}
-                      >
-                        re-planned ×{top.rebaseline_history.length}
-                      </span>
-                    )}
-                    <input
-                      type="date"
-                      defaultValue={top.target_date ?? ""}
-                      onBlur={(e) => replan(top, e.target.value)}
-                      className="ml-auto bg-transparent font-mono text-[0.7rem] text-faint outline-none hover:text-pine"
-                    />
-                  </div>
-
-                  {expanded && (
-                    <div className="mt-1.5 flex flex-col gap-0.5 pl-9">
-                      {kids.map((k) => (
-                        <div key={k.id} className="group flex items-center gap-2.5 py-1">
-                          <button
-                            onClick={() => toggle(k)}
-                            aria-label={k.done ? "mark not done" : "mark done"}
-                            className={`grid size-4 shrink-0 place-items-center rounded border text-[0.6rem] ${
-                              k.done ? "gel-green border-transparent" : "border-moss/50 bg-white/60"
-                            }`}
-                          >
-                            {k.done ? "✓" : ""}
-                          </button>
-                          <span
-                            className={`text-[0.86rem] ${k.done ? "text-faint line-through" : "text-ink/90"}`}
-                          >
-                            {k.title}
-                          </span>
-                          <button
-                            onClick={() => removeStep(k)}
-                            title="delete (recoverable in admin)"
-                            aria-label="delete sub-waypoint"
-                            className="font-mono text-sm leading-none text-faint opacity-0 transition-opacity group-hover:opacity-100 hover:text-clay"
-                          >
-                            ×
-                          </button>
-                        </div>
-                      ))}
-                      <form onSubmit={(e) => addSubStep(top, e)} className="flex items-center gap-2 pt-0.5">
-                        <input
-                          value={drafts[top.id] ?? ""}
-                          onChange={(e) =>
-                            setDrafts((d) => ({ ...d, [top.id]: e.target.value }))
-                          }
-                          placeholder="+ add a step… (date optional — puts it on that day's docket)"
-                          className="flex-1 bg-transparent text-[0.82rem] text-ink placeholder:text-faint outline-none"
-                        />
-                        <input
-                          type="date"
-                          value={dateDrafts[top.id] ?? ""}
-                          onChange={(e) =>
-                            setDateDrafts((d) => ({ ...d, [top.id]: e.target.value }))
-                          }
-                          className="bg-transparent font-mono text-[0.68rem] text-faint outline-none hover:text-pine"
-                        />
-                      </form>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+          {(byParent.get(null) ?? []).map((top) => renderNode(top, 0))}
           <form onSubmit={addStep} className="pt-2.5">
             <input
               value={newStep}
