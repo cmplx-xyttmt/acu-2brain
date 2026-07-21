@@ -340,7 +340,7 @@ New section, per the reframe. As I execute I'll need working familiarity with:
 - [ ] Note editor (inline edit + markdown preview)
 - [ ] Postgres full-text search
 - [x] Journey list + detail (milestone checklist · manual scoreboard · reviews-as-notes · park/re-baseline/close-out)
-- [ ] (stretch) one-off importer: seed the first Journey from `../dist-sys-interview-prep`'s `ROADMAP.md` + `PROGRESS.md`
+- [x] (stretch) one-off importer: seed the first Journey from `../dist-sys-interview-prep` (`import_prep_journey` command — 5 interests, 10 items, 6 milestones, 10 metrics)
 - [ ] Full data export endpoint (JSON dump of everything under my user)
 - [x] Local dev stable: compose one-command up + README runbook
 - [ ] Deploy to Fly.io + Cloudflare at end of Phase 0
