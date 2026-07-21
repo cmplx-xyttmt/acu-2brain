@@ -202,9 +202,19 @@ class Journey(SyncModel):
 
 class Milestone(SyncModel):
     """Ordered step in a Journey. Slipping a date is a recorded re-plan
-    (rebaseline_history), never a red "overdue" wall."""
+    (rebaseline_history), never a red "overdue" wall.
+
+    Two levels: a waypoint may have sub-waypoints (parent FK, one level
+    deep — enforced in the serializer). A parent's `done` is DERIVED:
+    it auto-completes when its last live child completes, and un-completes
+    if a child is unchecked (refresh_done_from_children, called from the
+    API layer on child create/update/delete).
+    """
 
     journey = models.ForeignKey(Journey, on_delete=models.CASCADE, related_name="milestones")
+    parent = models.ForeignKey(
+        "self", null=True, blank=True, on_delete=models.CASCADE, related_name="children"
+    )
     title = models.CharField(max_length=200)
     order = models.PositiveIntegerField(default=0)
     target_date = models.DateField(null=True, blank=True)
@@ -217,6 +227,17 @@ class Milestone(SyncModel):
 
     def __str__(self):
         return self.title
+
+    def refresh_done_from_children(self):
+        """Derived-done rule. `children` uses the default manager, so
+        tombstoned sub-waypoints don't count against completion."""
+        kids = self.children.all()
+        if not kids.exists():
+            return
+        new_done = not kids.filter(done=False).exists()
+        if new_done != self.done:
+            self.done = new_done
+            self.save(update_fields=["done", "updated_at"])
 
 
 class Metric(SyncModel):

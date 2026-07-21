@@ -12,12 +12,31 @@ from .models import Attachment, Interest, Item, Journey, Metric, Milestone, Note
 
 
 class UserStampedSerializer(serializers.ModelSerializer):
-    """Base: stamps the authenticated user; exposes sync fields read-only."""
+    """Base: stamps the authenticated user; exposes sync fields read-only.
+
+    Also scopes every related field's queryset to the requesting user —
+    without this, a client could attach its note to ANOTHER user's item
+    by guessing ids (writes were already safe via the HiddenField, but
+    cross-tenant *references* were not).
+    """
 
     user = serializers.HiddenField(default=serializers.CurrentUserDefault())
 
     class Meta:
         read_only_fields = ["created_at", "updated_at", "deleted_at"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        request = self.context.get("request")
+        if request is None or not request.user.is_authenticated:
+            return
+        for field in self.fields.values():
+            if isinstance(field, serializers.PrimaryKeyRelatedField) and field.queryset is not None:
+                field.queryset = field.queryset.filter(user=request.user)
+            elif isinstance(field, serializers.ManyRelatedField):
+                child = field.child_relation
+                if getattr(child, "queryset", None) is not None:
+                    child.queryset = child.queryset.filter(user=request.user)
 
 
 class TagSerializer(UserStampedSerializer):
@@ -80,13 +99,39 @@ class MilestoneSerializer(UserStampedSerializer):
     class Meta(UserStampedSerializer.Meta):
         model = Milestone
         fields = [
-            "id", "user", "journey", "title", "order", "target_date", "done",
+            "id", "user", "journey", "parent", "title", "order", "target_date", "done",
             "rebaseline_history",
             "created_at", "updated_at", "deleted_at",
         ]
         read_only_fields = UserStampedSerializer.Meta.read_only_fields + [
             "rebaseline_history"  # server-maintained, append-only
         ]
+
+    def validate(self, attrs):
+        parent = attrs.get("parent", getattr(self.instance, "parent", None))
+        journey = attrs.get("journey", getattr(self.instance, "journey", None))
+        if parent is not None:
+            if parent.parent_id is not None:
+                raise serializers.ValidationError("waypoints nest one level deep only")
+            if journey is not None and parent.journey_id != journey.id:
+                raise serializers.ValidationError("parent belongs to a different journey")
+        # a parent with children has DERIVED done — reject direct toggles
+        if (
+            self.instance is not None
+            and "done" in attrs
+            and attrs["done"] != self.instance.done
+            and self.instance.children.exists()
+        ):
+            raise serializers.ValidationError(
+                "this waypoint's completion is derived from its sub-waypoints"
+            )
+        return attrs
+
+    def create(self, validated_data):
+        instance = super().create(validated_data)
+        if instance.parent:  # a fresh undone child can un-complete its parent
+            instance.parent.refresh_done_from_children()
+        return instance
 
     def update(self, instance, validated_data):
         """Changing a set target_date is a re-baseline: record it, never shame it."""
@@ -99,7 +144,10 @@ class MilestoneSerializer(UserStampedSerializer):
                     "at": timezone.now().isoformat(),
                 }
             )
-        return super().update(instance, validated_data)
+        instance = super().update(instance, validated_data)
+        if instance.parent:  # derived-done: checking the last child completes the parent
+            instance.parent.refresh_done_from_children()
+        return instance
 
 
 class MetricSerializer(UserStampedSerializer):

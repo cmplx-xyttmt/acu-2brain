@@ -78,6 +78,7 @@ export interface Rebaseline {
 export interface Milestone {
   id: number;
   journey: number;
+  parent: number | null; // one level deep; parent's `done` is derived
   title: string;
   order: number;
   target_date: string | null;
@@ -206,8 +207,13 @@ export const journeys = {
 
 export const milestones = {
   list: (journey: number) => request<Paginated<Milestone>>(`/milestones/?journey=${journey}`),
-  create: (data: { journey: number; title: string; order?: number; target_date?: string }) =>
-    request<Milestone>("/milestones/", { method: "POST", body: JSON.stringify(data) }),
+  create: (data: {
+    journey: number;
+    title: string;
+    order?: number;
+    target_date?: string;
+    parent?: number;
+  }) => request<Milestone>("/milestones/", { method: "POST", body: JSON.stringify(data) }),
   setDone: (id: number, done: boolean) =>
     request<Milestone>(`/milestones/${id}/`, { method: "PATCH", body: JSON.stringify({ done }) }),
   rebaseline: (id: number, target_date: string) =>
@@ -215,6 +221,7 @@ export const milestones = {
       method: "PATCH",
       body: JSON.stringify({ target_date }),
     }),
+  remove: (id: number) => request<void>(`/milestones/${id}/`, { method: "DELETE" }),
 };
 
 export const metrics = {

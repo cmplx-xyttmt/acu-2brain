@@ -47,14 +47,82 @@ INTERESTS = {
     "Applications & logistics": ("#D96E43", [("Application pipeline", "project")]),
 }
 
-# ROADMAP §5 month-by-month schedule → milestones (target = month end)
+# ROADMAP §5 month-by-month schedule → waypoints with granular sub-waypoints
+# (title, target_date, [children]) — a parent's `done` derives from children.
 MILESTONES = [
-    ("Month 1 — Foundations (DSA basics, DDIA 1–5, Go on-ramp, Glomers 1–2)", "2026-08-02"),
-    ("Month 2 — Replication month (Broadcast 3a–e, design framework, story bank)", "2026-08-30"),
-    ("Month 3 — Transactions & consistency + START APPLYING (✅ minimum viable readiness)", "2026-10-04"),
-    ("Month 4 — Interview simulation (mocks, AI-system design, FAANG applications)", "2026-11-01"),
-    ("Month 5 — Sharpening (re-solves, 2 mocks/week, live interviews)", "2026-11-29"),
-    ("Month 6 — Execution (interviews + targeted patching only)", "2027-01-03"),
+    (
+        "Month 1 — Foundations",
+        "2026-08-02",
+        [
+            "DSA: arrays/hashing, two pointers, sliding window, stack, binary search (~30 problems, timed)",
+            "DDIA ch. 1–5 read, with a note per chapter",
+            "Go on-ramp: Tour of Go + Effective Go + ~15 Exercism exercises",
+            "Maelstrom environment set up",
+            "Glomers 1 (Echo) — Python, then Go",
+            "Glomers 2 (Unique IDs) — Python, then Go",
+            "Kaggle × Google 5-day AI agents course (week of Jul 20)",
+        ],
+    ),
+    (
+        "Month 2 — Replication month",
+        "2026-08-30",
+        [
+            "DSA: linked lists, trees, tries, heaps (~30 problems)",
+            "DDIA: replication + partitioning chapters, with notes",
+            "Glomers 3a–3e (Broadcast) — Python; Go for 3d/3e efficiency targets",
+            "Learn the 4-step design framework (Hello Interview)",
+            "First 2 written designs (rate limiter, URL shortener)",
+            "Story bank to 8 drafted STAR stories",
+            "Resume + LinkedIn updated; referral list drafted",
+        ],
+    ),
+    (
+        "Month 3 — Transactions & consistency + START APPLYING",
+        "2026-10-04",
+        [
+            "DSA: graphs (BFS/DFS/topo/union-find), backtracking (~25 problems)",
+            "First timed coding mock",
+            "DDIA: transactions, trouble with distributed systems, consistency & consensus",
+            "Glomers 4 (G-counter) + 5 (Kafka-style log) — Python",
+            "System design: 1 written + 1 timed-verbal per week",
+            "Applications out to warm-up tier",
+            "✅ 3-month checkpoint: minimum viable readiness",
+        ],
+    ),
+    (
+        "Month 4 — Interview simulation",
+        "2026-11-01",
+        [
+            "DSA: DP, intervals, greedy (~25 problems); weekly timed sets",
+            "DDIA: batch + stream processing (read efficiently)",
+            "Glomers 6 (transactions); backfill Go versions",
+            "Weekly design mocks; add AI-system design practice (RAG, semantic search, inference gateway)",
+            "Weekly 45-min AI-assisted build drill",
+            "FAANG applications + referrals out",
+            "Behavioral mock #1",
+        ],
+    ),
+    (
+        "Month 5 — Sharpening",
+        "2026-11-29",
+        [
+            "Re-solve every failed problem; company-tagged lists for live pipelines",
+            "2 design mocks/week; deep-dive weak spots",
+            "Read 3–4 public postmortems (AWS, Cloudflare, SRE book)",
+            "Glomers: performance-tune 3e + 5c in Go",
+            "All stories at 2–3 min spoken; behavioral mock #2",
+            "Interview retros after every real round",
+        ],
+    ),
+    (
+        "Month 6 — Execution",
+        "2027-01-03",
+        [
+            "Interview execution + spaced review — no new material",
+            "Company-specific tuning per scheduled onsite",
+            "Keep one Glomers/2brain thread alive for sanity",
+        ],
+    ),
 ]
 
 # PROGRESS.md scoreboard → metrics (currents are the repo's real values: 0)
@@ -120,10 +188,18 @@ class Command(BaseCommand):
         journey = Journey.objects.create(user=user, title=JOURNEY_TITLE, narrative=NARRATIVE)
         journey.interests.set(interests)
 
-        for order, (title, date) in enumerate(MILESTONES, start=1):
-            Milestone.objects.create(
+        for order, (title, date, children) in enumerate(MILESTONES, start=1):
+            parent = Milestone.objects.create(
                 user=user, journey=journey, title=title, order=order, target_date=date
             )
+            for child_order, child_title in enumerate(children, start=1):
+                Milestone.objects.create(
+                    user=user,
+                    journey=journey,
+                    parent=parent,
+                    title=child_title,
+                    order=child_order,
+                )
         for name, target, unit in METRICS:
             Metric.objects.create(
                 user=user, journey=journey, name=name, target=target, unit=unit

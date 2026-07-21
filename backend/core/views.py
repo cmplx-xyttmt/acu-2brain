@@ -100,12 +100,22 @@ class JourneyViewSet(UserScopedViewSet):
             super()
             .get_queryset()
             .annotate(
+                # top-level waypoints only — 0/6 months, not 0/40 tasks
                 milestones_total=Count(
-                    "milestones", filter=Q(milestones__deleted_at__isnull=True), distinct=True
+                    "milestones",
+                    filter=Q(
+                        milestones__deleted_at__isnull=True,
+                        milestones__parent__isnull=True,
+                    ),
+                    distinct=True,
                 ),
                 milestones_done=Count(
                     "milestones",
-                    filter=Q(milestones__deleted_at__isnull=True, milestones__done=True),
+                    filter=Q(
+                        milestones__deleted_at__isnull=True,
+                        milestones__parent__isnull=True,
+                        milestones__done=True,
+                    ),
                     distinct=True,
                 ),
             )
@@ -123,6 +133,12 @@ class MilestoneViewSet(UserScopedViewSet):
         if journey:
             qs = qs.filter(journey_id=journey)
         return qs
+
+    def perform_destroy(self, instance):
+        parent = instance.parent
+        super().perform_destroy(instance)  # tombstone
+        if parent:  # removing the last undone child can complete the parent
+            parent.refresh_done_from_children()
 
 
 class MetricViewSet(UserScopedViewSet):
