@@ -109,6 +109,7 @@ ADR-lite (ADR = Architecture Decision Record — a short write-up of one decisio
 
 ## 7. Change log
 
+- **2026-07-21** — **Waypoint tree goes arbitrary-depth** (month→week→day→task): cycle guard replaces the one-level rule; derived-done propagates recursively upward. Importer reaches parity with roadmap.html via a vm-sandbox extractor + committed JSON fixture (531 nodes, 297 dated day-tasks with links). **Journey markdown export** (`/api/journeys/{id}/export/`) — first `core/services.py` seam. plan.md item-detail/editor/FTS remain next.
 - **2026-07-21** — **Day-level docket**: day-tasks are dated sub-waypoints (no new model); `/api/milestones/?due=&leaves=1` powers a cross-journey daily view on Home with day navigation; add-a-step accepts an optional date. `Item.url` added (canonical links; chips show ↗). Importer seeds Month 1's real day plan (Kaggle week + weekly cadence).
 - **2026-07-21** — Milestones gained **sub-waypoints with derived completion** (parent FK, one level; parent auto-completes/un-completes from children, server-side; direct parent toggles rejected). Serializer related-field querysets now user-scoped (closed a cross-tenant reference hole). Importer seeds granular month workloads.
 - **2026-07-21** — **DR-13 shipped**: Journey/Milestone/Metric models + API + screens. Re-baselines recorded server-side (append-only, unforgeable); reviews are ordinary Notes with a journey FK; status lifecycle incl. park + close-out. Isaac's real interview-prep journey seeded via smoke test.
