@@ -26,10 +26,15 @@ class TagSerializer(UserStampedSerializer):
 
 
 class InterestSerializer(UserStampedSerializer):
+    # annotated in InterestViewSet.get_queryset (one query, no N+1)
+    items_count = serializers.IntegerField(read_only=True, default=0)
+    notes_count = serializers.IntegerField(read_only=True, default=0)
+
     class Meta(UserStampedSerializer.Meta):
         model = Interest
         fields = [
             "id", "user", "name", "description", "color",
+            "items_count", "notes_count",
             "created_at", "updated_at", "deleted_at",
         ]
 

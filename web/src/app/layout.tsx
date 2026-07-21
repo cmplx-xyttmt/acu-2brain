@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 import Organics from "@/components/organics";
+import SiteNav from "@/components/site-nav";
 
 // System font stacks for now (design-system.md §3 — webfont choice still open),
 // so no next/font setup yet; the stacks live in globals.css @theme.
@@ -20,6 +21,7 @@ export default function RootLayout({
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
         <Organics />
+        <SiteNav />
         {children}
       </body>
     </html>

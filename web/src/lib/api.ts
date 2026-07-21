@@ -39,6 +39,18 @@ export interface Interest {
   name: string;
   description: string;
   color: string;
+  items_count: number;
+  notes_count: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Item {
+  id: number;
+  interest: number;
+  title: string;
+  kind: "project" | "book" | "resource" | "subtopic" | "other";
+  description: string;
   created_at: string;
   updated_at: string;
 }
@@ -127,7 +139,13 @@ export async function login(username: string, password: string): Promise<void> {
 }
 
 export const notes = {
-  list: () => request<Paginated<Note>>("/notes/"),
+  list: (filter?: { interest?: number; item?: number }) => {
+    const q = new URLSearchParams();
+    if (filter?.interest) q.set("interest", String(filter.interest));
+    if (filter?.item) q.set("item", String(filter.item));
+    const qs = q.size ? `?${q}` : "";
+    return request<Paginated<Note>>(`/notes/${qs}`);
+  },
   create: (body: string) =>
     request<Note>("/notes/", { method: "POST", body: JSON.stringify({ body }) }),
   remove: (id: number) => request<void>(`/notes/${id}/`, { method: "DELETE" }),
@@ -135,4 +153,15 @@ export const notes = {
 
 export const interests = {
   list: () => request<Paginated<Interest>>("/interests/"),
+  create: (data: { name: string; color?: string; description?: string }) =>
+    request<Interest>("/interests/", { method: "POST", body: JSON.stringify(data) }),
+};
+
+export const items = {
+  list: (filter?: { interest?: number }) => {
+    const qs = filter?.interest ? `?interest=${filter.interest}` : "";
+    return request<Paginated<Item>>(`/items/${qs}`);
+  },
+  create: (data: { interest: number; title: string; kind?: Item["kind"] }) =>
+    request<Item>("/items/", { method: "POST", body: JSON.stringify(data) }),
 };
