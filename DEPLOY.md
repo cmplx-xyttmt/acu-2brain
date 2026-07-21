@@ -12,9 +12,19 @@ brew install flyctl && fly auth signup   # or: fly auth login
 
 ## 1. API + Postgres
 
+**Postgres flavor (decided): unmanaged Fly Postgres**, not Managed Postgres
+(MPG) — cost. It's a plain Postgres app on your own machine + volume
+(~$2–4/mo at this size vs MPG's much higher floor). The trade, in Fly's own
+words: it is *not managed* — no automatic failover/upgrades, and backups are
+**volume snapshots** (daily, 5-day retention by default). Mitigations for a
+single-user app: single node is fine, snapshots + our own `export all ⤓`
+JSON as belt-and-braces, and the app is one `fly postgres attach` away from
+MPG later if it ever earns the cost.
+
 ```bash
 cd backend
 fly launch --no-deploy --copy-config --name twobrain-api   # accepts fly.toml
+# unmanaged: single node, smallest vm, 1 GB volume
 fly postgres create --name twobrain-db --region ams --vm-size shared-cpu-1x --initial-cluster-size 1 --volume-size 1
 fly postgres attach twobrain-db -a twobrain-api            # sets DATABASE_URL
 
@@ -29,9 +39,17 @@ fly deploy -a twobrain-api          # release_command runs migrate
 fly ssh console -a twobrain-api -C "python manage.py createsuperuser"
 ```
 
-Note: Fly's Postgres image doesn't ship pgvector on every plan — if
-`migrate` fails on `CREATE EXTENSION vector`, either use Fly MPG (supports it)
-or `fly ssh console -a twobrain-db` → `psql` → `CREATE EXTENSION vector;`.
+pgvector: Fly's `postgres-flex` image bundles it, and recent pgvector is a
+*trusted* extension, so our `CREATE EXTENSION vector` migration should work
+as the attached (database-owner) user. If it still fails:
+`fly postgres connect -a twobrain-db` → `\c twobrain_api` →
+`CREATE EXTENSION vector;` → re-run `fly deploy`.
+
+Backups, since nobody manages them for us:
+```bash
+fly volumes snapshots list <volume-id>       # verify dailies exist
+```
+…and keep a weekly `export all ⤓` JSON somewhere off-Fly (Sunday review habit).
 
 ## 2. Web app
 

@@ -311,7 +311,7 @@ const TERMS=[
  ['g-pgvector','pgvector','backend','Postgres extension storing embeddings and doing nearest-neighbour (semantic) search in the same DB.','2','https://github.com/pgvector/pgvector'],
  ['g-redis','Redis','backend','In-memory store: Celery broker, cache, rate-limiter.','2','https://redis.io/docs/latest/'],
  ['g-celery','Celery + Beat','backend','Background + scheduled jobs off the request path: SR, reminders, personas, embeddings.','2','https://docs.celeryq.dev/'],
- ['g-flyio','Fly.io','backend','Hosts Django + Celery + managed Postgres together.','0','https://fly.io/docs/'],
+ ['g-flyio','Fly.io','backend','Hosts Django + Celery + Postgres together (unmanaged Fly Postgres — cost over MPG; snapshots + export-all as backups).','0','https://fly.io/docs/'],
  ['g-cloudflare','Cloudflare','backend','DNS, CDN, WAF in front of the origin from launch.','0','https://developers.cloudflare.com/'],
  ['g-workers','Cloudflare Workers / Queues','backend','Edge compute for AI streaming and persona queues, added later.','3','https://developers.cloudflare.com/workers/'],
  ['g-r2','Cloudflare R2','backend','S3-compatible object storage (no egress fees) for files and audio.','0','https://developers.cloudflare.com/r2/'],

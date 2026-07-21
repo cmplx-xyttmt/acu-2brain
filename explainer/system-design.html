@@ -98,7 +98,7 @@
       <p class="rej"><b>Rejected:</b> multi-vendor mix as primary — Claude stays primary; other vendors only for speech (Whisper/TTS).</p></div>
 
     <div class="dr card"><div class="drh"><span class="drid">DR-9</span><h3>Hosting: Fly.io + Cloudflare in front</h3><span class="pill c status-accepted">accepted · 2026-07</span></div>
-      <p class="why">Runs Django + Celery + managed Postgres together with a good backups story; Cloudflare adds DNS/CDN/WAF/R2 and later edge Workers.</p>
+      <p class="why">Runs Django + Celery + Postgres together (<b>amended 2026-07-21</b>: unmanaged Fly Postgres over MPG — cost; backups = volume snapshots + weekly export-all); Cloudflare adds DNS/CDN/WAF/R2 and later edge Workers.</p>
       <p class="rej"><b>Rejected:</b> Railway/Render (simpler, less control — kept as fallback); VPS (high ops); AWS/GCP (overkill).</p></div>
 
     <div class="dr card"><div class="drh"><span class="drid">DR-10</span><h3>Object storage: Cloudflare R2</h3><span class="pill c status-accepted">accepted · 2026-07</span></div>

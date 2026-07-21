@@ -158,7 +158,7 @@ Later (Phase 3-4), edge-suited pieces — AI response streaming and persona-gene
 
 | Option | Est. cost/mo | Ops burden | Notes |
 |---|---|---|---|
-| **Fly.io** ⭐ chosen | $10–40 | Medium | Runs Django + Celery + managed Postgres together; global edge; good Postgres/backups story; pairs cleanly with Cloudflare in front. |
+| **Fly.io** ⭐ chosen | $10–40 | Medium | Runs Django + Celery + Postgres together (unmanaged Fly Postgres — cost; volume snapshots + our export as backups); global edge; pairs cleanly with Cloudflare in front. |
 | **Cloudflare** (in front) | ~ add-on | Low | DNS, CDN, WAF, R2 object storage from end of Phase 0; Workers/Queues for AI-edge streaming in Phase 3-4. Not the app origin — complements Fly.io. |
 | Railway / Render | $20–60 | Very low | Zero-config Postgres+Redis+workers; simpler than Fly but less control/edge. Fallback if Fly ops prove annoying. |
 | VPS (Hetzner/DO) | $10–25 | High | Cheapest long-term, you own Docker/SSL/backups. Only if cost ever dominates. |
