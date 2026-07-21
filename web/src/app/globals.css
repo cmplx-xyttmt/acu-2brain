@@ -1,26 +1,100 @@
 @import "tailwindcss";
 
+/* ============================================================
+   Verdant Glass — app theme.
+   Canonical token spec: design-tokens.html / design-system.md §3.
+   Tailwind v4: @theme tokens generate utilities (bg-forest, text-ink…).
+   ============================================================ */
+@theme {
+  /* greens (dominant) */
+  --color-forest: #17492f;
+  --color-pine: #20603e;
+  --color-emerald: #2e8659;
+  --color-moss: #5b9e5a;
+  --color-leaf: #9ac85a;
+  /* warm accents + support */
+  --color-amber: #e4882e;
+  --color-peach: #f2b15e;
+  --color-clay: #d96e43;
+  --color-teal: #4ca58c;
+  /* neutrals — warm, faintly green */
+  --color-cream: #f4efdd;
+  --color-sage: #dce4c7;
+  --color-ink: #1a281c;
+
+  /* type: system stacks for now (webfont choice still open — design-system.md §3) */
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-glass: 1.1rem; /* 14–18px band from the token spec */
+}
+
+/* semantic aliases used throughout components */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --muted: rgba(26, 40, 28, 0.72);
+  --faint: rgba(26, 40, 28, 0.52);
+  --glass-shadow: 0 20px 48px -26px rgba(23, 73, 47, 0.45);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  /* light treatment (working screens): warm cream ground */
+  background: linear-gradient(165deg, #f5f0de 0%, #e9ebd0 52%, #dce4c7 100%);
+  background-attachment: fixed;
+  min-height: 100dvh;
+}
+
+/* soft daylight + two quiet colour blobs so the glass has something to blur */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38vw 38vw at 88% -8%, rgba(255, 246, 214, 0.85), transparent 70%),
+    radial-gradient(34vw 34vw at 6% 22%, rgba(154, 200, 90, 0.2), transparent 70%),
+    radial-gradient(38vw 38vw at 78% 70%, rgba(76, 165, 140, 0.16), transparent 70%);
+}
+
+@layer components {
+  /* light frosted glass — the working-screen chrome */
+  .glass {
+    background: rgba(255, 255, 255, 0.46);
+    backdrop-filter: blur(20px) saturate(135%);
+    -webkit-backdrop-filter: blur(20px) saturate(135%);
+    border: 1px solid rgba(255, 255, 255, 0.68);
+    border-radius: var(--radius-glass);
+    box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  /* tactile gel buttons */
+  .gel-green {
+    background: linear-gradient(135deg, #2e8659 0%, #17492f 100%);
+    color: #fff;
+    font-weight: 600;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.4),
+      0 10px 20px -9px rgba(23, 73, 47, 0.7);
+  }
+  .gel-amber {
+    background: linear-gradient(135deg, #f2b15e 0%, #e4882e 100%);
+    color: #3d2400;
+    font-weight: 600;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      0 10px 20px -9px rgba(228, 136, 46, 0.55);
+  }
+
+  .text-muted { color: var(--muted); }
+  .text-faint { color: var(--faint); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
