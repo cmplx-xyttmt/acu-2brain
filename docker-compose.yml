@@ -1,0 +1,28 @@
+# 2brain-cc — local dev services (Phase 0)
+# Postgres (with pgvector baked in) + Redis run in containers;
+# Django runs on the host (fast reload, real venv) and connects to them.
+# A Django service can join later for prod-parity if we want it.
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: twobrain
+      POSTGRES_USER: twobrain
+      POSTGRES_PASSWORD: twobrain # local dev only — real secrets live in Fly.io
+    ports:
+      - "5433:5432" # 5433 on host: brew postgresql@18 already owns 5432
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U twobrain"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  pgdata:
