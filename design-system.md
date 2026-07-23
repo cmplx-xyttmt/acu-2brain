@@ -45,6 +45,7 @@ Sources: **Mobbin** (real app flows), **Pinterest** (mood/palette/type), and stu
 - **Gel buttons:** green `linear-gradient(135deg,#2E8659,#17492F)` (white text); amber `linear-gradient(135deg,#F2B15E,#E4882E)` (dark text). Pills = 999px.
 - **Type:** serif reading/headings · sans UI · mono labels/tags. *Webfont vs system stack still open.*
 - **Radius:** 8 / 14–18px surfaces, 999px pills. **Motion:** gentle, gated behind `prefers-reduced-motion`.
+- Still to lock: **spacing scale**, **semantic** success/warning/danger (separate from the palette), webfont choice.
 
 ### 3b. Dark mode — "slate" (added 2026-07-23; designed/validated on Isaac's blog, imported here)
 
@@ -70,7 +71,6 @@ no-FOUC boot script.
 3. Green/amber survive only as accents — links, chips, gel buttons.
 4. Gel gradients unchanged in dark; only their glow goes neutral.
 5. Dim ambient decorations hard so they never cost text contrast.
-- Still to lock: **spacing scale**, **semantic** success/warning/danger (separate from the palette), webfont choice.
 
 ## 4. Component substrate — **decided: shadcn/ui + Tailwind + Radix**
 
