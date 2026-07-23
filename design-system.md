@@ -45,6 +45,31 @@ Sources: **Mobbin** (real app flows), **Pinterest** (mood/palette/type), and stu
 - **Gel buttons:** green `linear-gradient(135deg,#2E8659,#17492F)` (white text); amber `linear-gradient(135deg,#F2B15E,#E4882E)` (dark text). Pills = 999px.
 - **Type:** serif reading/headings · sans UI · mono labels/tags. *Webfont vs system stack still open.*
 - **Radius:** 8 / 14–18px surfaces, 999px pills. **Motion:** gentle, gated behind `prefers-reduced-motion`.
+
+### 3b. Dark mode — "slate" (added 2026-07-23; designed/validated on Isaac's blog, imported here)
+
+**Architecture:** the palette above never flips. A **semantic token layer** does:
+`--color-fg / heading / accent / surface2 / rule` (Tailwind utilities) + `--bg`,
+`--muted/--faint`, `--surface(+border/shine/shadow)`, gel shadows, code colors —
+`.dark` on `<html>` overrides only these. Class-based; toggle in the nav;
+localStorage-persisted; initialized from `prefers-color-scheme` by an inline
+no-FOUC boot script.
+
+| Semantic | Light | Dark ("slate") |
+|---|---|---|
+| bg | cream gradient `#F5F0DE→#DCE4C7` | `#1A2028→#151A21→#11151A` |
+| text (fg) | `#24312A` | `#D4DAE3` (~12:1 on bg) |
+| heading | forest `#17492F` | **near-white** `#EEF3FA` (~15:1) |
+| accent | pine `#20603E` | brightened/desaturated `#5FBF99` |
+| glass | 46% white fill · 68% border | **5%** fill · **12%** border · neutral shadow |
+| organics | full | opacity 40% |
+
+**Principles that made it work (hard-won on the blog):**
+1. Never tint the dark ground green — cool neutral slate; green pops as accent.
+2. Headings near-white, never saturated accent (contrast dies).
+3. Green/amber survive only as accents — links, chips, gel buttons.
+4. Gel gradients unchanged in dark; only their glow goes neutral.
+5. Dim ambient decorations hard so they never cost text contrast.
 - Still to lock: **spacing scale**, **semantic** success/warning/danger (separate from the palette), webfont choice.
 
 ## 4. Component substrate — **decided: shadcn/ui + Tailwind + Radix**
@@ -69,6 +94,7 @@ Dashboard + global quick-capture (⌘K) · Interest list + detail · Item detail
 
 ## Change log
 
+- **2026-07-23** — **Dark mode ("slate")** added to the web app via a semantic token layer (palette never flips; `.dark` overrides fg/heading/accent/surfaces only). §3b documents palette + principles, imported from the blog iteration. Class-based toggle in nav, localStorage + prefers-color-scheme, no-FOUC boot script.
 - **2026-07-21** — **Tokens locked.** Palette nudged greener + warmer (green now dominant); treatment fork resolved to **hybrid** (light glass on working screens, nature glass on ambient). Canonical spec: `design-tokens.html`. Next: port into a Tailwind theme in Phase 0.
 - **2026-07-21** — **Corrected to "Verdant Glass"** after Isaac supplied actual images (`design-inspiration/`): light, green, organic — not the dark iridescent read from rounds 1–2. New palette (green/amber/cream) + draft tokens in §3; `design-directions-3.html`. Open: light-vs-nature treatment fork.
 - **2026-07-21** — Locked mood **"Aurora Glass"** from Isaac's 3 references. Round 1 (`design-directions.html`) → picks: Capture A, Editor B, Lists bento+sidebar. Round 2 (`design-directions-2.html`) applies it across home/interests/detail/search/empty/feed/review/mobile over a nature (aurora) background. Draft tokens recorded (§3).

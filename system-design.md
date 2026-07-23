@@ -109,6 +109,7 @@ ADR-lite (ADR = Architecture Decision Record — a short write-up of one decisio
 
 ## 7. Change log
 
+- **2026-07-23** — Web app gained **dark mode** (slate; semantic-token layer over the fixed Verdant palette — see design-system.md §3b). Codebase-wide sweep rerouted raw palette utilities to semantic ones (text-fg/heading/accent, bg-surface2, border-rule).
 - **2026-07-23** — `Note.interest` FK added (notes attach to interests directly; stream + counts cover both paths; tombstoned items pull their notes out). `Item.tags` M2M completes the original Notes/Items folksonomy. Interest page: capture-in-place with destination picker, item delete, tagged item creation. Dashboard capture gained a long-form ⤢ bridge into the editor.
 - **2026-07-21** — **DR-9 amended**: unmanaged Fly Postgres instead of Managed Postgres (cost). Consequences owned: no auto-failover/upgrades; backups = daily volume snapshots + a weekly `export all` JSON off-Fly (folded into the Sunday review). One `attach` away from MPG if ever justified. DEPLOY.md updated (incl. pgvector-on-postgres-flex note).
 - **2026-07-21** — **Phase 0 functionally complete**: capture-with-destination + tags-by-name, PWA shell (manifest+SW), /api/export/ full dump, 11-test pytest suite + ruff + pre-commit, prod hardening + Fly deploy runbook (DEPLOY.md — awaiting Isaac's account). Remaining tick: the deploy itself.
