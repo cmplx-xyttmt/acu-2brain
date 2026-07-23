@@ -52,6 +52,7 @@ export interface Item {
   kind: "project" | "book" | "resource" | "subtopic" | "other";
   description: string;
   url: string;
+  tags: Tag[];
   created_at: string;
   updated_at: string;
 }
@@ -201,7 +202,13 @@ export const notes = {
   },
   create: (
     body: string,
-    attach?: { journey?: number; milestone?: number; item?: number; tags?: string[] },
+    attach?: {
+      journey?: number;
+      milestone?: number;
+      item?: number;
+      interest?: number;
+      tags?: string[];
+    },
   ) => request<Note>("/notes/", { method: "POST", body: JSON.stringify({ body, ...attach }) }),
   remove: (id: number) => request<void>(`/notes/${id}/`, { method: "DELETE" }),
 };
@@ -262,8 +269,13 @@ export const items = {
     const qs = filter?.interest ? `?interest=${filter.interest}` : "";
     return request<Paginated<Item>>(`/items/${qs}`);
   },
-  create: (data: { interest: number; title: string; kind?: Item["kind"] }) =>
+  create: (data: { interest: number; title: string; kind?: Item["kind"]; tags?: string[] }) =>
     request<Item>("/items/", { method: "POST", body: JSON.stringify(data) }),
+  remove: (id: number) => request<void>(`/items/${id}/`, { method: "DELETE" }),
+};
+
+export const tags = {
+  list: () => request<Paginated<Tag>>("/tags/?page_size=500"),
 };
 
 export interface SearchResults {

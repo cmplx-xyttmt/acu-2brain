@@ -103,6 +103,24 @@ export default function ItemDetailScreen() {
               {new URL(item.url).hostname} ↗
             </a>
           )}
+          {item.tags.map((t) => (
+            <span
+              key={t.id}
+              className="rounded-md bg-emerald/12 px-1.5 py-0.5 font-mono text-[0.62rem] text-pine"
+            >
+              #{t.name}
+            </span>
+          ))}
+          <button
+            onClick={async () => {
+              await itemsApi.remove(item.id); // tombstone — recoverable in admin
+              router.push(interest ? `/interests/${interest.id}` : "/interests");
+            }}
+            title="delete item (recoverable in admin)"
+            className="ml-auto rounded-full border border-ink/15 bg-white/50 px-3 py-1 font-mono text-[0.68rem] text-muted hover:border-clay/60 hover:text-clay"
+          >
+            delete
+          </button>
         </div>
         {item.description && <p className="text-muted mt-2">{item.description}</p>}
       </header>

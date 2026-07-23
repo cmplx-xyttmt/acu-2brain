@@ -49,7 +49,16 @@ class InterestViewSet(UserScopedViewSet):
                 items_count=Count("items", filter=Q(items__deleted_at__isnull=True), distinct=True),
                 notes_count=Count(
                     "items__notes",
-                    filter=Q(items__notes__deleted_at__isnull=True),
+                    filter=Q(
+                        items__notes__deleted_at__isnull=True,
+                        items__deleted_at__isnull=True,
+                    ),
+                    distinct=True,
+                )
+                # + notes attached to the interest directly (no item)
+                + Count(
+                    "notes",
+                    filter=Q(notes__deleted_at__isnull=True),
                     distinct=True,
                 ),
             )
@@ -88,8 +97,11 @@ class NoteViewSet(UserScopedViewSet):
         journey = self.request.query_params.get("journey")
         if item:
             qs = qs.filter(item_id=item)
-        if interest:  # notes reach an interest through their item
-            qs = qs.filter(item__interest_id=interest)
+        if interest:  # directly attached, or through a live (non-tombstoned) item
+            qs = qs.filter(
+                Q(interest_id=interest)
+                | Q(item__interest_id=interest, item__deleted_at__isnull=True)
+            )
         if journey:  # reviews + notes linked to this journey
             qs = qs.filter(journey_id=journey)
         return qs

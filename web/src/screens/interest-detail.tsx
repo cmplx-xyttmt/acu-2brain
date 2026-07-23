@@ -11,10 +11,13 @@ import {
   interests as interestsApi,
   items as itemsApi,
   notes as notesApi,
+  tags as tagsApi,
   type Interest,
   type Item,
   type Note,
+  type Tag,
 } from "@/lib/api";
+import { parseCapture } from "@/lib/capture";
 
 function relativeTime(iso: string): string {
   const s = (Date.now() - new Date(iso).getTime()) / 1000;
@@ -32,7 +35,17 @@ export default function InterestDetail() {
   const [all, setAll] = useState<Interest[]>([]);
   const [items, setItems] = useState<Item[]>([]);
   const [stream, setStream] = useState<Note[]>([]);
+  const [allTags, setAllTags] = useState<Tag[]>([]);
+
+  // capture bar
+  const [body, setBody] = useState("");
+  const [dest, setDest] = useState<string>(""); // "" = this interest; else item id
+
+  // add-item form
+  const [addingItem, setAddingItem] = useState(false);
   const [newItem, setNewItem] = useState("");
+  const [tagDraft, setTagDraft] = useState("");
+  const [pickedTags, setPickedTags] = useState<string[]>([]);
 
   const current = all.find((i) => i.id === id);
 
@@ -50,20 +63,57 @@ export default function InterestDetail() {
     interestsApi.list().then((p) => setAll(p.results)).catch(onAuthFail);
     itemsApi.list({ interest: id }).then((p) => setItems(p.results)).catch(onAuthFail);
     notesApi.list({ interest: id }).then((p) => setStream(p.results)).catch(onAuthFail);
+    tagsApi.list().then((p) => setAllTags(p.results)).catch(onAuthFail);
   }, [router, id]);
 
-  async function removeNote(id: number) {
-    await notesApi.remove(id); // tombstone — recoverable in admin
-    setStream((prev) => prev.filter((n) => n.id !== id));
+  async function capture(e: React.FormEvent) {
+    e.preventDefault();
+    const parsed = parseCapture(body);
+    if (!parsed.body) return;
+    const created = await notesApi.create(parsed.body, {
+      // default: attach to this interest directly; or to a chosen item
+      ...(dest ? { item: Number(dest) } : { interest: id }),
+      ...(parsed.tags.length ? { tags: parsed.tags } : {}),
+    });
+    setStream((prev) => [created, ...prev]);
+    setBody("");
+  }
+
+  async function removeNote(nid: number) {
+    await notesApi.remove(nid); // tombstone — recoverable in admin
+    setStream((prev) => prev.filter((n) => n.id !== nid));
+  }
+
+  function pushTag() {
+    const t = tagDraft.trim().toLowerCase().replace(/^#/, "");
+    if (t && !pickedTags.includes(t)) setPickedTags((p) => [...p, t]);
+    setTagDraft("");
   }
 
   async function addItem(e: React.FormEvent) {
     e.preventDefault();
     const title = newItem.trim();
     if (!title) return;
-    const created = await itemsApi.create({ interest: id, title });
+    // a tag left in the input counts too — no lost keystrokes
+    const pending = tagDraft.trim().toLowerCase().replace(/^#/, "");
+    const tagList = pending && !pickedTags.includes(pending) ? [...pickedTags, pending] : pickedTags;
+    const created = await itemsApi.create({
+      interest: id,
+      title,
+      ...(tagList.length ? { tags: tagList } : {}),
+    });
     setItems((prev) => [created, ...prev]);
     setNewItem("");
+    setPickedTags([]);
+    setTagDraft("");
+    setAddingItem(false);
+    tagsApi.list().then((p) => setAllTags(p.results)); // new tags now exist
+  }
+
+  async function removeItem(it: Item) {
+    await itemsApi.remove(it.id); // tombstone; its notes drop out of this stream
+    setItems((prev) => prev.filter((x) => x.id !== it.id));
+    notesApi.list({ interest: id }).then((p) => setStream(p.results));
   }
 
   return (
@@ -106,6 +156,36 @@ export default function InterestDetail() {
           )}
         </header>
 
+        {/* capture into this interest (or one of its items) */}
+        <form onSubmit={capture} className="glass rounded-full! flex items-center gap-3 py-2.5 pl-3 pr-3">
+          <button
+            type="submit"
+            aria-label="Capture note into this interest"
+            className="gel-green grid size-9 shrink-0 place-items-center rounded-xl text-lg leading-none"
+          >
+            +
+          </button>
+          <input
+            value={body}
+            onChange={(e) => setBody(e.target.value)}
+            placeholder={`Capture a thought about ${current?.name ?? "this"}… (#tags work)`}
+            className="min-w-0 flex-1 bg-transparent text-ink placeholder:text-faint outline-none"
+          />
+          <select
+            value={dest}
+            onChange={(e) => setDest(e.target.value)}
+            aria-label="capture destination"
+            className="max-w-36 shrink-0 rounded-full bg-white/50 px-2 py-1 font-mono text-[0.68rem] text-muted outline-none hover:text-forest"
+          >
+            <option value="">→ this interest</option>
+            {items.map((it) => (
+              <option key={it.id} value={it.id}>
+                {it.title}
+              </option>
+            ))}
+          </select>
+        </form>
+
         {/* items */}
         <section className="glass p-4">
           <div className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-muted pb-3">
@@ -115,35 +195,96 @@ export default function InterestDetail() {
             {items.map((it) => (
               <span
                 key={it.id}
-                className="glass rounded-full! px-3.5 py-1.5 text-sm text-ink"
-                title={it.kind}
+                className="glass rounded-full! group flex items-center px-3.5 py-1.5 text-sm text-ink"
+                title={it.tags.length ? it.tags.map((t) => `#${t.name}`).join(" ") : it.kind}
               >
                 <Link href={`/items/${it.id}`} className="hover:text-pine">
                   {it.title}
                 </Link>
                 <span className="font-mono text-[0.6rem] text-faint ml-1.5">{it.kind}</span>
                 {it.url && (
-                  <a href={it.url} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} title={it.url} className="ml-1.5 font-mono text-[0.7rem] text-pine hover:text-emerald">↗</a>
+                  <a
+                    href={it.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={it.url}
+                    className="ml-1.5 font-mono text-[0.7rem] text-pine hover:text-emerald"
+                  >
+                    ↗
+                  </a>
                 )}
+                <button
+                  onClick={() => removeItem(it)}
+                  title="delete item (recoverable in admin)"
+                  aria-label={`delete ${it.title}`}
+                  className="ml-1.5 font-mono text-sm leading-none text-faint opacity-0 transition-opacity group-hover:opacity-100 hover:text-clay"
+                >
+                  ×
+                </button>
               </span>
             ))}
-            <form onSubmit={addItem} className="flex items-center">
-              <input
-                value={newItem}
-                onChange={(e) => setNewItem(e.target.value)}
-                placeholder="+ add item…"
-                className="w-32 bg-transparent text-sm text-ink placeholder:text-faint outline-none focus:w-48 transition-all"
-              />
-            </form>
+
+            {addingItem ? (
+              <form onSubmit={addItem} className="glass flex flex-wrap items-center gap-2 rounded-2xl px-3 py-2">
+                <input
+                  autoFocus
+                  value={newItem}
+                  onChange={(e) => setNewItem(e.target.value)}
+                  onKeyDown={(e) => e.key === "Escape" && setAddingItem(false)}
+                  placeholder="Item title…"
+                  className="w-40 bg-transparent text-sm text-ink placeholder:text-faint outline-none"
+                />
+                {pickedTags.map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => setPickedTags((p) => p.filter((x) => x !== t))}
+                    title="remove tag"
+                    className="rounded-md bg-emerald/12 px-1.5 py-0.5 font-mono text-[0.62rem] text-pine hover:text-clay"
+                  >
+                    #{t} ×
+                  </button>
+                ))}
+                <input
+                  list="all-tags"
+                  value={tagDraft}
+                  onChange={(e) => setTagDraft(e.target.value)}
+                  onKeyDown={(e) => {
+                    // Enter with a tag in the box picks it; Enter on empty submits
+                    if ((e.key === "Enter" && tagDraft.trim()) || e.key === ",") {
+                      e.preventDefault();
+                      pushTag();
+                    }
+                  }}
+                  placeholder="+ tag (pick or type new)"
+                  className="w-36 bg-transparent font-mono text-[0.72rem] text-ink placeholder:text-faint outline-none"
+                />
+                <datalist id="all-tags">
+                  {allTags.map((t) => (
+                    <option key={t.id} value={t.name} />
+                  ))}
+                </datalist>
+                <button type="submit" className="gel-green rounded-full px-3 py-1 text-xs">
+                  Add
+                </button>
+              </form>
+            ) : (
+              <button
+                onClick={() => setAddingItem(true)}
+                className="font-mono text-sm text-faint hover:text-pine"
+              >
+                + add item…
+              </button>
+            )}
           </div>
-          {items.length === 0 && (
+          {items.length === 0 && !addingItem && (
             <p className="text-faint text-sm pt-1">
               Nothing inside yet — an item is a project, book, resource, or subtopic.
             </p>
           )}
         </section>
 
-        {/* note stream (notes reach an interest through their item) */}
+        {/* note stream: attached directly, or via this interest's items */}
         <section className="flex flex-col gap-3">
           <div className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-muted">
             Note stream
@@ -155,17 +296,31 @@ export default function InterestDetail() {
                 <p className="text-ink/85 whitespace-pre-wrap">{n.body}</p>
               </Link>
               <div className="mt-2 flex items-center gap-2">
+                {n.tags.map((t) => (
+                  <span
+                    key={t.id}
+                    className="rounded-md bg-emerald/12 px-1.5 py-0.5 font-mono text-[0.62rem] text-pine"
+                  >
+                    #{t.name}
+                  </span>
+                ))}
                 <span className="font-mono text-[0.65rem] text-faint ml-auto">
                   {relativeTime(n.created_at)}
                 </span>
-                <button onClick={() => removeNote(n.id)} title="delete (recoverable in admin)" aria-label="delete note" className="font-mono text-sm leading-none text-faint hover:text-clay">×</button>
+                <button
+                  onClick={() => removeNote(n.id)}
+                  title="delete (recoverable in admin)"
+                  aria-label="delete note"
+                  className="font-mono text-sm leading-none text-faint hover:text-clay"
+                >
+                  ×
+                </button>
               </div>
             </article>
           ))}
           {stream.length === 0 && (
             <p className="text-faint text-sm">
-              No notes here yet. Notes land in an interest through its items — capture
-              from Home attaches soon.
+              No notes here yet — capture one above; it attaches to this interest.
             </p>
           )}
         </section>

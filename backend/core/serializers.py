@@ -24,6 +24,7 @@ class UserStampedSerializer(serializers.ModelSerializer):
 
     class Meta:
         read_only_fields = ["created_at", "updated_at", "deleted_at"]
+        extra_kwargs = {"body": {"allow_blank": True}}  # harmless where body doesn't exist
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -66,23 +67,6 @@ class InterestSerializer(UserStampedSerializer):
         ]
 
 
-class ItemSerializer(UserStampedSerializer):
-    class Meta(UserStampedSerializer.Meta):
-        model = Item
-        fields = [
-            "id",
-            "user",
-            "interest",
-            "title",
-            "kind",
-            "description",
-            "url",
-            "created_at",
-            "updated_at",
-            "deleted_at",
-        ]
-
-
 class TagsByNameField(serializers.ListField):
     """Write: a list of tag names (created per-user on first use).
     Read: full tag objects. The capture bar sends what the user typed
@@ -94,6 +78,48 @@ class TagsByNameField(serializers.ListField):
         return TagSerializer(value.all(), many=True).data
 
 
+class ItemSerializer(UserStampedSerializer):
+    tags = TagsByNameField(required=False)
+
+    class Meta(UserStampedSerializer.Meta):
+        model = Item
+        fields = [
+            "id",
+            "user",
+            "interest",
+            "title",
+            "kind",
+            "description",
+            "url",
+            "tags",
+            "created_at",
+            "updated_at",
+            "deleted_at",
+        ]
+
+    def _resolve_tags(self, names):
+        user = self.context["request"].user
+        return [
+            Tag.objects.get_or_create(user=user, name=n.strip().lower())[0]
+            for n in names
+            if n.strip()
+        ]
+
+    def create(self, validated_data):
+        names = validated_data.pop("tags", None)
+        item = super().create(validated_data)
+        if names:
+            item.tags.set(self._resolve_tags(names))
+        return item
+
+    def update(self, instance, validated_data):
+        names = validated_data.pop("tags", None)
+        item = super().update(instance, validated_data)
+        if names is not None:
+            item.tags.set(self._resolve_tags(names))
+        return item
+
+
 class NoteSerializer(UserStampedSerializer):
     tags = TagsByNameField(required=False)
 
@@ -103,6 +129,7 @@ class NoteSerializer(UserStampedSerializer):
             "id",
             "user",
             "item",
+            "interest",
             "journey",
             "milestone",
             "title",

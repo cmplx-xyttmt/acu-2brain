@@ -224,6 +224,24 @@ export default function Dashboard() {
             </optgroup>
           ))}
         </select>
+        <button
+          type="button"
+          onClick={async () => {
+            // long-form bridge: whatever's typed becomes a note, opened in
+            // the full editor (empty is fine — start writing there)
+            const parsed = parseCapture(body);
+            const note = await notesApi.create(parsed.body, {
+              ...(dest ? { item: Number(dest) } : {}),
+              ...(parsed.tags.length ? { tags: parsed.tags } : {}),
+            });
+            router.push(`/notes/${note.id}`);
+          }}
+          title="open as long-form note (full editor)"
+          aria-label="open editor"
+          className="shrink-0 font-mono text-sm text-faint hover:text-pine"
+        >
+          ⤢
+        </button>
         <span className="font-mono text-[0.68rem] text-faint">⌘K · #tag</span>
       </form>
 

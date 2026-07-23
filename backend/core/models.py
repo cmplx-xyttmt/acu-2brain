@@ -106,6 +106,7 @@ class Item(SyncModel):
     kind = models.CharField(max_length=20, choices=Kind.choices, default=Kind.OTHER)
     description = models.TextField(blank=True)
     url = models.URLField(blank=True)  # canonical link for books/resources/articles
+    tags = models.ManyToManyField("Tag", blank=True, related_name="items")
 
     class Meta:
         ordering = ["-updated_at"]
@@ -143,6 +144,11 @@ class Note(SyncModel):
     item = models.ForeignKey(
         Item, null=True, blank=True, on_delete=models.SET_NULL, related_name="notes"
     )
+    # a note can also attach to an interest directly (no item required) —
+    # "a thought about Rust generally, not about a specific book"
+    interest = models.ForeignKey(
+        Interest, null=True, blank=True, on_delete=models.SET_NULL, related_name="notes"
+    )
     # journey linkage (DR-13): a weekly review is just a Note with journey set;
     # a note can also point at the milestone it serves. Strings because
     # Journey/Milestone are defined below Note in this module.
@@ -153,7 +159,7 @@ class Note(SyncModel):
         "Milestone", null=True, blank=True, on_delete=models.SET_NULL, related_name="notes"
     )
     title = models.CharField(max_length=200, blank=True)
-    body = models.TextField()
+    body = models.TextField(blank=True)  # blank = long-form note started in the editor
     tags = models.ManyToManyField(Tag, blank=True, related_name="notes")
 
     class Meta:

@@ -139,3 +139,36 @@ def test_search_fts(client, user):
     client.post("/api/notes/", {"body": "pgvector does semantic search"}, format="json")
     r = client.get("/api/search/?q=pgvector")
     assert len(r.data["notes"]) == 1
+
+
+def test_note_attaches_directly_to_interest(client, user):
+    iid = client.post("/api/interests/", {"name": "rust"}, format="json").data["id"]
+    client.post("/api/notes/", {"body": "borrowck musings", "interest": iid}, format="json")
+    r = client.get(f"/api/notes/?interest={iid}")
+    assert r.data["count"] == 1
+    assert client.get("/api/interests/").data["results"][0]["notes_count"] == 1
+
+
+def test_tombstoned_item_notes_leave_interest_stream(client, user):
+    iid = client.post("/api/interests/", {"name": "go"}, format="json").data["id"]
+    item = client.post("/api/items/", {"interest": iid, "title": "glomers"}, format="json").data[
+        "id"
+    ]
+    client.post("/api/notes/", {"body": "echo done", "item": item}, format="json")
+    assert client.get(f"/api/notes/?interest={iid}").data["count"] == 1
+    client.delete(f"/api/items/{item}/")
+    assert client.get(f"/api/notes/?interest={iid}").data["count"] == 0
+
+
+def test_item_tags_by_name(client, user):
+    iid = client.post("/api/interests/", {"name": "sd"}, format="json").data["id"]
+    r = client.post(
+        "/api/items/", {"interest": iid, "title": "DDIA", "tags": ["Book", "core"]}, format="json"
+    )
+    assert r.status_code == 201
+    assert sorted(t["name"] for t in r.data["tags"]) == ["book", "core"]
+
+
+def test_blank_body_note_for_editor_flow(client, user):
+    r = client.post("/api/notes/", {"body": ""}, format="json")
+    assert r.status_code == 201
