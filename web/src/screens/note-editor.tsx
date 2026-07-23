@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 
 import {
@@ -21,8 +21,9 @@ export default function NoteEditorScreen() {
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [preview, setPreview] = useState(false);
-  const [savedAt, setSavedAt] = useState<number | null>(null);
-  const dirty = useRef(false);
+  // dirty is state (not a ref) so the header status actually re-renders
+  const [dirty, setDirty] = useState(false);
+  const [lastSaved, setLastSaved] = useState<Date | null>(null);
 
   useEffect(() => {
     if (!hasSession()) {
@@ -45,12 +46,11 @@ export default function NoteEditorScreen() {
   }, [router, id]);
 
   async function save() {
-    if (!dirty.current) return;
+    if (!dirty) return;
     const updated = await notesApi.update(id, { title, body });
     setNote(updated);
-    dirty.current = false;
-    setSavedAt(Date.now());
-    setTimeout(() => setSavedAt(null), 1500);
+    setDirty(false);
+    setLastSaved(new Date());
   }
 
   // ⌘S / Ctrl+S saves (the browser's "save page" is never what you want here)
@@ -64,7 +64,7 @@ export default function NoteEditorScreen() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [title, body]);
+  }, [title, body, dirty]);
 
   if (!note) return <main className="flex-1 grid place-items-center text-faint">…</main>;
 
@@ -78,7 +78,15 @@ export default function NoteEditorScreen() {
           ← back
         </button>
         <div className="ml-auto flex items-center gap-2">
-          {savedAt && <span className="font-mono text-[0.68rem] text-emerald">saved ✓</span>}
+          {/* persistent status: you always know where your words stand */}
+          {dirty ? (
+            <span className="font-mono text-[0.68rem] text-amber">● unsaved</span>
+          ) : lastSaved ? (
+            <span className="font-mono text-[0.68rem] text-emerald">
+              saved ✓{" "}
+              {lastSaved.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}
+            </span>
+          ) : null}
           <div className="glass rounded-full! flex p-1">
             <button
               onClick={() => setPreview(false)}
@@ -111,7 +119,7 @@ export default function NoteEditorScreen() {
           value={title}
           onChange={(e) => {
             setTitle(e.target.value);
-            dirty.current = true;
+            setDirty(true);
           }}
           onBlur={save}
           placeholder="Untitled"
@@ -127,7 +135,7 @@ export default function NoteEditorScreen() {
             value={body}
             onChange={(e) => {
               setBody(e.target.value);
-              dirty.current = true;
+              setDirty(true);
             }}
             onBlur={save}
             placeholder="Write in markdown…"

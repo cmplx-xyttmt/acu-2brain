@@ -40,6 +40,7 @@ export default function InterestDetail() {
   // capture bar
   const [body, setBody] = useState("");
   const [dest, setDest] = useState<string>(""); // "" = this interest; else item id
+  const [captured, setCaptured] = useState(false); // brief ✓ on the + button
 
   // add-item form
   const [addingItem, setAddingItem] = useState(false);
@@ -77,6 +78,17 @@ export default function InterestDetail() {
     });
     setStream((prev) => [created, ...prev]);
     setBody("");
+    setCaptured(true);
+    setTimeout(() => setCaptured(false), 900);
+  }
+
+  async function openLongForm() {
+    const parsed = parseCapture(body);
+    const created = await notesApi.create(parsed.body, {
+      ...(dest ? { item: Number(dest) } : { interest: id }),
+      ...(parsed.tags.length ? { tags: parsed.tags } : {}),
+    });
+    router.push(`/notes/${created.id}`);
   }
 
   async function removeNote(nid: number) {
@@ -163,7 +175,7 @@ export default function InterestDetail() {
             aria-label="Capture note into this interest"
             className="gel-green grid size-9 shrink-0 place-items-center rounded-xl text-lg leading-none"
           >
-            +
+            {captured ? "✓" : "+"}
           </button>
           <input
             value={body}
@@ -184,6 +196,15 @@ export default function InterestDetail() {
               </option>
             ))}
           </select>
+          <button
+            type="button"
+            onClick={openLongForm}
+            title="open as long-form note (full editor)"
+            aria-label="open editor"
+            className="shrink-0 font-mono text-sm text-faint hover:text-pine"
+          >
+            ⤢
+          </button>
         </form>
 
         {/* items */}

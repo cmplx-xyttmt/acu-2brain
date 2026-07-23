@@ -61,6 +61,7 @@ export default function Dashboard() {
   const [count, setCount] = useState(0);
   const [body, setBody] = useState("");
   const [busy, setBusy] = useState(false);
+  const [captured, setCaptured] = useState(false); // brief ✓ on the + button
   const [loaded, setLoaded] = useState(false);
   const [docketDate, setDocketDate] = useState(() => ymd(new Date()));
   const [docket, setDocket] = useState<Milestone[]>([]);
@@ -136,6 +137,8 @@ export default function Dashboard() {
       setItems((prev) => [note, ...prev]);
       setCount((c) => c + 1);
       setBody("");
+      setCaptured(true);
+      setTimeout(() => setCaptured(false), 900);
     } catch (err) {
       if (err instanceof AuthRequired) toLogin();
     } finally {
@@ -196,7 +199,7 @@ export default function Dashboard() {
           aria-label="Capture note"
           className="gel-green grid size-9 place-items-center rounded-xl text-lg leading-none disabled:opacity-60"
         >
-          +
+          {captured ? "✓" : "+"}
         </button>
         <input
           ref={captureRef}

@@ -34,6 +34,7 @@ export default function ItemDetailScreen() {
   const [interest, setInterest] = useState<Interest | null>(null);
   const [stream, setStream] = useState<Note[]>([]);
   const [body, setBody] = useState("");
+  const [captured, setCaptured] = useState(false); // brief ✓ on the + button
 
   useEffect(() => {
     if (!hasSession()) {
@@ -68,6 +69,17 @@ export default function ItemDetailScreen() {
     });
     setStream((prev) => [created, ...prev]);
     setBody("");
+    setCaptured(true);
+    setTimeout(() => setCaptured(false), 900);
+  }
+
+  async function openLongForm() {
+    const parsed = parseCapture(body);
+    const created = await notesApi.create(parsed.body, {
+      item: id,
+      ...(parsed.tags.length ? { tags: parsed.tags } : {}),
+    });
+    router.push(`/notes/${created.id}`);
   }
 
   async function removeNote(nid: number) {
@@ -132,7 +144,7 @@ export default function ItemDetailScreen() {
           aria-label="Capture note into this item"
           className="gel-green grid size-9 place-items-center rounded-xl text-lg leading-none"
         >
-          +
+          {captured ? "✓" : "+"}
         </button>
         <input
           value={body}
@@ -140,6 +152,15 @@ export default function ItemDetailScreen() {
           placeholder={`Capture a thought about ${item.title}…`}
           className="flex-1 bg-transparent text-ink placeholder:text-faint outline-none"
         />
+        <button
+          type="button"
+          onClick={openLongForm}
+          title="open as long-form note (full editor)"
+          aria-label="open editor"
+          className="shrink-0 font-mono text-sm text-faint hover:text-pine"
+        >
+          ⤢
+        </button>
       </form>
 
       <section className="flex flex-col gap-3">
