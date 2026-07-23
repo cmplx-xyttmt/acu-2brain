@@ -180,7 +180,7 @@ Later (Phase 3-4), edge-suited pieces — AI response streaming and persona-gene
 User        (django.contrib.auth.User)
 Interest    top-level thing I care about (hobby, learning track, curiosity)
 Item        concrete thing inside an Interest (a project, book, resource, subtopic)
-Note        freeform text, attached to an Item OR standalone
+Note        freeform text — attached to an Item, an Interest directly, a Journey/Milestone, or standalone (inbox)
 Tag         many-to-many folksonomy on Notes/Items
 Attachment  file/image on a Note (local FS first; R2 later)
 Journey     a goal spanning one or more Interests (many-to-many) — narrative (md),
