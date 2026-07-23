@@ -3,24 +3,40 @@
 /* ============================================================
    Verdant Glass — app theme.
    Canonical token spec: design-tokens.html / design-system.md §3.
-   Tailwind v4: @theme tokens generate utilities (bg-forest, text-ink…).
+   Tailwind v4: @theme tokens generate utilities (bg-forest, text-fg…).
+
+   Two layers of tokens:
+   - PALETTE (--color-forest … --color-ink): fixed, never flips with the
+     mode — greens/ambers survive in dark only as accents.
+   - SEMANTIC (--color-fg/heading/accent/surface2/rule + the :root vars):
+     what components actually reference; .dark overrides ONLY these.
+   Dark palette "slate": designed + validated on the sister blog. Core
+   lessons baked in: never tint the dark ground green; headings are
+   near-white, not saturated accent; glass = ~5% white fill + 12% border.
    ============================================================ */
 @theme {
-  /* greens (dominant) */
+  /* palette — greens (dominant) */
   --color-forest: #17492f;
   --color-pine: #20603e;
   --color-emerald: #2e8659;
   --color-moss: #5b9e5a;
   --color-leaf: #9ac85a;
-  /* warm accents + support */
+  /* palette — warm accents + support */
   --color-amber: #e4882e;
   --color-peach: #f2b15e;
   --color-clay: #d96e43;
   --color-teal: #4ca58c;
-  /* neutrals — warm, faintly green */
+  /* palette — neutrals (warm, faintly green) */
   --color-cream: #f4efdd;
   --color-sage: #dce4c7;
   --color-ink: #1a281c;
+
+  /* semantic, mode-aware (light values; .dark overrides below) */
+  --color-fg: #24312a; /* body text */
+  --color-heading: #17492f; /* = forest in light; near-white in dark */
+  --color-accent: #20603e; /* links & small UI; brightened in dark */
+  --color-surface2: rgba(255, 255, 255, 0.55); /* chips, inputs, small fills */
+  --color-rule: rgba(26, 40, 28, 0.12); /* hairlines, tracks */
 
   /* type: system stacks for now (webfont choice still open — design-system.md §3) */
   --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
@@ -30,18 +46,53 @@
   --radius-glass: 1.1rem; /* 14–18px band from the token spec */
 }
 
-/* semantic aliases used throughout components */
+/* class-based dark mode (toggled on <html>, persisted, no-FOUC script in layout) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* semantic aliases used throughout components — light values */
 :root {
+  --bg: linear-gradient(165deg, #f5f0de 0%, #e9ebd0 52%, #dce4c7 100%);
   --muted: rgba(26, 40, 28, 0.72);
   --faint: rgba(26, 40, 28, 0.52);
+  --surface: rgba(255, 255, 255, 0.46); /* glass fill */
+  --surface-border: rgba(255, 255, 255, 0.68);
+  --surface-shine: inset 0 1px 0 rgba(255, 255, 255, 0.8);
   --glass-shadow: 0 20px 48px -26px rgba(23, 73, 47, 0.45);
+  --gel-shadow-green: 0 10px 20px -9px rgba(23, 73, 47, 0.7);
+  --gel-shadow-amber: 0 10px 20px -9px rgba(228, 136, 46, 0.55);
+  --code-bg: #122a1d;
+  --code-text: #dcebdd;
+  --inline-code-bg: rgba(46, 134, 89, 0.12);
+  --inline-code-text: #20603e;
+}
+
+/* dark palette — "slate" (cool neutral ground; green survives as accent only) */
+.dark {
+  --color-fg: #d4dae3;
+  --color-heading: #eef3fa;
+  --color-accent: #5fbf99;
+  --color-surface2: rgba(255, 255, 255, 0.08);
+  --color-rule: rgba(255, 255, 255, 0.12);
+
+  --bg: linear-gradient(165deg, #1a2028 0%, #151a21 55%, #11151a 100%);
+  --muted: rgba(212, 218, 227, 0.7);
+  --faint: rgba(212, 218, 227, 0.46);
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-border: rgba(255, 255, 255, 0.12);
+  --surface-shine: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 20px 48px -24px rgba(0, 0, 0, 0.6);
+  --gel-shadow-green: 0 10px 20px -9px rgba(0, 0, 0, 0.65);
+  --gel-shadow-amber: 0 10px 20px -9px rgba(0, 0, 0, 0.65);
+  --code-bg: #151a21;
+  --code-text: #d7dee8;
+  --inline-code-bg: rgba(95, 191, 153, 0.15);
+  --inline-code-text: #83d1b0;
 }
 
 body {
-  color: var(--color-ink);
+  color: var(--color-fg);
   font-family: var(--font-sans);
-  /* light treatment (working screens): warm cream ground */
-  background: linear-gradient(165deg, #f5f0de 0%, #e9ebd0 52%, #dce4c7 100%);
+  background: var(--bg);
   background-attachment: fixed;
   min-height: 100dvh;
 }
@@ -58,26 +109,31 @@ body::before {
     radial-gradient(34vw 34vw at 6% 22%, rgba(154, 200, 90, 0.2), transparent 70%),
     radial-gradient(38vw 38vw at 78% 70%, rgba(76, 165, 140, 0.16), transparent 70%);
 }
+/* dark: the daylight bloom would wash out the slate — keep only a whisper */
+.dark body::before {
+  opacity: 0.14;
+}
 
 @layer components {
-  /* light frosted glass — the working-screen chrome */
+  /* frosted glass — the working-screen chrome (mode-aware via vars) */
   .glass {
-    background: rgba(255, 255, 255, 0.46);
+    background: var(--surface);
     backdrop-filter: blur(20px) saturate(135%);
     -webkit-backdrop-filter: blur(20px) saturate(135%);
-    border: 1px solid rgba(255, 255, 255, 0.68);
+    border: 1px solid var(--surface-border);
     border-radius: var(--radius-glass);
-    box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    box-shadow: var(--glass-shadow), var(--surface-shine);
   }
 
-  /* tactile gel buttons */
+  /* tactile gel buttons — gradients stay in dark (they read well);
+     only the coloured glow goes neutral */
   .gel-green {
     background: linear-gradient(135deg, #2e8659 0%, #17492f 100%);
     color: #fff;
     font-weight: 600;
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.4),
-      0 10px 20px -9px rgba(23, 73, 47, 0.7);
+      var(--gel-shadow-green);
   }
   .gel-amber {
     background: linear-gradient(135deg, #f2b15e 0%, #e4882e 100%);
@@ -85,7 +141,7 @@ body::before {
     font-weight: 600;
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.55),
-      0 10px 20px -9px rgba(228, 136, 46, 0.55);
+      var(--gel-shadow-amber);
   }
 
   .text-muted { color: var(--muted); }
@@ -99,6 +155,10 @@ body::before {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+}
+/* dark: dim the organics hard so they never eat text contrast */
+.dark .organics {
+  opacity: 0.4;
 }
 .o-blob {
   position: absolute;
@@ -135,10 +195,10 @@ body::before {
   }
 }
 
-/* rendered markdown (note editor preview) */
+/* rendered markdown (note editor preview) — semantic tokens throughout */
 .prose-verdant h1, .prose-verdant h2, .prose-verdant h3 {
   font-family: var(--font-serif);
-  color: var(--color-forest);
+  color: var(--color-heading);
   margin: 1em 0 0.4em;
   line-height: 1.2;
 }
@@ -150,16 +210,16 @@ body::before {
 .prose-verdant ol { list-style: decimal; margin: 0.5em 0; padding-left: 1.4em; }
 .prose-verdant li { margin: 0.2em 0; }
 .prose-verdant code {
-  background: rgba(46, 134, 89, 0.12);
-  color: var(--color-pine);
+  background: var(--inline-code-bg);
+  color: var(--inline-code-text);
   border-radius: 5px;
   padding: 0.1em 0.35em;
   font-family: var(--font-mono);
   font-size: 0.85em;
 }
 .prose-verdant pre {
-  background: #122a1d;
-  color: #dcebdd;
+  background: var(--code-bg);
+  color: var(--code-text);
   border-radius: 12px;
   padding: 0.9em 1.1em;
   overflow-x: auto;
@@ -172,5 +232,5 @@ body::before {
   color: var(--muted);
   margin: 0.7em 0;
 }
-.prose-verdant a { color: var(--color-pine); text-decoration: underline; text-underline-offset: 2px; }
-.prose-verdant hr { border: 0; border-top: 1px solid rgba(26, 40, 28, 0.12); margin: 1em 0; }
+.prose-verdant a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; }
+.prose-verdant hr { border: 0; border-top: 1px solid var(--color-rule); margin: 1em 0; }

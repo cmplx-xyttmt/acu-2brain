@@ -32,7 +32,7 @@ export default function LoginPage() {
           <div className="font-mono text-[0.68rem] uppercase tracking-[0.16em] text-faint">
             2brain
           </div>
-          <h1 className="font-serif text-3xl text-forest mt-1">Welcome back.</h1>
+          <h1 className="font-serif text-3xl text-heading mt-1">Welcome back.</h1>
         </div>
 
         <label className="flex flex-col gap-1 text-sm text-muted">
@@ -42,7 +42,7 @@ export default function LoginPage() {
             onChange={(e) => setUsername(e.target.value)}
             autoComplete="username"
             autoFocus
-            className="rounded-xl border border-emerald/30 bg-white/60 px-4 py-2.5 text-ink outline-none focus:border-emerald focus:ring-4 focus:ring-emerald/15"
+            className="rounded-xl border border-accent/40 bg-surface2 px-4 py-2.5 text-fg outline-none focus:border-accent focus:ring-4 focus:ring-accent/20"
           />
         </label>
 
@@ -53,7 +53,7 @@ export default function LoginPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             autoComplete="current-password"
-            className="rounded-xl border border-emerald/30 bg-white/60 px-4 py-2.5 text-ink outline-none focus:border-emerald focus:ring-4 focus:ring-emerald/15"
+            className="rounded-xl border border-accent/40 bg-surface2 px-4 py-2.5 text-fg outline-none focus:border-accent focus:ring-4 focus:ring-accent/20"
           />
         </label>
 

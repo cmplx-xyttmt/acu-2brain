@@ -62,7 +62,7 @@ export default function InterestsPage() {
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 p-6">
       <header className="pt-4">
-        <h1 className="font-serif text-3xl text-forest">Interests</h1>
+        <h1 className="font-serif text-3xl text-heading">Interests</h1>
         <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-faint mt-1">
           everything you care about, one card each
         </p>
@@ -91,7 +91,7 @@ export default function InterestsPage() {
                   borderRadius: "46% 54% 60% 40% / 50% 45% 55% 50%",
                 }}
               />
-              <h2 className="font-serif text-lg text-forest">{i.name}</h2>
+              <h2 className="font-serif text-lg text-heading">{i.name}</h2>
               <div className="font-mono text-[0.64rem] text-faint">
                 {i.items_count} item{i.items_count === 1 ? "" : "s"} · {i.notes_count} note
                 {i.notes_count === 1 ? "" : "s"}
@@ -109,7 +109,7 @@ export default function InterestsPage() {
               onChange={(e) => setName(e.target.value)}
               onKeyDown={(e) => e.key === "Escape" && setAdding(false)}
               placeholder="Name it…"
-              className="bg-transparent font-serif text-lg text-forest placeholder:text-faint outline-none"
+              className="bg-transparent font-serif text-lg text-heading placeholder:text-faint outline-none"
             />
             <div className="flex items-center gap-1.5">
               {COLORS.map((c) => (
@@ -118,7 +118,7 @@ export default function InterestsPage() {
                   type="button"
                   onClick={() => setColor(c)}
                   aria-label={`colour ${c}`}
-                  className={`size-5 rounded-full ${color === c ? "ring-2 ring-forest/60 ring-offset-1" : ""}`}
+                  className={`size-5 rounded-full ${color === c ? "ring-2 ring-accent/70 ring-offset-1" : ""}`}
                   style={{ background: c }}
                 />
               ))}
@@ -130,7 +130,7 @@ export default function InterestsPage() {
         ) : (
           <button
             onClick={() => setAdding(true)}
-            className="glass grid min-h-24 place-items-center text-faint transition-colors hover:text-pine"
+            className="glass grid min-h-24 place-items-center text-faint transition-colors hover:text-accent"
           >
             <span className="font-mono text-sm">+ new interest</span>
           </button>

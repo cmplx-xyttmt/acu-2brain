@@ -158,7 +158,7 @@ export default function Dashboard() {
     <main className="flex-1 w-full max-w-3xl mx-auto p-6 flex flex-col gap-6">
       <header className="flex items-baseline justify-between gap-4 pt-6">
         <div>
-          <h1 className="font-serif text-3xl text-forest">{greeting()}, Isaac</h1>
+          <h1 className="font-serif text-3xl text-heading">{greeting()}, Isaac</h1>
           <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-faint mt-1">
             {count} note{count === 1 ? "" : "s"} in your second brain
           </p>
@@ -175,13 +175,13 @@ export default function Dashboard() {
               URL.revokeObjectURL(a.href);
             }}
             title="download everything as JSON (principle #4: data must be walkable)"
-            className="font-mono text-[0.72rem] text-faint hover:text-pine"
+            className="font-mono text-[0.72rem] text-faint hover:text-accent"
           >
             export all ⤓
           </button>
           <button
             onClick={toLogin}
-            className="font-mono text-[0.72rem] text-faint hover:text-pine"
+            className="font-mono text-[0.72rem] text-faint hover:text-accent"
           >
             sign out
           </button>
@@ -206,13 +206,13 @@ export default function Dashboard() {
           value={body}
           onChange={(e) => setBody(e.target.value)}
           placeholder="Capture a thought…"
-          className="flex-1 bg-transparent text-ink placeholder:text-faint outline-none"
+          className="flex-1 bg-transparent text-fg placeholder:text-faint outline-none"
         />
         <select
           value={dest}
           onChange={(e) => setDest(e.target.value)}
           aria-label="capture destination"
-          className="max-w-36 shrink-0 rounded-full bg-white/50 px-2 py-1 font-mono text-[0.68rem] text-muted outline-none hover:text-forest"
+          className="max-w-36 shrink-0 rounded-full bg-surface2 px-2 py-1 font-mono text-[0.68rem] text-muted outline-none hover:text-heading"
         >
           <option value="">→ inbox</option>
           {destInterests.map((i) => (
@@ -241,7 +241,7 @@ export default function Dashboard() {
           }}
           title="open as long-form note (full editor)"
           aria-label="open editor"
-          className="shrink-0 font-mono text-sm text-faint hover:text-pine"
+          className="shrink-0 font-mono text-sm text-faint hover:text-accent"
         >
           ⤢
         </button>
@@ -258,15 +258,15 @@ export default function Dashboard() {
             <button
               onClick={() => setDocketDate((d) => shiftDay(d, -1))}
               aria-label="previous day"
-              className="grid size-6 place-items-center rounded-full bg-white/50 text-muted hover:text-forest"
+              className="grid size-6 place-items-center rounded-full bg-surface2 text-muted hover:text-heading"
             >
               ‹
             </button>
-            <span className="min-w-28 text-center text-pine">{dayLabel(docketDate)}</span>
+            <span className="min-w-28 text-center text-accent">{dayLabel(docketDate)}</span>
             <button
               onClick={() => setDocketDate((d) => shiftDay(d, 1))}
               aria-label="next day"
-              className="grid size-6 place-items-center rounded-full bg-white/50 text-muted hover:text-forest"
+              className="grid size-6 place-items-center rounded-full bg-surface2 text-muted hover:text-heading"
             >
               ›
             </button>
@@ -281,21 +281,21 @@ export default function Dashboard() {
             {docket.map((m) => (
               <div
                 key={m.id}
-                className="flex items-center gap-3 border-b border-ink/8 py-2 last:border-0"
+                className="flex items-center gap-3 border-b border-rule py-2 last:border-0"
               >
                 <button
                   onClick={() => toggleDocket(m)}
                   aria-label={m.done ? "mark not done" : "mark done"}
                   className={`grid size-5 shrink-0 place-items-center rounded-md border text-[0.7rem] ${
-                    m.done ? "gel-green border-transparent" : "border-moss/60 bg-white/60"
+                    m.done ? "gel-green border-transparent" : "border-accent/60 bg-surface2"
                   }`}
                 >
                   {m.done ? "✓" : ""}
                 </button>
-                <span className={`text-[0.92rem] ${m.done ? "text-faint line-through" : "text-ink"}`}>
+                <span className={`text-[0.92rem] ${m.done ? "text-faint line-through" : "text-fg"}`}>
                   {m.title}
                 </span>
-                <span className="ml-auto shrink-0 rounded-full bg-emerald/10 px-2 py-0.5 font-mono text-[0.6rem] text-pine">
+                <span className="ml-auto shrink-0 rounded-full bg-accent/15 px-2 py-0.5 font-mono text-[0.6rem] text-accent">
                   {m.journey_title}
                 </span>
               </div>
@@ -308,7 +308,7 @@ export default function Dashboard() {
       <section className="flex flex-col gap-3">
         {loaded && items.length === 0 && (
           <div className="glass p-10 text-center">
-            <h2 className="font-serif text-2xl text-forest">
+            <h2 className="font-serif text-2xl text-heading">
               Your second brain is empty — for now.
             </h2>
             <p className="text-muted mt-2">
@@ -320,14 +320,14 @@ export default function Dashboard() {
         {items.map((n) => (
           <article key={n.id} className="glass px-5 py-4">
             <Link href={`/notes/${n.id}`} className="block hover:opacity-90">
-              {n.title && <h3 className="font-semibold text-ink">{n.title}</h3>}
-              <p className="text-ink/85 whitespace-pre-wrap">{n.body}</p>
+              {n.title && <h3 className="font-semibold text-fg">{n.title}</h3>}
+              <p className="text-fg/85 whitespace-pre-wrap">{n.body}</p>
             </Link>
             <div className="mt-2 flex items-center gap-2">
               {n.tags.map((t) => (
                 <span
                   key={t.id}
-                  className="font-mono text-[0.62rem] rounded-md bg-emerald/12 text-pine px-1.5 py-0.5"
+                  className="font-mono text-[0.62rem] rounded-md bg-accent/15 text-accent px-1.5 py-0.5"
                 >
                   {t.name}
                 </span>

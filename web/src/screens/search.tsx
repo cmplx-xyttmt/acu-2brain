@@ -56,7 +56,7 @@ export default function SearchScreen() {
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 p-6">
       <header className="pt-4">
-        <h1 className="font-serif text-3xl text-forest">Search</h1>
+        <h1 className="font-serif text-3xl text-heading">Search</h1>
         <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-faint mt-1">
           full-text over your notes · semantic search joins in Phase 2
         </p>
@@ -69,7 +69,7 @@ export default function SearchScreen() {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search your brain…"
-          className="flex-1 bg-transparent text-lg text-ink placeholder:text-faint outline-none"
+          className="flex-1 bg-transparent text-lg text-fg placeholder:text-faint outline-none"
         />
       </div>
 
@@ -82,7 +82,7 @@ export default function SearchScreen() {
           <div className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-muted pb-2">Interests</div>
           <div className="flex flex-wrap gap-2">
             {results.interests.map((i) => (
-              <Link key={i.id} href={`/interests/${i.id}`} className="glass rounded-full! flex items-center gap-2 px-4 py-2 text-sm text-ink hover:-translate-y-0.5 transition-transform">
+              <Link key={i.id} href={`/interests/${i.id}`} className="glass rounded-full! flex items-center gap-2 px-4 py-2 text-sm text-fg hover:-translate-y-0.5 transition-transform">
                 <span className="size-2.5 rounded-full" style={{ background: i.color }} />
                 {i.name}
               </Link>
@@ -96,7 +96,7 @@ export default function SearchScreen() {
           <div className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-muted pb-2">Items</div>
           <div className="flex flex-wrap gap-2">
             {results.items.map((it) => (
-              <Link key={it.id} href={`/items/${it.id}`} className="glass rounded-full! px-4 py-2 text-sm text-ink hover:-translate-y-0.5 transition-transform">
+              <Link key={it.id} href={`/items/${it.id}`} className="glass rounded-full! px-4 py-2 text-sm text-fg hover:-translate-y-0.5 transition-transform">
                 {it.title}
                 <span className="ml-1.5 font-mono text-[0.6rem] text-faint">{it.kind}</span>
               </Link>
@@ -110,8 +110,8 @@ export default function SearchScreen() {
           <div className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-muted">Notes</div>
           {results.notes.map((n) => (
             <Link key={n.id} href={`/notes/${n.id}`} className="glass block px-5 py-4 hover:-translate-y-0.5 transition-transform">
-              {n.title && <h3 className="font-semibold text-ink">{n.title}</h3>}
-              <p className="text-ink/85 line-clamp-3 whitespace-pre-wrap">{n.body}</p>
+              {n.title && <h3 className="font-semibold text-fg">{n.title}</h3>}
+              <p className="text-fg/85 line-clamp-3 whitespace-pre-wrap">{n.body}</p>
             </Link>
           ))}
         </section>

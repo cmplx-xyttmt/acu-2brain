@@ -141,8 +141,8 @@ export default function InterestDetail() {
             href={`/interests/${i.id}`}
             className={`flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm ${
               i.id === id
-                ? "bg-emerald/15 font-semibold text-forest"
-                : "text-muted hover:bg-white/50 hover:text-forest"
+                ? "bg-accent/15 font-semibold text-heading"
+                : "text-muted hover:bg-rule hover:text-heading"
             }`}
           >
             <span className="size-2.5 shrink-0 rounded-full" style={{ background: i.color }} />
@@ -151,7 +151,7 @@ export default function InterestDetail() {
         ))}
         <Link
           href="/interests"
-          className="mt-1 px-2.5 py-2 font-mono text-[0.7rem] text-faint hover:text-pine"
+          className="mt-1 px-2.5 py-2 font-mono text-[0.7rem] text-faint hover:text-accent"
         >
           ⊞ all interests
         </Link>
@@ -160,7 +160,7 @@ export default function InterestDetail() {
       {/* main column */}
       <div className="flex min-w-0 flex-1 flex-col gap-5">
         <header className="flex items-baseline gap-3 pt-1">
-          <h1 className="font-serif text-3xl text-forest">{current?.name ?? "…"}</h1>
+          <h1 className="font-serif text-3xl text-heading">{current?.name ?? "…"}</h1>
           {current && (
             <span className="font-mono text-[0.68rem] text-faint">
               {current.items_count} items · {current.notes_count} notes
@@ -181,13 +181,13 @@ export default function InterestDetail() {
             value={body}
             onChange={(e) => setBody(e.target.value)}
             placeholder={`Capture a thought about ${current?.name ?? "this"}… (#tags work)`}
-            className="min-w-0 flex-1 bg-transparent text-ink placeholder:text-faint outline-none"
+            className="min-w-0 flex-1 bg-transparent text-fg placeholder:text-faint outline-none"
           />
           <select
             value={dest}
             onChange={(e) => setDest(e.target.value)}
             aria-label="capture destination"
-            className="max-w-36 shrink-0 rounded-full bg-white/50 px-2 py-1 font-mono text-[0.68rem] text-muted outline-none hover:text-forest"
+            className="max-w-36 shrink-0 rounded-full bg-surface2 px-2 py-1 font-mono text-[0.68rem] text-muted outline-none hover:text-heading"
           >
             <option value="">→ this interest</option>
             {items.map((it) => (
@@ -201,7 +201,7 @@ export default function InterestDetail() {
             onClick={openLongForm}
             title="open as long-form note (full editor)"
             aria-label="open editor"
-            className="shrink-0 font-mono text-sm text-faint hover:text-pine"
+            className="shrink-0 font-mono text-sm text-faint hover:text-accent"
           >
             ⤢
           </button>
@@ -216,10 +216,10 @@ export default function InterestDetail() {
             {items.map((it) => (
               <span
                 key={it.id}
-                className="glass rounded-full! group flex items-center px-3.5 py-1.5 text-sm text-ink"
+                className="glass rounded-full! group flex items-center px-3.5 py-1.5 text-sm text-fg"
                 title={it.tags.length ? it.tags.map((t) => `#${t.name}`).join(" ") : it.kind}
               >
-                <Link href={`/items/${it.id}`} className="hover:text-pine">
+                <Link href={`/items/${it.id}`} className="hover:text-accent">
                   {it.title}
                 </Link>
                 <span className="font-mono text-[0.6rem] text-faint ml-1.5">{it.kind}</span>
@@ -229,7 +229,7 @@ export default function InterestDetail() {
                     target="_blank"
                     rel="noopener noreferrer"
                     title={it.url}
-                    className="ml-1.5 font-mono text-[0.7rem] text-pine hover:text-emerald"
+                    className="ml-1.5 font-mono text-[0.7rem] text-accent hover:text-accent"
                   >
                     ↗
                   </a>
@@ -253,7 +253,7 @@ export default function InterestDetail() {
                   onChange={(e) => setNewItem(e.target.value)}
                   onKeyDown={(e) => e.key === "Escape" && setAddingItem(false)}
                   placeholder="Item title…"
-                  className="w-40 bg-transparent text-sm text-ink placeholder:text-faint outline-none"
+                  className="w-40 bg-transparent text-sm text-fg placeholder:text-faint outline-none"
                 />
                 {pickedTags.map((t) => (
                   <button
@@ -261,7 +261,7 @@ export default function InterestDetail() {
                     type="button"
                     onClick={() => setPickedTags((p) => p.filter((x) => x !== t))}
                     title="remove tag"
-                    className="rounded-md bg-emerald/12 px-1.5 py-0.5 font-mono text-[0.62rem] text-pine hover:text-clay"
+                    className="rounded-md bg-accent/15 px-1.5 py-0.5 font-mono text-[0.62rem] text-accent hover:text-clay"
                   >
                     #{t} ×
                   </button>
@@ -278,7 +278,7 @@ export default function InterestDetail() {
                     }
                   }}
                   placeholder="+ tag (pick or type new)"
-                  className="w-36 bg-transparent font-mono text-[0.72rem] text-ink placeholder:text-faint outline-none"
+                  className="w-36 bg-transparent font-mono text-[0.72rem] text-fg placeholder:text-faint outline-none"
                 />
                 <datalist id="all-tags">
                   {allTags.map((t) => (
@@ -292,7 +292,7 @@ export default function InterestDetail() {
             ) : (
               <button
                 onClick={() => setAddingItem(true)}
-                className="font-mono text-sm text-faint hover:text-pine"
+                className="font-mono text-sm text-faint hover:text-accent"
               >
                 + add item…
               </button>
@@ -313,14 +313,14 @@ export default function InterestDetail() {
           {stream.map((n) => (
             <article key={n.id} className="glass px-5 py-4">
               <Link href={`/notes/${n.id}`} className="block hover:opacity-90">
-                {n.title && <h3 className="font-semibold text-ink">{n.title}</h3>}
-                <p className="text-ink/85 whitespace-pre-wrap">{n.body}</p>
+                {n.title && <h3 className="font-semibold text-fg">{n.title}</h3>}
+                <p className="text-fg/85 whitespace-pre-wrap">{n.body}</p>
               </Link>
               <div className="mt-2 flex items-center gap-2">
                 {n.tags.map((t) => (
                   <span
                     key={t.id}
-                    className="rounded-md bg-emerald/12 px-1.5 py-0.5 font-mono text-[0.62rem] text-pine"
+                    className="rounded-md bg-accent/15 px-1.5 py-0.5 font-mono text-[0.62rem] text-accent"
                   >
                     #{t.name}
                   </span>

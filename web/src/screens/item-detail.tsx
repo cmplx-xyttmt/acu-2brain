@@ -95,14 +95,14 @@ export default function ItemDetailScreen() {
         {interest && (
           <Link
             href={`/interests/${interest.id}`}
-            className="font-mono text-[0.7rem] text-faint hover:text-pine"
+            className="font-mono text-[0.7rem] text-faint hover:text-accent"
           >
             ← {interest.name}
           </Link>
         )}
         <div className="mt-1 flex flex-wrap items-baseline gap-3">
-          <h1 className="font-serif text-3xl text-forest">{item.title}</h1>
-          <span className="rounded-full border border-ink/15 px-2.5 py-0.5 font-mono text-[0.62rem] uppercase tracking-wide text-muted">
+          <h1 className="font-serif text-3xl text-heading">{item.title}</h1>
+          <span className="rounded-full border border-rule px-2.5 py-0.5 font-mono text-[0.62rem] uppercase tracking-wide text-muted">
             {item.kind}
           </span>
           {item.url && (
@@ -110,7 +110,7 @@ export default function ItemDetailScreen() {
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-[0.74rem] text-pine hover:text-emerald"
+              className="font-mono text-[0.74rem] text-accent hover:text-accent"
             >
               {new URL(item.url).hostname} ↗
             </a>
@@ -118,7 +118,7 @@ export default function ItemDetailScreen() {
           {item.tags.map((t) => (
             <span
               key={t.id}
-              className="rounded-md bg-emerald/12 px-1.5 py-0.5 font-mono text-[0.62rem] text-pine"
+              className="rounded-md bg-accent/15 px-1.5 py-0.5 font-mono text-[0.62rem] text-accent"
             >
               #{t.name}
             </span>
@@ -129,7 +129,7 @@ export default function ItemDetailScreen() {
               router.push(interest ? `/interests/${interest.id}` : "/interests");
             }}
             title="delete item (recoverable in admin)"
-            className="ml-auto rounded-full border border-ink/15 bg-white/50 px-3 py-1 font-mono text-[0.68rem] text-muted hover:border-clay/60 hover:text-clay"
+            className="ml-auto rounded-full border border-rule bg-surface2 px-3 py-1 font-mono text-[0.68rem] text-muted hover:border-clay/60 hover:text-clay"
           >
             delete
           </button>
@@ -150,14 +150,14 @@ export default function ItemDetailScreen() {
           value={body}
           onChange={(e) => setBody(e.target.value)}
           placeholder={`Capture a thought about ${item.title}…`}
-          className="flex-1 bg-transparent text-ink placeholder:text-faint outline-none"
+          className="flex-1 bg-transparent text-fg placeholder:text-faint outline-none"
         />
         <button
           type="button"
           onClick={openLongForm}
           title="open as long-form note (full editor)"
           aria-label="open editor"
-          className="shrink-0 font-mono text-sm text-faint hover:text-pine"
+          className="shrink-0 font-mono text-sm text-faint hover:text-accent"
         >
           ⤢
         </button>
@@ -172,8 +172,8 @@ export default function ItemDetailScreen() {
         {stream.map((n) => (
           <article key={n.id} className="glass px-5 py-4">
             <Link href={`/notes/${n.id}`} className="block hover:opacity-90">
-              {n.title && <h3 className="font-semibold text-ink">{n.title}</h3>}
-              <p className="text-ink/85 whitespace-pre-wrap">{n.body}</p>
+              {n.title && <h3 className="font-semibold text-fg">{n.title}</h3>}
+              <p className="text-fg/85 whitespace-pre-wrap">{n.body}</p>
             </Link>
             <div className="mt-2 flex items-center justify-end gap-2 font-mono text-[0.65rem] text-faint">
               {relativeTime(n.created_at)}

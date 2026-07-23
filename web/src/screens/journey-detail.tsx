@@ -185,7 +185,7 @@ export default function JourneyDetailScreen() {
     return (
       <div
         key={node.id}
-        className={depth === 0 ? "border-b border-ink/8 py-2.5 last:border-0" : "py-0.5"}
+        className={depth === 0 ? "border-b border-rule py-2.5 last:border-0" : "py-0.5"}
       >
         <div className="group flex items-center gap-2.5">
           {hasKids ? (
@@ -193,7 +193,7 @@ export default function JourneyDetailScreen() {
               onClick={() => setOpen((o) => ({ ...o, [node.id]: !expanded }))}
               title="completes automatically when everything inside is done"
               className={`grid h-5 min-w-9 shrink-0 place-items-center rounded-md px-1 font-mono text-[0.6rem] ${
-                node.done ? "gel-green" : "bg-white/60 border border-moss/50 text-pine"
+                node.done ? "gel-green" : "bg-surface2 border border-accent/50 text-accent"
               }`}
             >
               {node.done ? "✓" : `${kidsDone}/${kids.length}`}
@@ -203,7 +203,7 @@ export default function JourneyDetailScreen() {
               onClick={() => toggle(node)}
               aria-label={node.done ? "mark not done" : "mark done"}
               className={`grid size-4 shrink-0 place-items-center rounded border text-[0.6rem] ${
-                node.done ? "gel-green border-transparent" : "border-moss/50 bg-white/60"
+                node.done ? "gel-green border-transparent" : "border-accent/50 bg-surface2"
               }`}
             >
               {node.done ? "✓" : ""}
@@ -214,7 +214,7 @@ export default function JourneyDetailScreen() {
             <button
               onClick={() => setOpen((o) => ({ ...o, [node.id]: !expanded }))}
               className={`text-left ${depth === 0 ? "font-medium" : "text-[0.9rem]"} ${
-                node.done ? "text-faint line-through" : "text-ink"
+                node.done ? "text-faint line-through" : "text-fg"
               }`}
             >
               {node.title}
@@ -228,13 +228,13 @@ export default function JourneyDetailScreen() {
               target="_blank"
               rel="noopener noreferrer"
               className={`text-[0.88rem] underline-offset-2 hover:underline ${
-                node.done ? "text-faint line-through" : "text-pine"
+                node.done ? "text-faint line-through" : "text-accent"
               }`}
             >
               {node.title}
             </a>
           ) : (
-            <span className={`text-[0.88rem] ${node.done ? "text-faint line-through" : "text-ink/90"}`}>
+            <span className={`text-[0.88rem] ${node.done ? "text-faint line-through" : "text-fg/90"}`}>
               {node.title}
             </span>
           )}
@@ -251,7 +251,7 @@ export default function JourneyDetailScreen() {
             type="date"
             defaultValue={node.target_date ?? ""}
             onBlur={(e) => replan(node, e.target.value)}
-            className="ml-auto w-28 shrink-0 bg-transparent font-mono text-[0.66rem] text-faint outline-none hover:text-pine"
+            className="ml-auto w-28 shrink-0 bg-transparent font-mono text-[0.66rem] text-faint outline-none hover:text-accent"
           />
           {!hasKids && (
             <button
@@ -266,20 +266,20 @@ export default function JourneyDetailScreen() {
         </div>
 
         {hasKids && expanded && (
-          <div className="ml-2 mt-1 flex flex-col border-l border-ink/8 pl-4">
+          <div className="ml-2 mt-1 flex flex-col border-l border-rule pl-4">
             {kids.map((k) => renderNode(k, depth + 1))}
             <form onSubmit={(e) => addSubStep(node, e)} className="flex items-center gap-2 py-1">
               <input
                 value={drafts[node.id] ?? ""}
                 onChange={(e) => setDrafts((d) => ({ ...d, [node.id]: e.target.value }))}
                 placeholder="+ add a step… (date optional)"
-                className="flex-1 bg-transparent text-[0.8rem] text-ink placeholder:text-faint outline-none"
+                className="flex-1 bg-transparent text-[0.8rem] text-fg placeholder:text-faint outline-none"
               />
               <input
                 type="date"
                 value={dateDrafts[node.id] ?? ""}
                 onChange={(e) => setDateDrafts((d) => ({ ...d, [node.id]: e.target.value }))}
-                className="bg-transparent font-mono text-[0.64rem] text-faint outline-none hover:text-pine"
+                className="bg-transparent font-mono text-[0.64rem] text-faint outline-none hover:text-accent"
               />
             </form>
           </div>
@@ -294,7 +294,7 @@ export default function JourneyDetailScreen() {
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 p-6">
       <header className="pt-2">
         <div className="flex flex-wrap items-baseline gap-3">
-          <h1 className="font-serif text-3xl text-forest">{journey.title}</h1>
+          <h1 className="font-serif text-3xl text-heading">{journey.title}</h1>
           <span className="font-mono text-[0.66rem] uppercase tracking-wide text-amber">
             {journey.status.replace("_", " ")}
           </span>
@@ -302,7 +302,7 @@ export default function JourneyDetailScreen() {
             <button
               onClick={exportJourney}
               title="download as markdown — paste into an AI agent or a repo"
-              className="rounded-full border border-ink/15 bg-white/50 px-3 py-1 font-mono text-[0.68rem] text-muted hover:border-pine/50 hover:text-pine"
+              className="rounded-full border border-rule bg-surface2 px-3 py-1 font-mono text-[0.68rem] text-muted hover:border-accent/50 hover:text-accent"
             >
               export ⤓
             </button>
@@ -310,7 +310,7 @@ export default function JourneyDetailScreen() {
               <button
                 key={m.to}
                 onClick={() => move(m.to)}
-                className="rounded-full border border-ink/15 bg-white/50 px-3 py-1 font-mono text-[0.68rem] text-muted hover:border-pine/50 hover:text-pine"
+                className="rounded-full border border-rule bg-surface2 px-3 py-1 font-mono text-[0.68rem] text-muted hover:border-accent/50 hover:text-accent"
               >
                 {m.label}
               </button>
@@ -332,7 +332,7 @@ export default function JourneyDetailScreen() {
               value={newStep}
               onChange={(e) => setNewStep(e.target.value)}
               placeholder="+ next waypoint…"
-              className="w-full bg-transparent text-sm text-ink placeholder:text-faint outline-none"
+              className="w-full bg-transparent text-sm text-fg placeholder:text-faint outline-none"
             />
           </form>
         </div>
@@ -348,15 +348,15 @@ export default function JourneyDetailScreen() {
             const pct = mt.target > 0 ? Math.min(100, (mt.current / mt.target) * 100) : 0;
             return (
               <div key={mt.id} className="flex items-center gap-3">
-                <span className="w-44 truncate text-sm text-ink">{mt.name}</span>
-                <div className="h-2 flex-1 overflow-hidden rounded-full bg-ink/10">
+                <span className="w-44 truncate text-sm text-fg">{mt.name}</span>
+                <div className="h-2 flex-1 overflow-hidden rounded-full bg-rule">
                   <div className="gel-amber h-full rounded-full" style={{ width: `${pct}%` }} />
                 </div>
                 <input
                   type="number"
                   defaultValue={mt.current}
                   onBlur={(e) => bump(mt, Number(e.target.value))}
-                  className="w-16 rounded-lg border border-ink/15 bg-white/60 px-2 py-0.5 text-right font-mono text-[0.72rem] text-ink outline-none focus:border-pine"
+                  className="w-16 rounded-lg border border-rule bg-surface2 px-2 py-0.5 text-right font-mono text-[0.72rem] text-fg outline-none focus:border-accent"
                 />
                 <span className="w-20 font-mono text-[0.66rem] text-faint">
                   / {mt.target} {mt.unit}
@@ -380,7 +380,7 @@ export default function JourneyDetailScreen() {
             value={review}
             onChange={(e) => setReview(e.target.value)}
             placeholder="Write this week's review…"
-            className="flex-1 bg-transparent text-ink placeholder:text-faint outline-none"
+            className="flex-1 bg-transparent text-fg placeholder:text-faint outline-none"
           />
           <button type="submit" className="gel-green rounded-full px-4 py-1.5 text-xs">
             Save
@@ -389,8 +389,8 @@ export default function JourneyDetailScreen() {
         {reviews.map((n) => (
           <article key={n.id} className="glass px-5 py-4">
             <Link href={`/notes/${n.id}`} className="block hover:opacity-90">
-              {n.title && <h3 className="font-semibold text-ink">{n.title}</h3>}
-              <p className="text-ink/85 whitespace-pre-wrap">{n.body}</p>
+              {n.title && <h3 className="font-semibold text-fg">{n.title}</h3>}
+              <p className="text-fg/85 whitespace-pre-wrap">{n.body}</p>
             </Link>
             <div className="mt-1.5 flex items-center justify-end gap-2 font-mono text-[0.65rem] text-faint">
               {relativeTime(n.created_at)}

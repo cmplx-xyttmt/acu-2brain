@@ -16,10 +16,10 @@ import {
 } from "@/lib/api";
 
 const STATUS_STYLE: Record<JourneyStatus, string> = {
-  active: "text-pine border-pine/40",
+  active: "text-accent border-accent/40",
   parked: "text-amber border-amber/50",
-  done: "text-emerald border-emerald/50",
-  closed_out: "text-faint border-ink/20",
+  done: "text-accent border-accent/60",
+  closed_out: "text-faint border-rule",
 };
 
 export default function JourneysScreen() {
@@ -63,7 +63,7 @@ export default function JourneysScreen() {
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 p-6">
       <header className="pt-4">
-        <h1 className="font-serif text-3xl text-forest">Journeys</h1>
+        <h1 className="font-serif text-3xl text-heading">Journeys</h1>
         <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-faint mt-1">
           goals that span interests — park or re-plan without shame
         </p>
@@ -80,7 +80,7 @@ export default function JourneysScreen() {
               className="glass flex flex-col gap-3 p-5 transition-transform hover:-translate-y-0.5"
             >
               <div className="flex items-baseline gap-3">
-                <h2 className="font-serif text-xl text-forest">{j.title}</h2>
+                <h2 className="font-serif text-xl text-heading">{j.title}</h2>
                 <span
                   className={`ml-auto rounded-full border px-2.5 py-0.5 font-mono text-[0.62rem] uppercase tracking-wide ${STATUS_STYLE[j.status]}`}
                 >
@@ -89,7 +89,7 @@ export default function JourneysScreen() {
               </div>
               <div className="flex items-center gap-3">
                 {/* the path: a soft progress trail, not a deadline bar */}
-                <div className="h-2 flex-1 overflow-hidden rounded-full bg-ink/10">
+                <div className="h-2 flex-1 overflow-hidden rounded-full bg-rule">
                   <div
                     className="gel-green h-full rounded-full transition-all"
                     style={{ width: `${pct}%` }}
@@ -105,7 +105,7 @@ export default function JourneysScreen() {
                   return i ? (
                     <span
                       key={iid}
-                      className="flex items-center gap-1.5 rounded-full bg-white/50 px-2 py-0.5 text-[0.7rem] text-muted"
+                      className="flex items-center gap-1.5 rounded-full bg-surface2 px-2 py-0.5 text-[0.7rem] text-muted"
                     >
                       <span className="size-2 rounded-full" style={{ background: i.color }} />
                       {i.name}
@@ -125,7 +125,7 @@ export default function JourneysScreen() {
               onChange={(e) => setTitle(e.target.value)}
               onKeyDown={(e) => e.key === "Escape" && setAdding(false)}
               placeholder="What's the goal?"
-              className="bg-transparent font-serif text-xl text-forest placeholder:text-faint outline-none"
+              className="bg-transparent font-serif text-xl text-heading placeholder:text-faint outline-none"
             />
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="font-mono text-[0.64rem] text-faint mr-1">spans:</span>
@@ -141,7 +141,7 @@ export default function JourneysScreen() {
                   className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.75rem] ${
                     picked.includes(i.id)
                       ? "gel-green"
-                      : "bg-white/50 text-muted hover:text-forest"
+                      : "bg-surface2 text-muted hover:text-heading"
                   }`}
                 >
                   <span className="size-2 rounded-full" style={{ background: i.color }} />
@@ -156,7 +156,7 @@ export default function JourneysScreen() {
         ) : (
           <button
             onClick={() => setAdding(true)}
-            className="glass grid min-h-20 place-items-center text-faint transition-colors hover:text-pine"
+            className="glass grid min-h-20 place-items-center text-faint transition-colors hover:text-accent"
           >
             <span className="font-mono text-sm">+ new journey</span>
           </button>

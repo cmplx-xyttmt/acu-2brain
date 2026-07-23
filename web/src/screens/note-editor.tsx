@@ -73,7 +73,7 @@ export default function NoteEditorScreen() {
       <header className="flex items-center gap-3 pt-2">
         <button
           onClick={() => router.back()}
-          className="font-mono text-[0.72rem] text-faint hover:text-pine"
+          className="font-mono text-[0.72rem] text-faint hover:text-accent"
         >
           ← back
         </button>
@@ -82,7 +82,7 @@ export default function NoteEditorScreen() {
           {dirty ? (
             <span className="font-mono text-[0.68rem] text-amber">● unsaved</span>
           ) : lastSaved ? (
-            <span className="font-mono text-[0.68rem] text-emerald">
+            <span className="font-mono text-[0.68rem] text-accent">
               saved ✓{" "}
               {lastSaved.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}
             </span>
@@ -91,7 +91,7 @@ export default function NoteEditorScreen() {
             <button
               onClick={() => setPreview(false)}
               className={`rounded-full px-3.5 py-1 font-mono text-[0.7rem] ${
-                !preview ? "gel-green" : "text-muted hover:text-forest"
+                !preview ? "gel-green" : "text-muted hover:text-heading"
               }`}
             >
               write
@@ -102,7 +102,7 @@ export default function NoteEditorScreen() {
                 void save();
               }}
               className={`rounded-full px-3.5 py-1 font-mono text-[0.7rem] ${
-                preview ? "gel-green" : "text-muted hover:text-forest"
+                preview ? "gel-green" : "text-muted hover:text-heading"
               }`}
             >
               preview
@@ -123,9 +123,9 @@ export default function NoteEditorScreen() {
           }}
           onBlur={save}
           placeholder="Untitled"
-          className="bg-transparent font-serif text-2xl text-forest placeholder:text-faint outline-none"
+          className="bg-transparent font-serif text-2xl text-heading placeholder:text-faint outline-none"
         />
-        <div className="my-4 h-px bg-ink/10" />
+        <div className="my-4 h-px bg-rule" />
         {preview ? (
           <article className="prose-verdant flex-1 overflow-y-auto">
             <ReactMarkdown>{body || "*Nothing to preview yet.*"}</ReactMarkdown>
@@ -139,7 +139,7 @@ export default function NoteEditorScreen() {
             }}
             onBlur={save}
             placeholder="Write in markdown…"
-            className="min-h-[50dvh] flex-1 resize-none bg-transparent font-serif text-[1.02rem] leading-relaxed text-ink/90 placeholder:text-faint outline-none"
+            className="min-h-[50dvh] flex-1 resize-none bg-transparent font-serif text-[1.02rem] leading-relaxed text-fg/90 placeholder:text-faint outline-none"
           />
         )}
       </div>
